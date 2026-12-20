@@ -249,6 +249,62 @@ html.dark .lame, html.dark .lamebox { background: #3d2c0b; color: #f5c46a; borde
   .two { grid-template-columns: 1fr; }
   .hide-sm { display: none; }
 }
+
+/* ---------- Iran War tab ---------- */
+:root { --ev-war: #f47230; --ev-dip: #257de0; --ev-mkt: #00b894; --band: rgba(37,125,224,.07); --band-lull: rgba(120,120,120,.08); }
+html.dark { --ev-war: #e76624; --ev-dip: #338ced; --ev-mkt: #00a888; --band: rgba(51,140,237,.10); --band-lull: rgba(200,200,200,.07); }
+.iran-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.iran-head h2 { margin-bottom: 6px; }
+.dayno { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.iran-sum { max-width: 760px; margin: 8px 0 0; line-height: 1.55; }
+.evchips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.evchip { display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 13px; font-weight: 600; padding: 6px 11px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--text); cursor: pointer; }
+.evchip[aria-pressed="false"] { opacity: .45; }
+.evchip .mk { width: 10px; height: 10px; display: inline-block; }
+.mk.war { background: var(--ev-war); border-radius: 50%; }
+.mk.dip { background: var(--ev-dip); transform: rotate(45deg); width: 9px; height: 9px; }
+.mk.mkt { background: var(--ev-mkt); border-radius: 2px; }
+#iranviz { position: relative; margin-top: 12px; touch-action: pan-y; }
+#iranviz svg { display: block; width: 100%; overflow: visible; }
+#iranviz text { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+#iranviz .ptitle { font-size: 12px; font-weight: 700; fill: var(--text); }
+#iranviz .plast { font-size: 12px; font-weight: 700; fill: var(--text); }
+#iranviz .grid line { stroke: var(--line); }
+#iranviz .base { stroke: var(--muted); stroke-dasharray: 3 3; opacity: .7; }
+#iranviz .line { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+#iranviz .evline { stroke: var(--muted); stroke-dasharray: 2 4; opacity: .55; }
+#iranviz .cross { stroke: var(--text); stroke-width: 1; opacity: .6; pointer-events: none; }
+#iranviz .ev { cursor: pointer; stroke: var(--panel); stroke-width: 2; }
+#iranviz .ev.war { fill: var(--ev-war); } #iranviz .ev.dip { fill: var(--ev-dip); } #iranviz .ev.mkt { fill: var(--ev-mkt); }
+#iranviz .ev.sel { stroke: var(--text); }
+#iranviz .bandlbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; }
+.iran-tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.14); padding: 8px 10px; font-size: 12.5px; min-width: 170px; max-width: 260px; z-index: 3; display: none; }
+.iran-tip b { display: block; margin-bottom: 3px; }
+.iran-tip .row { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
+.iran-tip .row span:first-child { color: var(--muted); }
+.iran-tip .evt { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+.tl { list-style: none; margin: 0; padding: 0; }
+.tl .month { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 6px; }
+.tl .month:first-child { margin-top: 4px; }
+.tl li.ev { display: grid; grid-template-columns: 74px 14px 1fr; gap: 0 10px; padding: 9px 6px; border-radius: 8px; scroll-margin-top: 80px; }
+.tl li.ev.flash { background: var(--hover); outline: 2px solid var(--accent); }
+.tl .d { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; padding-top: 2px; }
+.tl .mk { margin-top: 5px; align-self: start; justify-self: center; }
+.tl h3 { margin: 0 0 3px; font-size: 14.5px; }
+.tl li.major h3 { font-size: 15.5px; }
+.tl p { margin: 0 0 6px; color: var(--muted); line-height: 1.5; font-size: 13.5px; }
+.srcs { display: flex; flex-wrap: wrap; gap: 6px; }
+.src { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; color: var(--text); white-space: nowrap;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: top; }
+.src:hover { background: var(--hover); }
+.src.bp { border-color: #c8102e55; } .src.pape { border-color: #80008055; }
+.src .who { font-weight: 700; }
+.analysis { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; max-width: 100%; }
+.iran-head > div { min-width: 0; max-width: 100%; }
+.tl li.ev > div { min-width: 0; }
+@media (max-width: 600px) { .tl li.ev { grid-template-columns: 58px 12px 1fr; gap: 0 8px; padding: 8px 2px; } }
 </style>
 </head>
 <body>
@@ -269,6 +325,7 @@ html.dark .lame, html.dark .lamebox { background: #3d2c0b; color: #f5c46a; borde
         <a href="#house" data-tab="house">House</a>
         <a href="#committees" data-tab="committees">Committees</a>
         <a href="#bills" data-tab="bills">Bills</a>
+        <a href="#iran" data-tab="iran">Iran War</a>
       </div>
     </div>
     <div class="navgroup state">
@@ -1216,16 +1273,229 @@ function fillCommittees() {
   document.getElementById("ccount").textContent = `${list.length} shown`;
 }
 
+// ---------- Iran War tab ----------
+let IRAN = null, MARKETS = null;
+const iranCats = { war: true, dip: true, mkt: true };
+const EV_GROUP = { war: "war", oil: "war", diplomacy: "dip", politics: "dip", market: "mkt", fed: "mkt" };
+const EV_NAME = { war: "War & shipping", dip: "Diplomacy & politics", mkt: "Markets & Fed" };
+const dms = d => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10));
+const shortDate = d => new Date(dms(d)).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+const IRAN_BANDS = [
+  { from: "2026-04-07", to: "2026-07-08", label: "Ceasefire", cls: "band" },
+  { from: "2026-08-01", to: "2026-08-31", label: "Lull", cls: "band-lull" },
+];
+function atOrBefore(pts, d) {  // last point on or before date d (pts sorted)
+  let lo = 0, hi = pts.length - 1, best = null;
+  while (lo <= hi) { const m = (lo + hi) >> 1; if (pts[m][0] <= d) { best = pts[m]; lo = m + 1; } else hi = m - 1; }
+  return best;
+}
+const money = (v, dp = 2) => "$" + v.toFixed(dp);
+const IRAN_SERIES = [
+  { key: "gas", title: "Gas, US average", fmt: v => money(v), axis: v => "$" + v.toFixed(2) },
+  { key: "brent", title: "Brent crude (BZ=F)", fmt: v => money(v), axis: v => "$" + Math.round(v) },
+  { key: "dow", title: "Dow Jones Industrial Average", fmt: v => Math.round(v).toLocaleString(), axis: v => (v / 1000).toFixed(v % 1000 ? 1 : 0) + "k" },
+];
+
+function renderIran() {
+  if (!IRAN || !MARKETS) return `<div class="card"><h2>Iran War</h2><p>Loading… If this doesn't go away, run <code>python3 scripts/fetch_markets.py</code> and reload.</p></div>`;
+  const start = IRAN.started, today = new Date().toISOString().slice(0, 10);
+  const day = Math.floor((dms(today) - dms(start)) / 864e5) + 1;
+  const stat = k => {
+    const pts = MARKETS[k].points, pre = atOrBefore(pts, "2026-02-27"), last = pts[pts.length - 1];
+    const peak = pts.filter(p => p[0] >= start).reduce((a, b) => b[1] > a[1] ? b : a);
+    return { pre, last, peak, chg: (last[1] - pre[1]) / pre[1] * 100 };
+  };
+  const g = stat("gas"), b = stat("brent"), d = stat("dow");
+  const pct = v => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(0)}%`;
+  return `
+  <div class="card">
+    <div class="iran-head">
+      <div>
+        <h2>Iran War</h2>
+        <div class="dayno">Day ${day}</div>
+        <div class="sub">Since US–Israeli strikes began ${fmtDate(start)}</div>
+      </div>
+      <div class="analysis">${IRAN.analysis.map(srcLink).join("")}</div>
+    </div>
+    <p class="iran-sum">${esc(IRAN.summary)}</p>
+  </div>
+  <div class="grid kpis" style="margin-top:16px">
+    ${kpi(money(g.last[1]), `Gas per gallon (${shortDate(g.last[0])}), ${pct(g.chg)} vs. pre-war ${money(g.pre[1])}; peaked at ${money(g.peak[1])} on ${shortDate(g.peak[0])}`)}
+    ${kpi(money(b.last[1]), `Brent crude per barrel, ${pct(b.chg)} vs. pre-war ${money(b.pre[1])}; peaked at ${money(b.peak[1])} on ${shortDate(b.peak[0])}`)}
+    ${kpi(Math.round(d.last[1]).toLocaleString(), `Dow Jones, ${pct(d.chg)} vs. pre-war ${Math.round(d.pre[1]).toLocaleString()}; war low ${Math.round(Math.min(...MARKETS.dow.points.filter(p => p[0] >= start).map(p => p[1]))).toLocaleString()}`)}
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <h2 style="margin:0">Prices and events</h2>
+      <div class="evchips" id="evchips">${Object.keys(EV_NAME).map(c => `<button class="evchip" data-cat="${c}" aria-pressed="${iranCats[c]}"><span class="mk ${c}"></span>${EV_NAME[c]}</button>`).join("")}</div>
+    </div>
+    <div id="iranviz"></div>
+    <div class="sub" style="margin-top:8px">Hover or tap the charts to read values. Click a marker to jump to the event below. Dashed lines mark the war's biggest turning points; each chart's dashed baseline is the pre-war level (Feb 27).</div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h2>Timeline</h2>
+    <ul class="tl" id="irantl"></ul>
+  </div>
+  <div class="sub" style="margin-top:12px">Events: Wikipedia's <i>Timeline of the 2026 Iran war</i>, with coverage from Breaking Points and Robert Pape linked on each event; market stories from the linked news reports.
+    Prices: ${esc(MARKETS.gas.source)}; ${esc(MARKETS.brent.source)}; ${esc(MARKETS.dow.source)}. Prices updated ${fmtDate(MARKETS.updated.slice(0, 10))}.</div>`;
+}
+
+function srcLink(x) {
+  const who = x.kind === "bp" ? "Breaking Points" : x.kind === "pape" ? "Robert Pape" : "";
+  const rest = who && x.label.startsWith(who) ? x.label.slice(who.length).replace(/^[\s·:]+/, "") : x.label;
+  return `<a class="src ${x.kind}" href="${esc(x.url)}" target="_blank" rel="noopener" title="${esc(x.label)}">${who ? `<span class="who">${who}</span>${rest ? " · " + esc(rest) : ""}` : esc(rest)}</a>`;
+}
+
+function fillIranList() {
+  const el = document.getElementById("irantl"); if (!el) return;
+  let month = "", html = "";
+  IRAN.events.forEach((e, i) => {
+    const c = EV_GROUP[e.cat]; if (!iranCats[c]) return;
+    const m = new Date(dms(e.date)).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+    if (m !== month) { html += `<li class="month">${m}</li>`; month = m; }
+    html += `<li class="ev ${e.weight === "major" ? "major" : ""}" id="iev-${i}">
+      <span class="d">${shortDate(e.date)}</span><span class="mk ${c}" title="${EV_NAME[c]}"></span>
+      <div><h3>${esc(e.title)}</h3><p>${esc(e.detail)}</p><div class="srcs">${e.sources.map(srcLink).join("")}</div></div></li>`;
+  });
+  el.innerHTML = html || `<li class="sub">Turn on an event type above to see events.</li>`;
+}
+
+function niceTicks(lo, hi) {  // 3-4 round tick values inside [lo, hi]
+  const raw = (hi - lo) / 4, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(st => st >= raw);
+  const out = []; for (let t = Math.ceil(lo / step) * step; t <= hi + 1e-9; t += step) out.push(+t.toFixed(6));
+  return out;
+}
+function drawIran() {
+  const host = document.getElementById("iranviz"); if (!host || !MARKETS) return;
+  const W = host.clientWidth, narrow = W < 560;
+  const L = narrow ? 40 : 58, R = narrow ? 56 : 74, plotW = W - L - R;
+  const x0 = dms(MARKETS.gas.points[0][0]), x1 = Math.max(...["gas", "brent", "dow"].map(k => dms(MARKETS[k].points.at(-1)[0])));
+  const X = d => L + (dms(d) - x0) / (x1 - x0) * plotW;
+  const BAND_H = 16, LANE = 16, laneTop = BAND_H, laneH = LANE * 3;
+  const PH = narrow ? 92 : 118, GAP = 34;
+  const panelTop = i => laneTop + laneH + 14 + GAP + i * (PH + GAP);
+  const H = panelTop(3) - GAP + 26;
+  const events = IRAN.events.map((e, i) => ({ ...e, i, g: EV_GROUP[e.cat] })).filter(e => iranCats[e.g] && dms(e.date) >= x0);
+  const rowOf = { war: 0, dip: 1, mkt: 2 }, rowName = narrow ? { war: "War", dip: "Dipl.", mkt: "Mkts" } : { war: "War", dip: "Diplomacy", mkt: "Markets" };
+  let svg = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Gas price, Brent crude and the Dow since December 2025, with war events">`;
+  // shaded periods
+  IRAN_BANDS.forEach(bd => {
+    const a = X(bd.from), b = X(bd.to);
+    svg += `<rect x="${a}" y="0" width="${b - a}" height="${H - 22}" fill="var(--${bd.cls})"/><text class="bandlbl" x="${a + 4}" y="11">${bd.label}</text>`;
+  });
+  // war-start line
+  const ws = X(IRAN.started);
+  svg += `<line x1="${ws}" x2="${ws}" y1="0" y2="${H - 22}" stroke="var(--ev-war)" stroke-width="1.5" opacity=".7"/><text class="bandlbl" x="${ws - 4}" y="11" text-anchor="end">War begins</text>`;
+  // major-event guide lines
+  events.filter(e => e.weight === "major" && e.date !== IRAN.started).forEach(e => { const x = X(e.date); svg += `<line class="evline" x1="${x}" x2="${x}" y1="${laneTop}" y2="${H - 22}"/>`; });
+  // event lanes
+  Object.keys(rowOf).forEach(g => {
+    if (!iranCats[g]) return;
+    const y = laneTop + rowOf[g] * LANE + LANE / 2;
+    svg += `<text x="${L - 6}" y="${y + 4}" text-anchor="end">${rowName[g]}</text><line x1="${L}" x2="${L + plotW}" y1="${y}" y2="${y}" stroke="var(--line)"/>`;
+  });
+  events.forEach(e => {
+    const x = X(e.date), y = laneTop + rowOf[e.g] * LANE + LANE / 2, r = e.weight === "major" ? 6.5 : 5;
+    const shape = e.g === "war" ? `<circle class="ev war" cx="${x}" cy="${y}" r="${r}"/>`
+      : e.g === "dip" ? `<rect class="ev dip" x="${x - r * .8}" y="${y - r * .8}" width="${r * 1.6}" height="${r * 1.6}" transform="rotate(45 ${x} ${y})"/>`
+      : `<rect class="ev mkt" x="${x - r * .85}" y="${y - r * .85}" width="${r * 1.7}" height="${r * 1.7}" rx="2"/>`;
+    svg += `<g data-ev="${e.i}">${shape}<circle cx="${x}" cy="${y}" r="11" fill="transparent" style="cursor:pointer"/></g>`;
+  });
+  // price panels
+  IRAN_SERIES.forEach((s, i) => {
+    const pts = MARKETS[s.key].points, top = panelTop(i);
+    const vals = pts.map(p => p[1]), lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * .08;
+    const y0 = lo - pad, y1 = hi + pad, Y = v => top + PH - (v - y0) / (y1 - y0) * PH;
+    const ticks = niceTicks(lo, hi);
+    svg += `<text class="ptitle" x="${L}" y="${top - 10}">${s.title}</text><g class="grid">`;
+    ticks.forEach(t => { svg += `<line x1="${L}" x2="${L + plotW}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${L - 6}" y="${Y(t) + 4}" text-anchor="end">${s.axis(t)}</text>`; });
+    svg += `</g>`;
+    const pre = atOrBefore(pts, "2026-02-27");
+    if (pre) svg += `<line class="base" x1="${L}" x2="${L + plotW}" y1="${Y(pre[1])}" y2="${Y(pre[1])}"/>`;
+    svg += `<path class="line" d="${pts.map((p, j) => (j ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("")}"/>`;
+    const last = pts.at(-1);
+    svg += `<circle cx="${X(last[0])}" cy="${Y(last[1])}" r="3.5" fill="var(--text)"/><text class="plast" x="${X(last[0]) + 7}" y="${Y(last[1]) + 4}">${s.fmt(last[1])}</text>`;
+    svg += `<circle class="hdot" data-s="${s.key}" r="4" fill="var(--panel)" stroke="var(--text)" stroke-width="2" style="display:none"/>`;
+    s._Y = Y;
+  });
+  // month axis
+  const axY = H - 8;
+  for (let d = new Date(x0); d.getTime() <= x1; d.setUTCMonth(d.getUTCMonth() + 1)) {
+    if (d.getUTCDate() !== 1) { d.setUTCDate(1); continue; }
+    const iso = d.toISOString().slice(0, 10), x = X(iso), m = d.getUTCMonth();
+    if (narrow && m % 2) continue;
+    svg += `<text x="${x}" y="${axY}" text-anchor="middle">${d.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" })}${m === 0 ? " ’" + String(d.getUTCFullYear()).slice(2) : ""}</text>`;
+  }
+  svg += `<line class="cross" id="icross" y1="${laneTop}" y2="${H - 22}" style="display:none"/>`;
+  svg += `<rect id="ihit" x="${L}" y="${panelTop(0) - 20}" width="${plotW}" height="${H - 22 - panelTop(0) + 20}" fill="transparent"/></svg>`;
+  host.innerHTML = svg + `<div class="iran-tip" id="itip"></div>`;
+
+  const tip = host.querySelector("#itip"), cross = host.querySelector("#icross"), svgEl = host.querySelector("svg");
+  const place = (px, py) => {
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    tip.style.left = Math.max(0, Math.min(W - tw, px + 14 > W - tw ? px - tw - 14 : px + 14)) + "px";
+    tip.style.top = Math.max(0, py - th / 2) + "px";
+  };
+  const toLocal = ev => { const r = svgEl.getBoundingClientRect(); return [(ev.clientX - r.left) * W / r.width, (ev.clientY - r.top) * H / r.height]; };
+  const dateAt = px => new Date(x0 + (px - L) / plotW * (x1 - x0)).toISOString().slice(0, 10);
+  const hideAll = () => { tip.style.display = "none"; cross.style.display = "none"; host.querySelectorAll(".hdot").forEach(c => c.style.display = "none"); };
+  const showAt = ev => {
+    const [px, py] = toLocal(ev); if (px < L || px > L + plotW) return hideAll();
+    const d = dateAt(px);
+    let rows = "";
+    IRAN_SERIES.forEach(s => {
+      const p = atOrBefore(MARKETS[s.key].points, d), dot = host.querySelector(`.hdot[data-s="${s.key}"]`);
+      if (!p) { dot.style.display = "none"; return; }
+      dot.setAttribute("cx", X(p[0])); dot.setAttribute("cy", s._Y(p[1])); dot.style.display = "";
+      rows += `<div class="row"><span>${s.key === "gas" ? "Gas" : s.key === "brent" ? "Brent" : "Dow"}${s.key === "gas" ? ` (wk of ${shortDate(p[0])})` : ""}</span><span>${s.fmt(p[1])}</span></div>`;
+    });
+    const near = events.filter(e => Math.abs(dms(e.date) - dms(d)) <= 2 * 864e5);
+    tip.innerHTML = `<b>${shortDate(d)}, ${d.slice(0, 4)}</b>${rows}${near.length ? `<div class="evt">${near.map(e => `<div><span class="mk ${e.g}"></span> ${esc(e.title)}</div>`).join("")}</div>` : ""}`;
+    tip.style.display = "block"; cross.setAttribute("x1", px); cross.setAttribute("x2", px); cross.style.display = "";
+    place(px, py);
+  };
+  const hit = host.querySelector("#ihit");
+  hit.addEventListener("pointermove", showAt);
+  hit.addEventListener("pointerdown", showAt);
+  hit.addEventListener("pointerleave", hideAll);
+  host.querySelectorAll("[data-ev]").forEach(gEl => {
+    const e = IRAN.events[+gEl.dataset.ev], grp = EV_GROUP[e.cat];
+    gEl.addEventListener("pointerenter", ev => {
+      const [px, py] = toLocal(ev);
+      tip.innerHTML = `<b>${shortDate(e.date)}, ${e.date.slice(0, 4)}</b><div><span class="mk ${grp}"></span> ${esc(e.title)}</div><div class="sub" style="margin-top:4px">${EV_NAME[grp]} · click for details</div>`;
+      tip.style.display = "block"; place(px, py);
+    });
+    gEl.addEventListener("pointerleave", hideAll);
+    gEl.addEventListener("click", () => {
+      const li = document.getElementById("iev-" + gEl.dataset.ev); if (!li) return;
+      host.querySelectorAll(".ev.sel").forEach(x => x.classList.remove("sel")); gEl.querySelector(".ev").classList.add("sel");
+      li.scrollIntoView({ behavior: "smooth", block: "center" });
+      li.classList.add("flash"); setTimeout(() => li.classList.remove("flash"), 1800);
+    });
+  });
+}
+
+function bindIran(main) {
+  fillIranList(); drawIran();
+  main.querySelectorAll("#evchips .evchip").forEach(b => b.onclick = () => {
+    const c = b.dataset.cat; iranCats[c] = !iranCats[c]; b.setAttribute("aria-pressed", iranCats[c]);
+    fillIranList(); drawIran();
+  });
+}
+let iranResizeT;
+window.addEventListener("resize", () => { clearTimeout(iranResizeT); iranResizeT = setTimeout(() => { if (location.hash.startsWith("#iran")) drawIran(); }, 150); });
+
 function closeDrawer() { const d = document.getElementById("drawer"); d.classList.remove("open"); d.setAttribute("aria-hidden", "true"); }
 
 function route() {
   const [hashTab, target] = location.hash.slice(1).split("/");
-  const tab = ["overview", "senate", "house", "committees", "bills", "wa-house", "wa-senate", "wa-bills"].includes(hashTab) ? hashTab : "overview";
+  const tab = ["overview", "senate", "house", "committees", "bills", "iran", "wa-house", "wa-senate", "wa-bills"].includes(hashTab) ? hashTab : "overview";
   document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.dataset.tab === tab));
   const main = document.getElementById("main");
   closeDrawer();
   if (tab === "overview") { main.innerHTML = renderOverview(); return; }
   if (tab === "bills") { main.innerHTML = renderBills(); bindBills(main); return; }
+  if (tab === "iran") { main.innerHTML = renderIran(); if (IRAN && MARKETS) bindIran(main); return; }
   if (tab === "wa-bills") { main.innerHTML = renderWaBills(); bindWaBills(main); return; }
   if (tab.startsWith("wa-")) { main.innerHTML = renderWa(tab); bindWa(tab, main); return; }
   if (tab === "committees") {
@@ -1340,6 +1610,11 @@ fetch("data/bills.json").then(r => r.ok ? r.json() : null).catch(() => null).the
   BILLS = b;
   if (b) { PULLED.push(b.pulledAt || b.updated); showUpdated(); }
   if (DATA.length && ["#bills", "#committees"].some(h => location.hash.startsWith(h))) route();
+});
+Promise.all(["data/iran-war.json", "data/markets.json"].map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null))).then(([t, m]) => {
+  IRAN = t; MARKETS = m;
+  if (t && m && m.updated) { PULLED.push(m.updated); showUpdated(); }
+  if (DATA.length && location.hash.startsWith("#iran")) route();
 });
 fetch("data/wa-districts.json").then(r => r.ok ? r.json() : null).catch(() => null).then(m => {
   WAMAP = m;

@@ -1,0 +1,742 @@
+{
+ "title": "Iran War",
+ "started": "2026-02-28",
+ "summary": "The war began on 28 February 2026 with US–Israeli strikes that killed Supreme Leader Ali Khamenei. Iran answered by closing the Strait of Hormuz, the route for about a fifth of the world's oil, and the US answered with a naval blockade. A June peace memorandum collapsed in July, and fighting resumed in September. As of mid-December, Hormuz shipping is still far below normal.",
+ "updated": "2026-12-19",
+ "analysis": [
+  {
+   "label": "Robert Pape · Escalation Trap (Substack)",
+   "url": "https://escalationtrap.substack.com/",
+   "kind": "pape"
+  },
+  {
+   "label": "Robert Pape · Why the Iran War Won't End",
+   "url": "https://escalationtrap.substack.com/p/why-the-iran-war-wont-end",
+   "kind": "pape"
+  },
+  {
+   "label": "Robert Pape · Democracy Now: \"The war is turning Iran into a major world power\"",
+   "url": "https://www.democracynow.org/2026/4/9/strait_of_hormuz_robert_pape",
+   "kind": "pape"
+  },
+  {
+   "label": "Breaking Points: all episodes",
+   "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar",
+   "kind": "bp"
+  },
+  {
+   "label": "Wikipedia: Timeline of the 2026 Iran war",
+   "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war",
+   "kind": "ref"
+  }
+ ],
+ "events": [
+  {
+   "date": "2026-02-28",
+   "cat": "war",
+   "weight": "major",
+   "title": "US and Israel launch the war; Khamenei killed",
+   "detail": "Operation Epic Fury: joint US–Israeli strikes hit about 500 targets across Iran during nuclear talks. The opening wave kills Supreme Leader Ali Khamenei. Iran fires missiles and drones at Israel and at US bases in every Gulf state.",
+   "sources": [
+    {
+     "label": "Breaking Points · K&S React: TRUMP LAUNCHES REGIME CHANGE IRAN WAR",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/2-28-26-k-s-react-trump-launches-regime-change-iran-war",
+     "kind": "bp"
+    },
+    {
+     "label": "Wikipedia timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war#28_February",
+     "kind": "ref"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-02",
+   "cat": "oil",
+   "weight": "major",
+   "title": "Iran threatens Hormuz; Gulf energy hit",
+   "detail": "An IRGC adviser vows to burn any ship in the Strait of Hormuz. Drones hit Qatar's Ras Laffan, halting LNG output, and the US embassy in Kuwait is struck and closed.",
+   "sources": [
+    {
+     "label": "Breaking Points · Trump Panics After Israel Blamed For Iran War, US Pushes Iran Civil War, Spain Rebukes Tru",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/3-4-26-trump-panics-after-israel-blamed-for-iran-war-us-pushes-iran-civil-war-spain-rebukes-trump-gas-prices-soar",
+     "kind": "bp"
+    },
+    {
+     "label": "Wikipedia timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war#2_March",
+     "kind": "ref"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-08",
+   "cat": "war",
+   "weight": "minor",
+   "title": "Mojtaba Khamenei named Supreme Leader",
+   "detail": "Khamenei's second son is designated as the new Supreme Leader. Israeli strikes on Tehran oil depots blanket the city in smoke.",
+   "sources": [
+    {
+     "label": "Wikipedia timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war#8_March",
+     "kind": "ref"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-16",
+   "cat": "diplomacy",
+   "weight": "minor",
+   "title": "Allies refuse to help reopen Hormuz",
+   "detail": "China and European NATO allies turn down Trump's request for help reopening the strait. Trump calls it a \"very foolish mistake.\"",
+   "sources": [
+    {
+     "label": "Breaking Points · Trump Threatens Media w/Treason, Tucker CIA Referral, David Sacks Warns Israel May Nuke Ir",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/3-16-26-trump-threatens-media-w-treason-tucker-cia-referral-david-sacks-warns-israel-may-nuke-iran",
+     "kind": "bp"
+    },
+    {
+     "label": "Wikipedia timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war#16_March",
+     "kind": "ref"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-17",
+   "cat": "war",
+   "weight": "minor",
+   "title": "Ali Larijani killed",
+   "detail": "Israeli strikes kill senior official Ali Larijani and Basij chief Gholamreza Soleimani.",
+   "sources": [
+    {
+     "label": "Breaking Points · Top Iran Official Assassinated, WH Panic Over DropSite Report, Yanis Varoufakis on Iran Wa",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/3-17-26-top-iran-official-assassinated-wh-panic-over-dropsite-report-yanis-varoufakis-on-iran-war",
+     "kind": "bp"
+    },
+    {
+     "label": "Wikipedia timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war#17_March",
+     "kind": "ref"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-18",
+   "cat": "oil",
+   "weight": "major",
+   "title": "South Pars and Qatar LNG strikes",
+   "detail": "Israel strikes Iran's South Pars gas field with US coordination. Iran retaliates against Qatar's largest LNG facility, and energy prices spike.",
+   "sources": [
+    {
+     "label": "Breaking Points · Energy Infrastructure Burns, Trump Wants $200 Billion For War, Energy Prices Spike, Mearsh",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/3-19-26-energy-infrastructure-burns-trump-wants-200-billion-for-war-energy-prices-spike-mearsheimer-exposes-us-disaster",
+     "kind": "bp"
+    },
+    {
+     "label": "Robert Pape · on Breaking Points: incoming Iran invasion",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/3-19-26-joe-kent-sounds-off-on-tucker-professor-pape-on-incoming-iran-invasion",
+     "kind": "pape"
+    },
+    {
+     "label": "Wikipedia timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war#18_March",
+     "kind": "ref"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-21",
+   "cat": "war",
+   "weight": "minor",
+   "title": "Bunker busters on Natanz; Iran hits Dimona",
+   "detail": "US bunker-buster bombs strike the Natanz nuclear site. Iran answers with a strike near Israel's Dimona reactor.",
+   "sources": [
+    {
+     "label": "Wikipedia timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war#21_March",
+     "kind": "ref"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-28",
+   "cat": "war",
+   "weight": "minor",
+   "title": "Houthis enter the war; Marines arrive",
+   "detail": "Yemen's Houthis fire missiles at Israel. 2,500 US Marines arrive to support reopening the strait.",
+   "sources": [
+    {
+     "label": "Wikipedia timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war#28_March",
+     "kind": "ref"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-31",
+   "cat": "market",
+   "weight": "market",
+   "title": "Dow +2.5% on peace hopes",
+   "detail": "Iran's president says Tehran is willing to end the war if conditions are met, oil drops sharply, and stocks have their best day since spring.",
+   "sources": [
+    {
+     "label": "Motley Fool",
+     "url": "https://www.fool.com/coverage/stock-market-today/2026/03/31/stock-market-today-march-31-stocks-rally-on-hopes-of-easing-iran-conflict/",
+     "kind": "news"
+    },
+    {
+     "label": "AP via KFOR",
+     "url": "https://kfor.com/news/ap-oil-steadies-and-asian-stocks-are-mostly-lower-on-mixed-signs-on-iran/",
+     "kind": "news"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-01",
+   "cat": "war",
+   "weight": "minor",
+   "title": "Trump vows to bomb Iran \"back to the Stone Ages\"",
+   "detail": "In a national address, Trump promises two to three more weeks of escalating strikes. Pape tells Breaking Points that the war is making Iran more powerful.",
+   "sources": [
+    {
+     "label": "Robert Pape · on Breaking Points: Iran gaining power",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/4-1-26-iran-bombs-bahrain-amazon-us-allies-warn-of-disaster-robert-pape-on-iran-gaining-power-mass-layoffs",
+     "kind": "pape"
+    },
+    {
+     "label": "Wikipedia timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war#1_April",
+     "kind": "ref"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-03",
+   "cat": "war",
+   "weight": "minor",
+   "title": "Iran shoots down a US F-15E",
+   "detail": "A US F-15E is downed over Iran. The rescue fight costs an A-10 and two C-130s.",
+   "sources": [
+    {
+     "label": "Breaking Points · Iran Shoots Down US Jet, Trump Purges Military, CNN Loses It On Hasan",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/4-3-26-iran-shoots-down-us-jet-trump-purges-military-cnn-loses-it-on-hasan",
+     "kind": "bp"
+    },
+    {
+     "label": "Wikipedia timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war#3_April",
+     "kind": "ref"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-07",
+   "cat": "diplomacy",
+   "weight": "major",
+   "title": "\"A whole civilization will die tonight\" — then a ceasefire",
+   "detail": "Trump threatens Iran's civilization and strikes Kharg Island, then announces a two-week ceasefire brokered by Pakistan.",
+   "sources": [
+    {
+     "label": "Breaking Points · Trump Threatens Iranian Civilization, US Strikes Kharg Island, Trump Trashes US Allies",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/4-7-26-trump-threatens-iranian-civilization-us-strikes-kharg-island-trump-trashes-us-allies",
+     "kind": "bp"
+    },
+    {
+     "label": "Breaking Points · Trump Blinks On Iran Threat, Iran Ready For War To Resume, Hegseth Copes",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/4-8-26-trump-blinks-on-iran-threat-iran-ready-for-war-to-resume-hegseth-copes",
+     "kind": "bp"
+    },
+    {
+     "label": "Wikipedia timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war#7_April",
+     "kind": "ref"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-08",
+   "cat": "market",
+   "weight": "market",
+   "title": "Dow +2.9% on the ceasefire",
+   "detail": "Stocks surge the day after the two-week ceasefire is announced.",
+   "sources": [
+    {
+     "label": "Breaking Points · Trump Blinks On Iran Threat, Iran Ready For War To Resume, Hegseth Copes",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/4-8-26-trump-blinks-on-iran-threat-iran-ready-for-war-to-resume-hegseth-copes",
+     "kind": "bp"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-11",
+   "cat": "diplomacy",
+   "weight": "minor",
+   "title": "Islamabad talks collapse",
+   "detail": "21 hours of talks in Islamabad, the highest-level direct US–Iran talks since 1979, end without a deal.",
+   "sources": [
+    {
+     "label": "Wikipedia timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war#11_April",
+     "kind": "ref"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-13",
+   "cat": "oil",
+   "weight": "major",
+   "title": "US naval blockade of Iran begins",
+   "detail": "The US Navy begins blockading Iranian ports, creating a \"dual blockade\" with Iran's closure of Hormuz. Gas prices jump.",
+   "sources": [
+    {
+     "label": "Breaking Points · Trump Blockades Hormuz Strait, Negotiations Break Down, Gas Prices Spike",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/4-13-26-trump-blockades-hormuz-strait-negotiations-break-down-gas-prices-spike",
+     "kind": "bp"
+    },
+    {
+     "label": "Robert Pape · on Breaking Points: the ceasefire",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/4-15-26-lebanon-invasion-doomed-scientists-go-missing-professor-pape-on-iran-ceasefire",
+     "kind": "pape"
+    },
+    {
+     "label": "Wikipedia timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war#13_April",
+     "kind": "ref"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-17",
+   "cat": "oil",
+   "weight": "minor",
+   "title": "Iran briefly reopens the strait",
+   "detail": "Iran opens Hormuz to commercial shipping, then reimposes restrictions when the US keeps its blockade in place.",
+   "sources": [
+    {
+     "label": "Breaking Points · Iran OPENS STRAIT, Zohran Triggers Billionaire Crashout, College Grad Unemployment Apocaly",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/4-17-26-iran-opens-strait-zohran-triggers-billionaire-crashout-college-grad-unemployment-apocalypse-aoc-flamed-on-pelosi-replacement",
+     "kind": "bp"
+    },
+    {
+     "label": "Wikipedia timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war#17_April",
+     "kind": "ref"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-29",
+   "cat": "fed",
+   "weight": "market",
+   "title": "Fed holds; 4 dissents",
+   "detail": "The Fed holds at 3.50–3.75% on an 8–4 vote, the most dissents since 1992.",
+   "sources": [
+    {
+     "label": "CNBC",
+     "url": "https://www.cnbc.com/2026/04/29/fed-interest-rate-decision-april-2026.html",
+     "kind": "news"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-09",
+   "cat": "war",
+   "weight": "minor",
+   "title": "Iranian drone downs a US Apache",
+   "detail": "A Shahed drone brings down a US Army Apache near the strait. CENTCOM retaliates.",
+   "sources": [
+    {
+     "label": "Breaking Points · US Helicopter Downed In Strait Of Hormuz, Prof Pape On Axis Of Resistance, North Korea Eco",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/6-9-26-us-helicopter-downed-in-strait-of-hormuz-prof-pape-on-axis-of-resistance-north-korea-economy-surges",
+     "kind": "bp"
+    },
+    {
+     "label": "Wikipedia timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war#9_June",
+     "kind": "ref"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-17",
+   "cat": "diplomacy",
+   "weight": "major",
+   "title": "Islamabad Memorandum signed",
+   "detail": "At the G7, the US and Iran sign a memorandum to end the war and lift the dual blockade. Pape calls it an \"escalation trap.\"",
+   "sources": [
+    {
+     "label": "Breaking Points · Trump 180 On Iran, Ben Shapiro Attacks Vance, Deep State Fights Iran MOU",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/6-18-26-trump-180-on-iran-ben-shapiro-attacks-vance-deep-state-fights-iran-mou",
+     "kind": "bp"
+    },
+    {
+     "label": "Robert Pape · on Breaking Points: the deal collapsing",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/6-30-26-maga-meltdown-over-scotus-rulings-prof-pape-on-iran-deal-collapsing-nba-vets-caught-gambling",
+     "kind": "pape"
+    },
+    {
+     "label": "Wikipedia timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war#17_June",
+     "kind": "ref"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-17",
+   "cat": "fed",
+   "weight": "market",
+   "title": "Fed holds in Warsh's first meeting",
+   "detail": "Unanimous hold at 3.50–3.75% in Kevin Warsh's first meeting as Fed Chair. The projections flip toward a hike.",
+   "sources": [
+    {
+     "label": "StockTitan",
+     "url": "https://www.stocktitan.net/articles/fed-rate-decision-june-17-2026",
+     "kind": "news"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-08",
+   "cat": "war",
+   "weight": "major",
+   "title": "Ceasefire collapses",
+   "detail": "Trump declares the deal \"over\" after Iranian attacks on three ships in Hormuz. US strikes hit 80 targets, three US troops are killed in Jordan, and the blockade is reinstated.",
+   "sources": [
+    {
+     "label": "Breaking Points · Trump Says Iran Ceasefire Over, Bibi Rages Over Turkey, Platner Fallout Continues",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/7-8-26-trump-says-iran-ceasefire-over-bibi-rages-over-turkey-platner-fallout-continues",
+     "kind": "bp"
+    },
+    {
+     "label": "Breaking Points · Iran Hits US Bases, Trump Says US Should Finish The Job, Platner Drops Out Of Maine Senate",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/7-9-26-iran-hits-us-bases-trump-says-us-should-finish-the-job-platner-drops-out-of-maine-senate-race",
+     "kind": "bp"
+    },
+    {
+     "label": "Wikipedia timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war#8_July",
+     "kind": "ref"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-29",
+   "cat": "fed",
+   "weight": "market",
+   "title": "Divided Fed holds; Dow −2.2%",
+   "detail": "The Fed holds at 3.50–3.75% on a 9–3 vote, with three members wanting a hike. The Dow falls 2.2% the same day.",
+   "sources": [
+    {
+     "label": "CNBC",
+     "url": "https://www.cnbc.com/2026/07/29/fed-rate-decision-july-2026.html",
+     "kind": "news"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-03",
+   "cat": "war",
+   "weight": "minor",
+   "title": "August lull",
+   "detail": "Active fighting slows as the memorandum's 60-day deadline lapses, while Oman and Qatar work back channels. Hormuz stays disrupted.",
+   "sources": [
+    {
+     "label": "Breaking Points · Trump Backs Down On Iran Strikes, US Forced Out Of Iraq, Munitions Run Low Amid War",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/8-3-26-trump-backs-down-on-iran-strikes-us-forced-out-of-iraq-munitions-run-low-amid-war",
+     "kind": "bp"
+    },
+    {
+     "label": "Wikipedia timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war#August",
+     "kind": "ref"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-31",
+   "cat": "war",
+   "weight": "major",
+   "title": "US resumes strikes on Iran",
+   "detail": "After a roughly 30-day lull, the US strikes Iran again amid reports that top generals opposed continuing the war. Iran hits US bases days later.",
+   "sources": [
+    {
+     "label": "Breaking Points · U.S. Resumes Iran Strikes, Top Generals Rebel, Trump To Steal Venezuela Oil, NBC Crew Atta",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/8-31-26-u-s-resumes-iran-strikes-top-generals-rebel-trump-to-steal-venezuela-oil-nbc-crew-attacked-by-settlers",
+     "kind": "bp"
+    },
+    {
+     "label": "Breaking Points · Iran Hits U.S. Bases, Global Bond Market Chaos, Ed Market Crushes Moulton",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/9-2-26-iran-hits-u-s-bases-global-bond-market-chaos-ed-market-crushes-moulton",
+     "kind": "bp"
+    },
+    {
+     "label": "Wikipedia timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war#September",
+     "kind": "ref"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-16",
+   "cat": "fed",
+   "weight": "market",
+   "title": "First rate hike since 2023",
+   "detail": "The Fed raises rates a quarter point to 3.75–4.00%, unanimously.",
+   "sources": [
+    {
+     "label": "CNBC",
+     "url": "https://www.cnbc.com/2026/09/16/fed-rate-decision-september-2026.html",
+     "kind": "news"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-26",
+   "cat": "diplomacy",
+   "weight": "minor",
+   "title": "Trump rejects a 7-day ceasefire offer",
+   "detail": "Indirect talks at the UN General Assembly on 22 September go nowhere. Trump rejects Iran's seven-day ceasefire proposal.",
+   "sources": [
+    {
+     "label": "Wikipedia timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war#September",
+     "kind": "ref"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-05",
+   "cat": "oil",
+   "weight": "major",
+   "title": "Record tanker attacks in Hormuz",
+   "detail": "Between 28 September and 5 October, the IRGC attacks at least 12 tankers, the worst week of the war for shipping. The US deploys about 9,000 more troops.",
+   "sources": [
+    {
+     "label": "Breaking Points · Iran Disrupts Hormuz Traffic, Yemen War Explodes, Trump Desperate Midterm Pitch",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/10-5-26-iran-disrupts-hormuz-traffic-yemen-war-explodes-trump-desperate-midterm-pitch",
+     "kind": "bp"
+    },
+    {
+     "label": "Wikipedia timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war#October",
+     "kind": "ref"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-08",
+   "cat": "politics",
+   "weight": "minor",
+   "title": "No new airstrikes before the midterms",
+   "detail": "Trump says the US won't resume airstrikes before the 3 November elections, citing mediated talks. Pape calls it a \"gift to Tehran.\"",
+   "sources": [
+    {
+     "label": "Breaking Points · Trump Plans Imminent Iran Attack, US Presses Russia On Lab Leak, Levin Stepson Rigs Israel",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/10-8-26-trump-plans-imminent-iran-attack-us-presses-russia-on-lab-leak-levin-stepson-rigs-israel-intel",
+     "kind": "bp"
+    },
+    {
+     "label": "Robert Pape · on Breaking Points: Trump's 'gift to Tehran'",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/10-9-26-abdul-and-ossoff-crush-debates-pape-on-trumps-gift-to-tehran-will-lawrence-congress-run-in-michigan",
+     "kind": "pape"
+    },
+    {
+     "label": "Wikipedia timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war#October",
+     "kind": "ref"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-03",
+   "cat": "diplomacy",
+   "weight": "minor",
+   "title": "Iran: Hormuz stays closed",
+   "detail": "Iran's security chief rejects a US counterproposal. The strait stays closed until the blockade is lifted and reparations are paid.",
+   "sources": [
+    {
+     "label": "Wikipedia timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war#November",
+     "kind": "ref"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-04",
+   "cat": "politics",
+   "weight": "market",
+   "title": "Blue wave: Dow +3.0%",
+   "detail": "Democrats win both chambers on 3 November: about 259 House seats and 56 Senate seats, with nine Senate flips. The Dow jumps nearly 1,570 points.",
+   "sources": [
+    {
+     "label": "Yahoo News: final results",
+     "url": "https://www.yahoo.com/news/politics/article/final-2026-midterm-election-results-democrats-reach-258-house-seats-their-most-since-1992-as-foxx-concedes-in-north-carolina-what-they-can-and-cant-do-next-182515399.html",
+     "kind": "news"
+    },
+    {
+     "label": "CNBC live",
+     "url": "https://www.cnbc.com/2026/11/03/midterm-elections-2026-live-updates.html",
+     "kind": "news"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-05",
+   "cat": "market",
+   "weight": "market",
+   "title": "Worst day of 2026: Dow −3.4%",
+   "detail": "An AI and chip selloff erases the election rally. The Dow drops 1,833 points and the Nasdaq enters a correction.",
+   "sources": [
+    {
+     "label": "Fox Business",
+     "url": "https://www.foxbusiness.com/markets/stocks-nov-5-2026",
+     "kind": "news"
+    },
+    {
+     "label": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/dow-plunges-1-200-points-173500799.html",
+     "kind": "news"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-12",
+   "cat": "market",
+   "weight": "market",
+   "title": "Jensen Huang resigns as Nvidia CEO",
+   "detail": "Huang steps down after reports of extramarital affairs, and Nvidia falls more than 13% at the open. Over the following week the Dow slides into a correction.",
+   "sources": [
+    {
+     "label": "CNBC",
+     "url": "https://www.cnbc.com/2026/11/12/nvidia-nvda-jensen-huang-second-affair.html",
+     "kind": "news"
+    },
+    {
+     "label": "Quartz",
+     "url": "https://qz.com/nvidias-whiplash-weeks-what-caused-the-chipmakers-selloff-and-whats",
+     "kind": "news"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-16",
+   "cat": "war",
+   "weight": "minor",
+   "title": "Iran strikes US positions in the Gulf",
+   "detail": "IRGC drone and missile attacks on US radar sites and bases in Bahrain and Kuwait. Hormuz shipping is about 65% below pre-war levels.",
+   "sources": [
+    {
+     "label": "Breaking Points · Iran Bombs U.S. Bases, Tech Bros Beg For Nvidia To Take Back Jensen",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/11-16-26-iran-bombs-u-s-bases-tech-bros-beg-for-nvidia-to-take-back-jensen",
+     "kind": "bp"
+    },
+    {
+     "label": "Breaking Points · Iran Bombs Bahrain, Jeffries Backs Down On Funding Fight, AI Shutdowns Continue",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/11-23-26-iran-bombs-bahrain-jeffries-backs-down-on-funding-fight-ai-shutdowns-continue",
+     "kind": "bp"
+    },
+    {
+     "label": "Robert Pape · Why the Iran War Is NOT De-Escalating",
+     "url": "https://escalationtrap.substack.com/p/why-the-iran-war-is-not-de-escalating",
+     "kind": "pape"
+    },
+    {
+     "label": "Wikipedia timeline",
+     "url": "https://en.wikipedia.org/wiki/Timeline_of_the_2026_Iran_war#November",
+     "kind": "ref"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-23",
+   "cat": "market",
+   "weight": "market",
+   "title": "Huang reinstated: Dow +3.0%",
+   "detail": "Nvidia's board unanimously reinstates Huang 11 days later. Nvidia has its best day since 2003, adding nearly $1T in market value.",
+   "sources": [
+    {
+     "label": "Nvidia",
+     "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director",
+     "kind": "news"
+    },
+    {
+     "label": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/technology/article/nvidia-reinstates-jensen-huang-as-ceo-stock-rockets-141145439.html",
+     "kind": "news"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "cat": "fed",
+   "weight": "market",
+   "title": "Second hike: 4.00–4.25%",
+   "detail": "The Fed hikes again and signals two more in 2027. The next day, hot CPI data and AI-financing doubts send the Dow down 3.1%.",
+   "sources": [
+    {
+     "label": "CNBC",
+     "url": "https://www.cnbc.com/2026/12/09/fed-rate-decision-december-2026-live-updates.html",
+     "kind": "news"
+    },
+    {
+     "label": "Rolling Out",
+     "url": "https://rollingout.com/2026/12/10/dow-plunges-1400-points-after-fed-rates/",
+     "kind": "news"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "cat": "politics",
+   "weight": "minor",
+   "title": "Congress funds the war",
+   "detail": "Democratic leaders back down on the war-funding fight. Pape warns that Congress is funding a \"forever war.\"",
+   "sources": [
+    {
+     "label": "Breaking Points · Iran Bombs Bahrain, Jeffries Backs Down On Funding Fight, AI Shutdowns Continue",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/11-23-26-iran-bombs-bahrain-jeffries-backs-down-on-funding-fight-ai-shutdowns-continue",
+     "kind": "bp"
+    },
+    {
+     "label": "Robert Pape · Congress Funds a Forever War",
+     "url": "https://escalationtrap.substack.com/p/congress-funds-a-forever-war-the",
+     "kind": "pape"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "cat": "diplomacy",
+   "weight": "minor",
+   "title": "Pape: Iran is becoming a fourth great power",
+   "detail": "Pape estimates the Gulf balance of power has moved from roughly 60–20 in America's favor to about 40–40.",
+   "sources": [
+    {
+     "label": "Robert Pape · Iran Rising — The World's Fourth Great Power",
+     "url": "https://professorrobertpape.substack.com/p/iran-rising-the-worlds-fourth-great",
+     "kind": "pape"
+    },
+    {
+     "label": "Breaking Points · Protests Erupt In Israel, US Begs Ships To Transit Hormuz, Tucker Flames Rubio On Cuba Reg",
+     "url": "https://omny.fm/shows/breaking-points-with-krystal-and-saagar/12-14-26-protests-erupt-in-israel-us-begs-ships-to-transit-hormuz-tucker-flames-rubio-on-cuba-regime-change",
+     "kind": "bp"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "cat": "market",
+   "weight": "market",
+   "title": "Nvidia-led rally: Dow +2.2%",
+   "detail": "Tech rebounds, with Nvidia up about 12%, pushing the Dow back to positive for the year.",
+   "sources": [
+    {
+     "label": "Yahoo Finance",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-17-dow-sp-500-nasdaq-lutnick-hearing-micron-earnings-on-deck-091548221.html",
+     "kind": "news"
+    }
+   ]
+  }
+ ]
+}

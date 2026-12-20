@@ -14,6 +14,7 @@ A plain-English view of who represents you and what's moving, in the U.S. Congre
 | **Senate / House:** every member, when they're up for election, lame ducks | **WA Bills:** where every bill ended up and how your own legislators voted |
 | **Committees:** what each committee does and who sits on it | |
 | **Bills:** what's moving, how far it got, and what's in the news | |
+| **Iran War:** a timeline of the war's major events with gas, Brent crude and the Dow on the same timeline | |
 
 Click any member to see their bills and committees:
 
@@ -48,6 +49,17 @@ There's no server or framework, so there's little that can break:
 | `fetch_bills.py` | Congress bills and summaries | [Congress.gov API](https://api.congress.gov/) (needs a free key) |
 | `fetch_news.py` | news coverage per bill | Google News search |
 | `fetch_wa_bills.py` | WA bills and roll-call votes | WA Legislature web services |
+| `fetch_markets.py` | gas, Brent crude and Dow prices for the Iran War tab | EIA weekly gasoline survey, Yahoo Finance (BZ=F, ^DJI) |
+
+### The Iran War timeline
+
+`data/iran-war.json` is **curated by hand**, not fetched. Each event has a date, a type, a short summary and source links. The factual base is Wikipedia's *Timeline of the 2026 Iran war*; Breaking Points episodes and Robert Pape's analysis are linked on the events they covered. To add an event, copy an entry, keep `date` as `YYYY-MM-DD`, and use one of these types:
+
+- `war`, `oil` → shown as **War & shipping**
+- `diplomacy`, `politics` → shown as **Diplomacy & politics**
+- `market`, `fed` → shown as **Markets & Fed**
+
+Mark the biggest turning points `"weight": "major"` and they get a guide line through the charts. The prices refresh nightly with the other data.
 
 ### Hosting
 
