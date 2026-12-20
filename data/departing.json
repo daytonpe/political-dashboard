@@ -1,0 +1,534 @@
+{
+ "P000197": {
+  "reason": "Retiring",
+  "detail": "Nancy Pelosi retired."
+ },
+ "B001285": {
+  "reason": "Retiring",
+  "detail": "Julia Brownley retired."
+ },
+ "N000147": {
+  "reason": "Retiring",
+  "detail": "Eleanor Holmes Norton retired."
+ },
+ "W000808": {
+  "reason": "Retiring",
+  "detail": "Frederica Wilson retired."
+ },
+ "B001328": {
+  "reason": "Retiring",
+  "detail": "Everton Blair retired."
+ },
+ "K000385": {
+  "reason": "Ran for another office",
+  "detail": "Robin Kelly retired to run for the U.S. Senate."
+ },
+ "G000586": {
+  "reason": "Retiring",
+  "detail": "Chuy Garc\u00eda retired."
+ },
+ "D000096": {
+  "reason": "Retiring",
+  "detail": "Danny Davis retired."
+ },
+ "K000391": {
+  "reason": "Ran for another office",
+  "detail": "Raja Krishnamoorthi retired to run for the U.S. Senate."
+ },
+ "S001145": {
+  "reason": "Retiring",
+  "detail": "Jan Schakowsky retired."
+ },
+ "F000110": {
+  "reason": "Ran for another office",
+  "detail": "Cleo Fields retired to run for Louisiana State Senate due to redistricting."
+ },
+ "G000592": {
+  "reason": "Retiring",
+  "detail": "Jared Golden retired."
+ },
+ "H000874": {
+  "reason": "Retiring",
+  "detail": "Steny Hoyer retired."
+ },
+ "M001196": {
+  "reason": "Ran for another office",
+  "detail": "Seth Moulton retired to run for the U.S. Senate."
+ },
+ "S001215": {
+  "reason": "Ran for another office",
+  "detail": "Haley Stevens retired to run for the U.S. Senate."
+ },
+ "C001119": {
+  "reason": "Ran for another office",
+  "detail": "Angie Craig retired to run for the U.S. Senate."
+ },
+ "P000614": {
+  "reason": "Ran for another office",
+  "detail": "Chris Pappas retired to run for the U.S. Senate."
+ },
+ "W000822": {
+  "reason": "Retiring",
+  "detail": "Bonnie Watson Coleman retired."
+ },
+ "V000081": {
+  "reason": "Retiring",
+  "detail": "Nydia Vel\u00e1zquez retired."
+ },
+ "N000002": {
+  "reason": "Retiring",
+  "detail": "Jerry Nadler retired."
+ },
+ "E000296": {
+  "reason": "Retiring",
+  "detail": "Dwight Evans retired."
+ },
+ "C001068": {
+  "reason": "Retiring",
+  "detail": "Steve Cohen retired due to redistricting."
+ },
+ "C001130": {
+  "reason": "Ran for another office",
+  "detail": "Jasmine Crockett retired to run for the U.S. Senate."
+ },
+ "V000131": {
+  "reason": "Ran for another office",
+  "detail": "Marc Veasey retired (previously ran for Tarrant County Judge)."
+ },
+ "D000399": {
+  "reason": "Retiring",
+  "detail": "Lloyd Doggett retired due to redistricting."
+ },
+ "P000610": {
+  "reason": "Ran for another office",
+  "detail": "Stacey Plaskett retired to run for governor of the U.S. Virgin Islands."
+ },
+ "M001212": {
+  "reason": "Ran for another office",
+  "detail": "Barry Moore retired to run for the U.S. Senate."
+ },
+ "S001183": {
+  "reason": "Ran for another office",
+  "detail": "David Schweikert retired to run for governor of Arizona."
+ },
+ "B001302": {
+  "reason": "Ran for another office",
+  "detail": "Andy Biggs retired to run for governor of Arizona."
+ },
+ "I000056": {
+  "reason": "Retiring",
+  "detail": "Darrell Issa retired."
+ },
+ "D000628": {
+  "reason": "Retiring",
+  "detail": "Neal Dunn retired."
+ },
+ "W000806": {
+  "reason": "Retiring",
+  "detail": "Daniel Webster retired."
+ },
+ "B001260": {
+  "reason": "Retiring",
+  "detail": "Vern Buchanan retired."
+ },
+ "D000032": {
+  "reason": "Ran for another office",
+  "detail": "Byron Donalds retired to run for governor of Florida."
+ },
+ "C001103": {
+  "reason": "Ran for another office",
+  "detail": "Buddy Carter retired to run for the U.S. Senate."
+ },
+ "C001129": {
+  "reason": "Ran for another office",
+  "detail": "Mike Collins retired to run for the U.S. Senate."
+ },
+ "L000583": {
+  "reason": "Retiring",
+  "detail": "Barry Loudermilk retired."
+ },
+ "H001091": {
+  "reason": "Ran for another office",
+  "detail": "Ashley Hinson retired to run for the U.S. Senate."
+ },
+ "F000446": {
+  "reason": "Ran for another office",
+  "detail": "Randy Feenstra retired to run for governor of Iowa."
+ },
+ "B001282": {
+  "reason": "Ran for another office",
+  "detail": "Andy Barr retired to run for the U.S. Senate."
+ },
+ "L000595": {
+  "reason": "Ran for another office",
+  "detail": "Julia Letlow retired to run for the U.S. Senate."
+ },
+ "J000307": {
+  "reason": "Ran for another office",
+  "detail": "John James retired to run for governor of Michigan."
+ },
+ "G000546": {
+  "reason": "Retiring",
+  "detail": "Sam Graves retired."
+ },
+ "Z000018": {
+  "reason": "Retiring",
+  "detail": "Ryan Zinke retired."
+ },
+ "B001298": {
+  "reason": "Retiring",
+  "detail": "Don Bacon retired."
+ },
+ "A000369": {
+  "reason": "Retiring",
+  "detail": "Mark Amodei retired."
+ },
+ "S001196": {
+  "reason": "Ran for another office",
+  "detail": "Elise Stefanik retired (previously ran for governor of New York)."
+ },
+ "M000194": {
+  "reason": "Ran for another office",
+  "detail": "Nancy Mace retired to run for governor of South Carolina."
+ },
+ "N000190": {
+  "reason": "Ran for another office",
+  "detail": "Ralph Norman retired to run for governor of South Carolina and later for the U.S. Senate."
+ },
+ "J000301": {
+  "reason": "Ran for another office",
+  "detail": "Dusty Johnson retired to run for governor of South Dakota."
+ },
+ "R000612": {
+  "reason": "Ran for another office",
+  "detail": "John Rose retired to run for governor of Tennessee."
+ },
+ "L000603": {
+  "reason": "Retiring",
+  "detail": "Morgan Luttrell retired."
+ },
+ "M001157": {
+  "reason": "Retiring",
+  "detail": "Michael McCaul retired."
+ },
+ "A000375": {
+  "reason": "Retiring",
+  "detail": "Jodey Arrington retired."
+ },
+ "R000614": {
+  "reason": "Ran for another office",
+  "detail": "Chip Roy retired to run for attorney general of Texas."
+ },
+ "N000026": {
+  "reason": "Retiring",
+  "detail": "Troy Nehls retired."
+ },
+ "H001095": {
+  "reason": "Ran for another office",
+  "detail": "Wesley Hunt retired to run for the U.S. Senate."
+ },
+ "O000086": {
+  "reason": "Retiring",
+  "detail": "Burgess Owens retired."
+ },
+ "N000189": {
+  "reason": "Retiring",
+  "detail": "Dan Newhouse retired."
+ },
+ "T000165": {
+  "reason": "Ran for another office",
+  "detail": "Tom Tiffany retired to run for governor of Wisconsin."
+ },
+ "H001096": {
+  "reason": "Ran for another office",
+  "detail": "Harriet Hageman retired to run for the U.S. Senate."
+ },
+ "E000246": {
+  "reason": "Withdrew from race",
+  "detail": "Chuck Edwards originally won renomination in the Republican primaries on March 3, 2026, but dropped his re-election campaign on August 5 following a censure recommendation by the House Committee on Ethics."
+ },
+ "D000197": {
+  "reason": "Lost primary",
+  "detail": "Diana DeGette lost renomination to Melat Kiros."
+ },
+ "L000557": {
+  "reason": "Lost primary",
+  "detail": "John B. Larson lost renomination to Luke Bronin."
+ },
+ "T000488": {
+  "reason": "Lost primary",
+  "detail": "Shri Thanedar lost renomination to Donavan McKinney."
+ },
+ "G000599": {
+  "reason": "Lost primary",
+  "detail": "Dan Goldman lost renomination to Brad Lander."
+ },
+ "E000297": {
+  "reason": "Lost primary",
+  "detail": "Adriano Espaillat lost renomination to Darializa Avila Chevalier."
+ },
+ "G000553": {
+  "reason": "Lost primary",
+  "detail": "Al Green lost a redistricting race to fellow incumbent Christian Menefee."
+ },
+ "J000310": {
+  "reason": "Lost primary",
+  "detail": "Julie Johnson lost renomination to Colin Allred."
+ },
+ "M001216": {
+  "reason": "Lost primary",
+  "detail": "Cory Mills lost renomination to Ryan Elijah."
+ },
+ "M001184": {
+  "reason": "Lost primary",
+  "detail": "Thomas Massie lost renomination to Ed Gallrein."
+ },
+ "O000175": {
+  "reason": "Lost primary",
+  "detail": "Andy Ogles lost renomination to Charlie Hatcher."
+ },
+ "C001120": {
+  "reason": "Lost primary",
+  "detail": "Dan Crenshaw lost renomination to Steve Toth."
+ },
+ "C001133": {
+  "reason": "Lost re-election",
+  "detail": "Juan Ciscomani lost to JoAnna Mendoza."
+ },
+ "G000607": {
+  "reason": "Lost re-election",
+  "detail": "James Gallagher lost to Mike McGuire."
+ },
+ "V000129": {
+  "reason": "Lost re-election",
+  "detail": "David Valadao lost to Randy Villegas."
+ },
+ "K000397": {
+  "reason": "Lost re-election",
+  "detail": "Young Kim lost to fellow Republican incumbent Ken Calvert."
+ },
+ "B000825": {
+  "reason": "Lost re-election",
+  "detail": "Lauren Boebert lost to Eileen Laubacher."
+ },
+ "C001137": {
+  "reason": "Lost re-election",
+  "detail": "Jeff Crank lost to Jessica Killin."
+ },
+ "E000300": {
+  "reason": "Lost re-election",
+  "detail": "Gabe Evans lost to Manny Rutinel."
+ },
+ "M001219": {
+  "reason": "Lost re-election",
+  "detail": "James Moylan lost to Alicia Limtiaco."
+ },
+ "S000929": {
+  "reason": "Lost re-election",
+  "detail": "Victoria Spartz lost to J. D. Ford."
+ },
+ "M001215": {
+  "reason": "Lost re-election",
+  "detail": "Mariannette Miller-Meeks lost to Christina Bohannan."
+ },
+ "N000193": {
+  "reason": "Lost re-election",
+  "detail": "Zach Nunn lost to Sarah Trone Garriott."
+ },
+ "H001058": {
+  "reason": "Lost re-election",
+  "detail": "Bill Huizenga lost to Sean McCann."
+ },
+ "B001321": {
+  "reason": "Lost re-election",
+  "detail": "Tom Barrett lost to William Lawrence."
+ },
+ "F000475": {
+  "reason": "Lost re-election",
+  "detail": "Brad Finstad lost to Jake Johnson."
+ },
+ "W000812": {
+  "reason": "Lost re-election",
+  "detail": "Ann Wagner lost to Fred Wellman."
+ },
+ "V000133": {
+  "reason": "Lost re-election",
+  "detail": "Jeff Van Drew lost to Zack Mullock."
+ },
+ "K000398": {
+  "reason": "Lost re-election",
+  "detail": "Thomas Kean Jr. lost to Rebecca Bennett."
+ },
+ "L000599": {
+  "reason": "Lost re-election",
+  "detail": "Mike Lawler lost to Cait Conley."
+ },
+ "M001210": {
+  "reason": "Lost re-election",
+  "detail": "Greg Murphy lost to Raymond Smith Jr."
+ },
+ "F000450": {
+  "reason": "Lost re-election",
+  "detail": "Virginia Foxx lost to Chuck Hubbard."
+ },
+ "M001240": {
+  "reason": "Lost re-election",
+  "detail": "Addison McDowell lost to Cyril Jefferson."
+ },
+ "H001067": {
+  "reason": "Lost re-election",
+  "detail": "Richard Hudson lost to Richard Ojeda."
+ },
+ "K000405": {
+  "reason": "Lost re-election",
+  "detail": "Brad Knott lost to Paul Barringer."
+ },
+ "M001236": {
+  "reason": "Lost re-election",
+  "detail": "Tim Moore lost to LaKesha Womack."
+ },
+ "M001222": {
+  "reason": "Lost re-election",
+  "detail": "Max Miller lost to Brian Poindexter."
+ },
+ "T000463": {
+  "reason": "Lost re-election",
+  "detail": "Mike Turner lost to Kristina Knickerbocker."
+ },
+ "C001126": {
+  "reason": "Lost re-election",
+  "detail": "Mike Carey lost to Don Leonard."
+ },
+ "F000466": {
+  "reason": "Lost re-election",
+  "detail": "Brian Fitzpatrick lost to Bob Harvie."
+ },
+ "M001230": {
+  "reason": "Lost re-election",
+  "detail": "Ryan Mackenzie lost to Bob Brooks."
+ },
+ "B001327": {
+  "reason": "Lost re-election",
+  "detail": "Rob Bresnahan lost to Paige Cognetti."
+ },
+ "P000605": {
+  "reason": "Lost re-election",
+  "detail": "Scott Perry lost to Janelle Stelson."
+ },
+ "D000616": {
+  "reason": "Lost re-election",
+  "detail": "Scott DesJarlais lost to Victoria Broderick."
+ },
+ "D000594": {
+  "reason": "Lost re-election",
+  "detail": "Monica De La Cruz lost to Bobby Pulido."
+ },
+ "W000804": {
+  "reason": "Lost re-election",
+  "detail": "Rob Wittman lost to Shannon Taylor."
+ },
+ "K000399": {
+  "reason": "Lost re-election",
+  "detail": "Jen Kiggans lost to Elaine Luria."
+ },
+ "S001213": {
+  "reason": "Lost re-election",
+  "detail": "Bryan Steil lost to Mitchell Berman."
+ },
+ "V000135": {
+  "reason": "Lost re-election",
+  "detail": "Derrick Van Orden lost to Rebecca Cooke."
+ },
+ "T000460": {
+  "reason": "Lost re-election",
+  "detail": "Mike Thompson lost to fellow Democrat Eric Jones."
+ },
+ "G000585": {
+  "reason": "Lost re-election",
+  "detail": "Jimmy Gomez lost to fellow Democrat Angela Gonzales-Torres."
+ },
+ "K000401": {
+  "reason": "Lost re-election",
+  "detail": "Kevin Kiley lost to Richard Pan."
+ },
+ "T000278": {
+  "reason": "Retiring",
+  "detail": "Successor: Barry Moore"
+ },
+ "D000563": {
+  "reason": "Retiring",
+  "detail": "Successor: Juliana Stratton"
+ },
+ "E000295": {
+  "reason": "Retiring",
+  "detail": "Successor: Josh Turek"
+ },
+ "M000355": {
+  "reason": "Retiring",
+  "detail": "Successor: Andy Barr"
+ },
+ "P000595": {
+  "reason": "Retiring",
+  "detail": "Successor: Abdul El-Sayed"
+ },
+ "S001203": {
+  "reason": "Retiring",
+  "detail": "Successor: Peggy Flanagan"
+ },
+ "D000618": {
+  "reason": "Retiring",
+  "detail": "Successor: Kurt Alme"
+ },
+ "S001181": {
+  "reason": "Retiring",
+  "detail": "Successor: Chris Pappas"
+ },
+ "T000476": {
+  "reason": "Retiring",
+  "detail": "Successor: Roy Cooper"
+ },
+ "L000571": {
+  "reason": "Retiring",
+  "detail": "Successor: Harriet Hageman"
+ },
+ "C001075": {
+  "reason": "Lost primary",
+  "detail": "Lost to Julia Letlow"
+ },
+ "C001056": {
+  "reason": "Lost primary",
+  "detail": "Lost to Ken Paxton"
+ },
+ "S001198": {
+  "reason": "Lost re-election",
+  "detail": "Lost to Mary Peltola"
+ },
+ "M001198": {
+  "reason": "Lost re-election",
+  "detail": "Lost to Adam Hamilton"
+ },
+ "C001035": {
+  "reason": "Lost re-election",
+  "detail": "Lost to Troy Jackson"
+ },
+ "H001079": {
+  "reason": "Lost re-election",
+  "detail": "Lost to Scott Colom"
+ },
+ "H001104": {
+  "reason": "Lost re-election",
+  "detail": "Lost to Sherrod Brown"
+ },
+ "G000608": {
+  "reason": "Lost re-election",
+  "detail": "Lost to Annie Andrews"
+ },
+ "K000367": {
+  "reason": "Resigning early",
+  "detail": ""
+ },
+ "B001243": {
+  "reason": "Resigning early",
+  "detail": ""
+ }
+}

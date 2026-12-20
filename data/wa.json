@@ -1,0 +1,3226 @@
+{
+ "updated": "2026-12-06",
+ "presiding": [
+  {
+   "name": "Denny Heck",
+   "title": "Lieutenant Governor, President of the Senate"
+  }
+ ],
+ "members": [
+  {
+   "id": "wa29877",
+   "name": "Davina Duerr",
+   "last": "Duerr",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 1,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7928",
+   "email": "davina.duerr@leg.wa.gov",
+   "committees": [
+    "wa-31642",
+    "wa-31646",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa26168",
+   "name": "Shelley Kloba",
+   "last": "Kloba",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 1,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7900",
+   "email": "shelley.kloba@leg.wa.gov",
+   "committees": [
+    "wa-31640",
+    "wa-31642",
+    "wa-31632"
+   ]
+  },
+  {
+   "id": "wa24075",
+   "name": "Andrew Barkis",
+   "last": "Barkis",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 2,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7824",
+   "email": "andrew.barkis@leg.wa.gov",
+   "committees": [
+    "wa-31633",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa35413",
+   "name": "Matt Marshall",
+   "last": "Marshall",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 2,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7912",
+   "email": "Matt.Marshall@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31641",
+    "wa-31644"
+   ]
+  },
+  {
+   "id": "wa35429",
+   "name": "Natasha Hill",
+   "last": "Hill",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 3,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7888",
+   "email": "Natasha.Hill@leg.wa.gov",
+   "committees": [
+    "wa-31635",
+    "wa-31631",
+    "wa-31633"
+   ]
+  },
+  {
+   "id": "wa9207",
+   "name": "Timm Ormsby",
+   "last": "Ormsby",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 3,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7946",
+   "email": "timm.ormsby@leg.wa.gov",
+   "committees": [
+    "wa-31634"
+   ]
+  },
+  {
+   "id": "wa31521",
+   "name": "Rob Chase",
+   "last": "Chase",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 4,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7984",
+   "email": "Rob.Chase@leg.wa.gov",
+   "committees": [
+    "wa-31641",
+    "wa-31643",
+    "wa-31650"
+   ]
+  },
+  {
+   "id": "wa34035",
+   "name": "Suzanne Schmidt",
+   "last": "Schmidt",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 4,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7820",
+   "email": "Suzanne.Schmidt@leg.wa.gov",
+   "committees": [
+    "wa-31645",
+    "wa-31638",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa29092",
+   "name": "Lisa Callan",
+   "last": "Callan",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 5,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7876",
+   "email": "Lisa.Callan@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31635",
+    "wa-31641"
+   ]
+  },
+  {
+   "id": "wa27391",
+   "name": "Zach Hall",
+   "last": "Hall",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 5,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7852",
+   "email": "HALL_ZA@leg.wa.gov",
+   "committees": [
+    "wa-31642",
+    "wa-31646",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa29093",
+   "name": "Jenny Graham",
+   "last": "Graham",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 6,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7962",
+   "email": "jenny.graham@leg.wa.gov",
+   "committees": [
+    "wa-31636",
+    "wa-31647",
+    "wa-31638"
+   ]
+  },
+  {
+   "id": "wa26170",
+   "name": "Mike Volz",
+   "last": "Volz",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 6,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7922",
+   "email": "mike.volz@leg.wa.gov",
+   "committees": [
+    "wa-31640",
+    "wa-31632",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa35407",
+   "name": "Hunter Abell",
+   "last": "Abell",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 7,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7988",
+   "email": "Hunter.Abell@leg.wa.gov",
+   "committees": [
+    "wa-31636",
+    "wa-31642",
+    "wa-31643",
+    "wa-31652"
+   ]
+  },
+  {
+   "id": "wa35409",
+   "name": "Andrew Engell",
+   "last": "Engell",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 7,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7908",
+   "email": "Andrew.Engell@leg.wa.gov",
+   "committees": [
+    "wa-31649",
+    "wa-31644",
+    "wa-31633",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa34025",
+   "name": "Stephanie Barnard",
+   "last": "Barnard",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 8,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7986",
+   "email": "Stephanie.Barnard@leg.wa.gov",
+   "committees": [
+    "wa-31635",
+    "wa-31642",
+    "wa-31652",
+    "wa-31632"
+   ]
+  },
+  {
+   "id": "wa34027",
+   "name": "April Connors",
+   "last": "Connors",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 8,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7882",
+   "email": "April.Connors@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31633",
+    "wa-31652"
+   ]
+  },
+  {
+   "id": "wa21490",
+   "name": "Mary Dye",
+   "last": "Dye",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 9,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7942",
+   "email": "mary.dye@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31635",
+    "wa-31642"
+   ]
+  },
+  {
+   "id": "wa13209",
+   "name": "Joe Schmick",
+   "last": "Schmick",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 9,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7844",
+   "email": "joe.schmick@leg.wa.gov",
+   "committees": [
+    "wa-31649",
+    "wa-31634",
+    "wa-31644"
+   ]
+  },
+  {
+   "id": "wa29095",
+   "name": "Dave Paul",
+   "last": "Paul",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 10,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7914",
+   "email": "dave.paul@leg.wa.gov",
+   "committees": [
+    "wa-31638",
+    "wa-31632",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa34050",
+   "name": "Clyde Shavers",
+   "last": "Shavers",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 10,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7884",
+   "email": "Clyde.Shavers@leg.wa.gov",
+   "committees": [
+    "wa-31641",
+    "wa-31644",
+    "wa-31632"
+   ]
+  },
+  {
+   "id": "wa17227",
+   "name": "Steve Bergquist",
+   "last": "Bergquist",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 11,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7862",
+   "email": "steve.bergquist@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31631",
+    "wa-31641"
+   ]
+  },
+  {
+   "id": "wa31523",
+   "name": "David Hackney",
+   "last": "Hackney",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 11,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7956",
+   "email": "David.Hackney@leg.wa.gov",
+   "committees": [
+    "wa-31640",
+    "wa-31642",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa35408",
+   "name": "Brian Burnett",
+   "last": "Burnett",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 12,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7954",
+   "email": "Brian.Burnett@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31636",
+    "wa-31647",
+    "wa-31631"
+   ]
+  },
+  {
+   "id": "wa10546",
+   "name": "Mike Steele",
+   "last": "Steele",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 12,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7832",
+   "email": "mike.steele@leg.wa.gov",
+   "committees": [
+    "wa-31635",
+    "wa-31640",
+    "wa-31641"
+   ]
+  },
+  {
+   "id": "wa20761",
+   "name": "Tom Dent",
+   "last": "Dent",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 13,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7932",
+   "email": "tom.dent@leg.wa.gov",
+   "committees": [
+    "wa-31649",
+    "wa-31631",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa29318",
+   "name": "Alex Ybarra",
+   "last": "Ybarra",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 13,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7808",
+   "email": "alex.ybarra@leg.wa.gov",
+   "committees": [
+    "wa-31642",
+    "wa-31645",
+    "wa-31638"
+   ]
+  },
+  {
+   "id": "wa35412",
+   "name": "Deb Manjarrez",
+   "last": "Manjarrez",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 14,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7856",
+   "email": "Deb.Manjarrez@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31644",
+    "wa-31633"
+   ]
+  },
+  {
+   "id": "wa35414",
+   "name": "Gloria Mendoza",
+   "last": "Mendoza",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 14,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7960",
+   "email": "Gloria.Mendoza@leg.wa.gov",
+   "committees": [
+    "wa-31642",
+    "wa-31638",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa29097",
+   "name": "Chris Corry",
+   "last": "Corry",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 15,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7810",
+   "email": "chris.corry@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31640",
+    "wa-31652"
+   ]
+  },
+  {
+   "id": "wa29098",
+   "name": "Jeremie Dufault",
+   "last": "Dufault",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 15,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7874",
+   "email": "DUFAULT_JE@leg.wa.gov",
+   "committees": [
+    "wa-31640",
+    "wa-31633",
+    "wa-31652"
+   ]
+  },
+  {
+   "id": "wa31524",
+   "name": "Mark Klicker",
+   "last": "Klicker",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 16,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7836",
+   "email": "Mark.Klicker@leg.wa.gov",
+   "committees": [
+    "wa-31642",
+    "wa-31646",
+    "wa-31652",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa20837",
+   "name": "Skyler Rude",
+   "last": "Rude",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 16,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7828",
+   "email": "skyler.rude@leg.wa.gov",
+   "committees": [],
+   "unconfirmed": true
+  },
+  {
+   "id": "wa35431",
+   "name": "David Stuebe",
+   "last": "Stuebe",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 17,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7976",
+   "email": "David.Stuebe@leg.wa.gov",
+   "committees": [
+    "wa-31642",
+    "wa-31644",
+    "wa-31646",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa34038",
+   "name": "Kevin Waters",
+   "last": "Waters",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 17,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7994",
+   "email": "Kevin.Waters@leg.wa.gov",
+   "committees": [
+    "wa-31635",
+    "wa-31652",
+    "wa-31650",
+    "wa-31632"
+   ]
+  },
+  {
+   "id": "wa35422",
+   "name": "John Ley",
+   "last": "Ley",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 18,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7812",
+   "email": "John.Ley@leg.wa.gov",
+   "committees": [
+    "wa-31642",
+    "wa-31638",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa34032",
+   "name": "Stephanie McClintock",
+   "last": "McClintock",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 18,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7850",
+   "email": "Stephanie.McClintock@leg.wa.gov",
+   "committees": [
+    "wa-31649",
+    "wa-31635",
+    "wa-31640"
+   ]
+  },
+  {
+   "id": "wa31525",
+   "name": "Joel McEntire",
+   "last": "McEntire",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 19,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7870",
+   "email": "Joel.McEntire@leg.wa.gov",
+   "committees": [
+    "wa-31641",
+    "wa-31645",
+    "wa-31638"
+   ]
+  },
+  {
+   "id": "wa27181",
+   "name": "Jim Walsh",
+   "last": "Walsh",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 19,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7806",
+   "email": "jim.walsh@leg.wa.gov",
+   "committees": [
+    "wa-31635",
+    "wa-31636",
+    "wa-31650"
+   ]
+  },
+  {
+   "id": "wa31526",
+   "name": "Peter Abbarno",
+   "last": "Abbarno",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 20,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7896",
+   "email": "Peter.Abbarno@leg.wa.gov",
+   "committees": [
+    "wa-31635",
+    "wa-31640",
+    "wa-31642",
+    "wa-31652"
+   ]
+  },
+  {
+   "id": "wa7635",
+   "name": "Ed Orcutt",
+   "last": "Orcutt",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 20,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7990",
+   "email": "ed.orcutt@leg.wa.gov",
+   "committees": [
+    "wa-31649",
+    "wa-31643",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa18546",
+   "name": "Lillian Ortiz-Self",
+   "last": "Ortiz-Self",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 21,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7972",
+   "email": "lillian.ortiz-self@leg.wa.gov",
+   "committees": [
+    "wa-31631",
+    "wa-31641",
+    "wa-31645",
+    "wa-31652"
+   ]
+  },
+  {
+   "id": "wa20755",
+   "name": "Strom Peterson",
+   "last": "Peterson",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 21,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7950",
+   "email": "strom.peterson@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31636",
+    "wa-31633"
+   ]
+  },
+  {
+   "id": "wa26175",
+   "name": "Beth Doglio",
+   "last": "Doglio",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 22,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7940",
+   "email": "beth.doglio@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31642",
+    "wa-31650"
+   ]
+  },
+  {
+   "id": "wa35415",
+   "name": "Lisa Parshley",
+   "last": "Parshley",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 22,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7992",
+   "email": "Lisa.Parshley@leg.wa.gov",
+   "committees": [
+    "wa-31635",
+    "wa-31644",
+    "wa-31646"
+   ]
+  },
+  {
+   "id": "wa34760",
+   "name": "Greg Nance",
+   "last": "Nance",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 23,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7842",
+   "email": "Greg.Nance@leg.wa.gov",
+   "committees": [
+    "wa-31649",
+    "wa-31638",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa31527",
+   "name": "Tarra Simmons",
+   "last": "Simmons",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 23,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7934",
+   "email": "Tarra.Simmons@leg.wa.gov",
+   "committees": [
+    "wa-31647",
+    "wa-31644",
+    "wa-31652",
+    "wa-31632"
+   ]
+  },
+  {
+   "id": "wa34240",
+   "name": "Adam Bernbaum",
+   "last": "Bernbaum",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 24,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7916",
+   "email": "BERNBAUM_AD@leg.wa.gov",
+   "committees": [
+    "wa-31649",
+    "wa-31631",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa15816",
+   "name": "Steve Tharinger",
+   "last": "Tharinger",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 24,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7904",
+   "email": "steve.tharinger@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31635",
+    "wa-31644"
+   ]
+  },
+  {
+   "id": "wa31528",
+   "name": "Cyndy Jacobsen",
+   "last": "Jacobsen",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 25,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7968",
+   "email": "Cyndy.Jacobsen@leg.wa.gov",
+   "committees": [
+    "wa-31636",
+    "wa-31643",
+    "wa-31633"
+   ]
+  },
+  {
+   "id": "wa35411",
+   "name": "Michael Keaton",
+   "last": "Keaton",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 25,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7948",
+   "email": "Michael.Keaton@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31641",
+    "wa-31638",
+    "wa-31632"
+   ]
+  },
+  {
+   "id": "wa20893",
+   "name": "Adison Richards",
+   "last": "Richards",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 26,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7964",
+   "email": "RICHARDS_AD@leg.wa.gov",
+   "committees": [
+    "wa-31649",
+    "wa-31633",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa20760",
+   "name": "Michelle Valdez",
+   "last": "Valdez",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 26,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7802",
+   "email": "Michelle.Valdez@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31644"
+   ]
+  },
+  {
+   "id": "wa17241",
+   "name": "Jake Fey",
+   "last": "Fey",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 27,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7974",
+   "email": "jake.fey@leg.wa.gov",
+   "committees": [
+    "wa-31642",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa15817",
+   "name": "Laurie Jinkins",
+   "last": "Jinkins",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 27,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7930",
+   "email": "laurie.jinkins@leg.wa.gov",
+   "committees": [
+    "wa-31652"
+   ]
+  },
+  {
+   "id": "wa31529",
+   "name": "Dan Bronoske",
+   "last": "Bronoske",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 28,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7958",
+   "email": "Dan.Bronoske@leg.wa.gov",
+   "committees": [
+    "wa-31644",
+    "wa-31645",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa29102",
+   "name": "Mari Leavitt",
+   "last": "Leavitt",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 28,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7890",
+   "email": "mari.leavitt@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31635",
+    "wa-31638",
+    "wa-31652"
+   ]
+  },
+  {
+   "id": "wa27494",
+   "name": "Sharlett Mena",
+   "last": "Mena",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 29,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7996",
+   "email": "sharlett.mena@leg.wa.gov",
+   "committees": [
+    "wa-31642",
+    "wa-31643",
+    "wa-31650"
+   ]
+  },
+  {
+   "id": "wa29103",
+   "name": "Melanie Morgan",
+   "last": "Morgan",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 29,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7906",
+   "email": "melanie.morgan@leg.wa.gov",
+   "committees": [
+    "wa-31649",
+    "wa-31635",
+    "wa-31640",
+    "wa-31652"
+   ]
+  },
+  {
+   "id": "wa27182",
+   "name": "Kristine Reeves",
+   "last": "Reeves",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 30,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7830",
+   "email": "kristine.reeves@leg.wa.gov",
+   "committees": [
+    "wa-31649",
+    "wa-31640",
+    "wa-31641"
+   ]
+  },
+  {
+   "id": "wa31530",
+   "name": "Jamila Taylor",
+   "last": "Taylor",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 30,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7898",
+   "email": "Jamila.Taylor@leg.wa.gov",
+   "committees": [
+    "wa-31636",
+    "wa-31631",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa35416",
+   "name": "Joshua Penner",
+   "last": "Penner",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 31,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7866",
+   "email": "Joshua.Penner@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31631",
+    "wa-31643",
+    "wa-31632"
+   ]
+  },
+  {
+   "id": "wa20756",
+   "name": "Drew Stokesbary",
+   "last": "Stokesbary",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 31,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7846",
+   "email": "drew.stokesbary@leg.wa.gov",
+   "committees": [
+    "wa-31652"
+   ]
+  },
+  {
+   "id": "wa29104",
+   "name": "Lauren Davis",
+   "last": "Davis",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 32,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7910",
+   "email": "Lauren.Davis@leg.wa.gov",
+   "committees": [
+    "wa-31635",
+    "wa-31647",
+    "wa-31644",
+    "wa-31652"
+   ]
+  },
+  {
+   "id": "wa15736",
+   "name": "Cindy Ryu",
+   "last": "Ryu",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 32,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7880",
+   "email": "cindy.ryu@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31640",
+    "wa-31632"
+   ]
+  },
+  {
+   "id": "wa18264",
+   "name": "Mia Gregerson",
+   "last": "Gregerson",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 33,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7868",
+   "email": "mia.gregerson@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31633"
+   ]
+  },
+  {
+   "id": "wa35464",
+   "name": "Edwin Obras",
+   "last": "Obras",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 33,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7834",
+   "email": "Edwin.Obras@leg.wa.gov",
+   "committees": [
+    "wa-31647",
+    "wa-31644",
+    "wa-31645"
+   ]
+  },
+  {
+   "id": "wa13198",
+   "name": "Joe Fitzgibbon",
+   "last": "Fitzgibbon",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 34,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7952",
+   "email": "joe.fitzgibbon@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31652"
+   ]
+  },
+  {
+   "id": "wa15410",
+   "name": "Brianna Thomas",
+   "last": "Thomas",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 34,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7978",
+   "email": "THOMAS_BR@leg.wa.gov",
+   "committees": [
+    "wa-31633",
+    "wa-31638",
+    "wa-31632"
+   ]
+  },
+  {
+   "id": "wa34029",
+   "name": "Travis Couture",
+   "last": "Couture",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 35,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7902",
+   "email": "Travis.Couture@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31641"
+   ]
+  },
+  {
+   "id": "wa20752",
+   "name": "Dan Griffey",
+   "last": "Griffey",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 35,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7966",
+   "email": "dan.griffey@leg.wa.gov",
+   "committees": [
+    "wa-31647",
+    "wa-31646",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa31531",
+   "name": "Liz Berry",
+   "last": "Berry",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 36,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7860",
+   "email": "Liz.Berry@leg.wa.gov",
+   "committees": [
+    "wa-31640",
+    "wa-31642",
+    "wa-31645"
+   ]
+  },
+  {
+   "id": "wa34033",
+   "name": "Julia Reed",
+   "last": "Reed",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 36,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7814",
+   "email": "Julia.Reed@leg.wa.gov",
+   "committees": [
+    "wa-31633",
+    "wa-31638",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa3483",
+   "name": "Sharon Tomiko Santos",
+   "last": "Santos",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 37,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7944",
+   "email": "sharontomiko.santos@leg.wa.gov",
+   "committees": [
+    "wa-31640",
+    "wa-31641",
+    "wa-31643"
+   ]
+  },
+  {
+   "id": "wa34036",
+   "name": "Chipalo Street",
+   "last": "Street",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 37,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7838",
+   "email": "Chipalo.Street@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31642",
+    "wa-31643"
+   ]
+  },
+  {
+   "id": "wa34028",
+   "name": "Julio Cortes",
+   "last": "Cortes",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 38,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7840",
+   "email": "Julio.Cortes@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31631",
+    "wa-31632"
+   ]
+  },
+  {
+   "id": "wa31542",
+   "name": "Mary Fosse",
+   "last": "Fosse",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 38,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7864",
+   "email": "Mary.Fosse@leg.wa.gov",
+   "committees": [
+    "wa-31635",
+    "wa-31647",
+    "wa-31645"
+   ]
+  },
+  {
+   "id": "wa27988",
+   "name": "Carolyn Eslick",
+   "last": "Eslick",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 39,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7816",
+   "email": "carolyn.eslick@leg.wa.gov",
+   "committees": [
+    "wa-31635",
+    "wa-31631",
+    "wa-31641"
+   ]
+  },
+  {
+   "id": "wa34031",
+   "name": "Sam Low",
+   "last": "Low",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 39,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7967",
+   "email": "Sam.Low@leg.wa.gov",
+   "committees": [
+    "wa-31644",
+    "wa-31633",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa29106",
+   "name": "Debra Lekanoff",
+   "last": "Lekanoff",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 40,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7800",
+   "email": "debra.lekanoff@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31644",
+    "wa-31633",
+    "wa-31652"
+   ]
+  },
+  {
+   "id": "wa30127",
+   "name": "Alex Ramel",
+   "last": "Ramel",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 40,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7970",
+   "email": "alex.ramel@leg.wa.gov",
+   "committees": [
+    "wa-31642",
+    "wa-31643",
+    "wa-31652",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa29107",
+   "name": "My-Linh Thai",
+   "last": "Thai",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 41,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7926",
+   "email": "my-linh.thai@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31636",
+    "wa-31644",
+    "wa-31652"
+   ]
+  },
+  {
+   "id": "wa35736",
+   "name": "Janice Zahn",
+   "last": "Zahn",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 41,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7894",
+   "email": "Janice.Zahn@leg.wa.gov",
+   "committees": [
+    "wa-31643",
+    "wa-31633",
+    "wa-31646",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa31533",
+   "name": "Alicia Rule",
+   "last": "Rule",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 42,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7980",
+   "email": "Alicia.Rule@leg.wa.gov",
+   "committees": [
+    "wa-31635",
+    "wa-31641",
+    "wa-31644"
+   ]
+  },
+  {
+   "id": "wa34037",
+   "name": "Joe Timmons",
+   "last": "Timmons",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 42,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7854",
+   "email": "Joe.Timmons@leg.wa.gov",
+   "committees": [
+    "wa-31633",
+    "wa-31638",
+    "wa-31652",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa26178",
+   "name": "Nicole Macri",
+   "last": "Macri",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 43,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7826",
+   "email": "nicole.macri@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31644"
+   ]
+  },
+  {
+   "id": "wa35430",
+   "name": "Shaun Scott",
+   "last": "Scott",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 43,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7920",
+   "email": "Shaun.Scott@leg.wa.gov",
+   "committees": [
+    "wa-31641",
+    "wa-31643",
+    "wa-31645"
+   ]
+  },
+  {
+   "id": "wa31534",
+   "name": "April Berg",
+   "last": "Berg",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 44,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7892",
+   "email": "April.Berg@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31643"
+   ]
+  },
+  {
+   "id": "wa33818",
+   "name": "Brandy Donaghy",
+   "last": "Donaghy",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 44,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7804",
+   "email": "Brandy.Donaghy@leg.wa.gov",
+   "committees": [
+    "wa-31640",
+    "wa-31641",
+    "wa-31632",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa11999",
+   "name": "Roger Goodman",
+   "last": "Goodman",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 45,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7878",
+   "email": "roger.goodman@leg.wa.gov",
+   "committees": [
+    "wa-31636",
+    "wa-31647",
+    "wa-31631"
+   ]
+  },
+  {
+   "id": "wa10039",
+   "name": "Larry Springer",
+   "last": "Springer",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 45,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7822",
+   "email": "larry.springer@leg.wa.gov",
+   "committees": [
+    "wa-31649",
+    "wa-31634",
+    "wa-31643",
+    "wa-31652"
+   ]
+  },
+  {
+   "id": "wa34030",
+   "name": "Darya Farivar",
+   "last": "Farivar",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 46,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7818",
+   "email": "Darya.Farivar@leg.wa.gov",
+   "committees": [
+    "wa-31636",
+    "wa-31647",
+    "wa-31652",
+    "wa-31650"
+   ]
+  },
+  {
+   "id": "wa16596",
+   "name": "Gerry Pollet",
+   "last": "Pollet",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 46,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7886",
+   "email": "gerry.pollet@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31641",
+    "wa-31638"
+   ]
+  },
+  {
+   "id": "wa11403",
+   "name": "Debra Entenman",
+   "last": "Entenman",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 47,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7918",
+   "email": "Debra.Entenman@leg.wa.gov",
+   "committees": [
+    "wa-31636",
+    "wa-31633",
+    "wa-31638",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa34023",
+   "name": "Chris Stearns",
+   "last": "Stearns",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 47,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7858",
+   "email": "Chris.Stearns@leg.wa.gov",
+   "committees": [
+    "wa-31635",
+    "wa-31642",
+    "wa-31652",
+    "wa-31650"
+   ]
+  },
+  {
+   "id": "wa35655",
+   "name": "Osman Salahuddin",
+   "last": "Salahuddin",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 48,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7936",
+   "email": "Osman.Salahuddin@leg.wa.gov",
+   "committees": [
+    "wa-31635",
+    "wa-31636",
+    "wa-31638"
+   ]
+  },
+  {
+   "id": "wa29109",
+   "name": "Amy Walen",
+   "last": "Walen",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 48,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7848",
+   "email": "amy.walen@leg.wa.gov",
+   "committees": [
+    "wa-31636",
+    "wa-31640",
+    "wa-31643"
+   ]
+  },
+  {
+   "id": "wa17279",
+   "name": "Monica Jurado Stonier",
+   "last": "Stonier",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 49,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7872",
+   "email": "monica.stonier@leg.wa.gov",
+   "committees": [
+    "wa-31634",
+    "wa-31641",
+    "wa-31644",
+    "wa-31652"
+   ]
+  },
+  {
+   "id": "wa16462",
+   "name": "Sharon Wylie",
+   "last": "Wylie",
+   "chamber": "wa-house",
+   "state": "WA",
+   "district": 49,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7924",
+   "email": "sharon.wylie@leg.wa.gov",
+   "committees": [
+    "wa-31642",
+    "wa-31643",
+    "wa-31651"
+   ]
+  },
+  {
+   "id": "wa15809",
+   "name": "Derek Stanford",
+   "last": "Stanford",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 1,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7600",
+   "email": "derek.stanford@leg.wa.gov",
+   "committees": [
+    "wa-29195",
+    "wa-28244",
+    "wa-456"
+   ]
+  },
+  {
+   "id": "wa2584",
+   "name": "Jim McCune",
+   "last": "McCune",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 2,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7602",
+   "email": "jim.mccune@leg.wa.gov",
+   "committees": [
+    "wa-29195",
+    "wa-12228",
+    "wa-28245"
+   ]
+  },
+  {
+   "id": "wa15706",
+   "name": "Marcus Riccelli",
+   "last": "Riccelli",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 3,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7604",
+   "email": "marcus.riccelli@leg.wa.gov",
+   "committees": [
+    "wa-28241",
+    "wa-209",
+    "wa-28245",
+    "wa-456"
+   ]
+  },
+  {
+   "id": "wa18458",
+   "name": "Leonard Christian",
+   "last": "Christian",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 4,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7606",
+   "email": "leonard.christian@leg.wa.gov",
+   "committees": [
+    "wa-28241",
+    "wa-28243",
+    "wa-438"
+   ]
+  },
+  {
+   "id": "wa35410",
+   "name": "Victoria Hunt",
+   "last": "Hunt",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 5,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7608",
+   "email": "Victoria.Hunt@leg.wa.gov",
+   "committees": [
+    "wa-28240",
+    "wa-28244",
+    "wa-438"
+   ]
+  },
+  {
+   "id": "wa17223",
+   "name": "Jeff Holy",
+   "last": "Holy",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 6,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7610",
+   "email": "jeff.holy@leg.wa.gov",
+   "committees": [
+    "wa-28241",
+    "wa-17548",
+    "wa-438"
+   ]
+  },
+  {
+   "id": "wa11952",
+   "name": "Shelly Short",
+   "last": "Short",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 7,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7612",
+   "email": "shelly.short@leg.wa.gov",
+   "committees": [
+    "wa-28239",
+    "wa-28240",
+    "wa-209"
+   ]
+  },
+  {
+   "id": "wa29094",
+   "name": "Matt Boehnke",
+   "last": "Boehnke",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 8,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7614",
+   "email": "matt.boehnke@leg.wa.gov",
+   "committees": [
+    "wa-28240",
+    "wa-28242",
+    "wa-209",
+    "wa-456"
+   ]
+  },
+  {
+   "id": "wa652",
+   "name": "Mark Schoesler",
+   "last": "Schoesler",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 9,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7620",
+   "email": "mark.schoesler@leg.wa.gov",
+   "committees": [
+    "wa-28239",
+    "wa-28244",
+    "wa-456"
+   ]
+  },
+  {
+   "id": "wa29908",
+   "name": "Ron Muzzall",
+   "last": "Muzzall",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 10,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7618",
+   "email": "ron.muzzall@leg.wa.gov",
+   "committees": [
+    "wa-28239",
+    "wa-28241",
+    "wa-209",
+    "wa-456"
+   ]
+  },
+  {
+   "id": "wa10030",
+   "name": "Bob Hasegawa",
+   "last": "Hasegawa",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 11,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7616",
+   "email": "bob.hasegawa@leg.wa.gov",
+   "committees": [
+    "wa-29195",
+    "wa-209",
+    "wa-28245",
+    "wa-456"
+   ]
+  },
+  {
+   "id": "wa29096",
+   "name": "Keith Goehner",
+   "last": "Goehner",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 12,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7622",
+   "email": "keith.goehner@leg.wa.gov",
+   "committees": [
+    "wa-34078",
+    "wa-34080",
+    "wa-438"
+   ]
+  },
+  {
+   "id": "wa12084",
+   "name": "Judy Warnick",
+   "last": "Warnick",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 13,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7624",
+   "email": "judith.warnick@leg.wa.gov",
+   "committees": [
+    "wa-28242",
+    "wa-28243",
+    "wa-456"
+   ]
+  },
+  {
+   "id": "wa13199",
+   "name": "Curtis King",
+   "last": "King",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 14,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7626",
+   "email": "curtis.king@leg.wa.gov",
+   "committees": [
+    "wa-28244",
+    "wa-209",
+    "wa-438"
+   ]
+  },
+  {
+   "id": "wa34047",
+   "name": "Nikki Torres",
+   "last": "Torres",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 15,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7684",
+   "email": "Nikki.Torres@leg.wa.gov",
+   "committees": [
+    "wa-17548",
+    "wa-34080",
+    "wa-456"
+   ]
+  },
+  {
+   "id": "wa31535",
+   "name": "Perry Dozier",
+   "last": "Dozier",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 16,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7630",
+   "email": "Perry.Dozier@leg.wa.gov",
+   "committees": [
+    "wa-29195",
+    "wa-12228",
+    "wa-456"
+   ]
+  },
+  {
+   "id": "wa15813",
+   "name": "Paul Harris",
+   "last": "Harris",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 17,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7632",
+   "email": "paul.harris@leg.wa.gov",
+   "committees": [
+    "wa-12228",
+    "wa-28240",
+    "wa-28241",
+    "wa-438"
+   ]
+  },
+  {
+   "id": "wa35473",
+   "name": "Adrian Cortes",
+   "last": "Cortes",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 18,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7634",
+   "email": "Adrian.Cortes@leg.wa.gov",
+   "committees": [
+    "wa-29195",
+    "wa-12228",
+    "wa-438"
+   ]
+  },
+  {
+   "id": "wa31537",
+   "name": "Jeff Wilson",
+   "last": "Wilson",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 19,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7636",
+   "email": "Jeff.Wilson@leg.wa.gov",
+   "committees": [
+    "wa-29195",
+    "wa-28245",
+    "wa-438"
+   ]
+  },
+  {
+   "id": "wa17289",
+   "name": "John Braun",
+   "last": "Braun",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 20,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7638",
+   "email": "John.Braun@leg.wa.gov",
+   "committees": [
+    "wa-28244",
+    "wa-209",
+    "wa-456"
+   ]
+  },
+  {
+   "id": "wa13546",
+   "name": "Marko Liias",
+   "last": "Liias",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 21,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7640",
+   "email": "marko.liias@leg.wa.gov",
+   "committees": [
+    "wa-28239",
+    "wa-28240",
+    "wa-438"
+   ]
+  },
+  {
+   "id": "wa17117",
+   "name": "Jessica Bateman",
+   "last": "Bateman",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 22,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7642",
+   "email": "jessica.bateman@leg.wa.gov",
+   "committees": [
+    "wa-28241",
+    "wa-34078",
+    "wa-34080"
+   ]
+  },
+  {
+   "id": "wa16499",
+   "name": "Drew Hansen",
+   "last": "Hansen",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 23,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7644",
+   "email": "drew.hansen@leg.wa.gov",
+   "committees": [
+    "wa-12228",
+    "wa-28242",
+    "wa-456"
+   ]
+  },
+  {
+   "id": "wa26176",
+   "name": "Mike Chapman",
+   "last": "Chapman",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 24,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7646",
+   "email": "mike.chapman@leg.wa.gov",
+   "committees": [
+    "wa-28239",
+    "wa-28241",
+    "wa-438"
+   ]
+  },
+  {
+   "id": "wa29101",
+   "name": "Chris Gildon",
+   "last": "Gildon",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 25,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7648",
+   "email": "chris.gildon@leg.wa.gov",
+   "committees": [
+    "wa-34078",
+    "wa-456"
+   ]
+  },
+  {
+   "id": "wa35470",
+   "name": "Deborah Krishnadasan",
+   "last": "Krishnadasan",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 26,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7650",
+   "email": "Deborah.Krishnadasan@leg.wa.gov",
+   "committees": [
+    "wa-28239",
+    "wa-12228",
+    "wa-438"
+   ]
+  },
+  {
+   "id": "wa20732",
+   "name": "Yasmin Trudeau",
+   "last": "Trudeau",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 27,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7652",
+   "email": "yasmin.trudeau@leg.wa.gov",
+   "committees": [
+    "wa-34078",
+    "wa-17548",
+    "wa-456"
+   ]
+  },
+  {
+   "id": "wa31536",
+   "name": "T'wina Nobles",
+   "last": "Nobles",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 28,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7654",
+   "email": "T'wina.Nobles@leg.wa.gov",
+   "committees": [
+    "wa-12228",
+    "wa-28242",
+    "wa-438"
+   ]
+  },
+  {
+   "id": "wa972",
+   "name": "Steve Conway",
+   "last": "Conway",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 29,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7656",
+   "email": "steve.conway@leg.wa.gov",
+   "committees": [
+    "wa-28244",
+    "wa-209",
+    "wa-456"
+   ]
+  },
+  {
+   "id": "wa29090",
+   "name": "Claire Wilson",
+   "last": "Wilson",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 30,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7658",
+   "email": "claire.wilson@leg.wa.gov",
+   "committees": [
+    "wa-12228",
+    "wa-28243",
+    "wa-209",
+    "wa-456"
+   ]
+  },
+  {
+   "id": "wa3474",
+   "name": "Phil Fortunato",
+   "last": "Fortunato",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 31,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7660",
+   "email": "phil.fortunato@leg.wa.gov",
+   "committees": [
+    "wa-29195",
+    "wa-17548",
+    "wa-28245",
+    "wa-438"
+   ]
+  },
+  {
+   "id": "wa29089",
+   "name": "Jesse Salomon",
+   "last": "Salomon",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 32,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7662",
+   "email": "jesse.salomon@leg.wa.gov",
+   "committees": [
+    "wa-34078",
+    "wa-17548",
+    "wa-34080",
+    "wa-209"
+   ]
+  },
+  {
+   "id": "wa14205",
+   "name": "Tina Orwall",
+   "last": "Orwall",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 33,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7664",
+   "email": "tina.orwall@leg.wa.gov",
+   "committees": [
+    "wa-28241",
+    "wa-34078",
+    "wa-28243",
+    "wa-209"
+   ]
+  },
+  {
+   "id": "wa34024",
+   "name": "Emily Alvarado",
+   "last": "Alvarado",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 34,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7667",
+   "email": "Emily.Alvarado@leg.wa.gov",
+   "committees": [
+    "wa-34078",
+    "wa-28244",
+    "wa-438"
+   ]
+  },
+  {
+   "id": "wa17221",
+   "name": "Drew MacEwen",
+   "last": "MacEwen",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 35,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7668",
+   "email": "drew.macewen@leg.wa.gov",
+   "committees": [
+    "wa-28240",
+    "wa-28244",
+    "wa-209",
+    "wa-438"
+   ]
+  },
+  {
+   "id": "wa23902",
+   "name": "Noel Frame",
+   "last": "Frame",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 36,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7670",
+   "email": "noel.frame@leg.wa.gov",
+   "committees": [
+    "wa-28243",
+    "wa-456"
+   ]
+  },
+  {
+   "id": "wa27290",
+   "name": "Rebecca Salda\u00f1a",
+   "last": "Salda\u00f1a",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 37,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7688",
+   "email": "rebecca.saldana@leg.wa.gov",
+   "committees": [
+    "wa-28239",
+    "wa-28244",
+    "wa-209",
+    "wa-456"
+   ]
+  },
+  {
+   "id": "wa18265",
+   "name": "June Robinson",
+   "last": "Robinson",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 38,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7674",
+   "email": "june.robinson@leg.wa.gov",
+   "committees": [
+    "wa-28241",
+    "wa-456"
+   ]
+  },
+  {
+   "id": "wa28317",
+   "name": "Keith Wagoner",
+   "last": "Wagoner",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 39,
+   "party": "Republican",
+   "voting": true,
+   "phone": "(360) 786-7676",
+   "email": "keith.wagoner@leg.wa.gov",
+   "committees": [
+    "wa-28239",
+    "wa-17548",
+    "wa-456"
+   ]
+  },
+  {
+   "id": "wa29548",
+   "name": "Liz Lovelett",
+   "last": "Lovelett",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 40,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7678",
+   "email": "liz.lovelett@leg.wa.gov",
+   "committees": [
+    "wa-28240",
+    "wa-34080",
+    "wa-438"
+   ]
+  },
+  {
+   "id": "wa27211",
+   "name": "Lisa Wellman",
+   "last": "Wellman",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 41,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7641",
+   "email": "lisa.wellman@leg.wa.gov",
+   "committees": [
+    "wa-12228",
+    "wa-28240",
+    "wa-456"
+   ]
+  },
+  {
+   "id": "wa29108",
+   "name": "Sharon Shewmake",
+   "last": "Shewmake",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 42,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7682",
+   "email": "sharon.shewmake@leg.wa.gov",
+   "committees": [
+    "wa-28239",
+    "wa-28240",
+    "wa-438"
+   ]
+  },
+  {
+   "id": "wa12002",
+   "name": "Jamie Pedersen",
+   "last": "Pedersen",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 43,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7628",
+   "email": "jamie.pedersen@leg.wa.gov",
+   "committees": [
+    "wa-209",
+    "wa-456"
+   ]
+  },
+  {
+   "id": "wa3476",
+   "name": "John Lovick",
+   "last": "Lovick",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 44,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7686",
+   "email": "john.lovick@leg.wa.gov",
+   "committees": [
+    "wa-29195",
+    "wa-17548",
+    "wa-209",
+    "wa-438"
+   ]
+  },
+  {
+   "id": "wa28022",
+   "name": "Manka Dhingra",
+   "last": "Dhingra",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 45,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7672",
+   "email": "manka.dhingra@leg.wa.gov",
+   "committees": [
+    "wa-28240",
+    "wa-17548",
+    "wa-456"
+   ]
+  },
+  {
+   "id": "wa27975",
+   "name": "Javier Valdez",
+   "last": "Valdez",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 46,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7690",
+   "email": "javier.valdez@leg.wa.gov",
+   "committees": [
+    "wa-17548",
+    "wa-28245",
+    "wa-438"
+   ]
+  },
+  {
+   "id": "wa12073",
+   "name": "Claudia Kauffman",
+   "last": "Kauffman",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 47,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7692",
+   "email": "claudia.kauffman@leg.wa.gov",
+   "committees": [
+    "wa-29195",
+    "wa-28245",
+    "wa-456"
+   ]
+  },
+  {
+   "id": "wa27504",
+   "name": "Vandana Slatter",
+   "last": "Slatter",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 48,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7694",
+   "email": "vandana.slatter@leg.wa.gov",
+   "committees": [
+    "wa-28240",
+    "wa-28241",
+    "wa-28242"
+   ]
+  },
+  {
+   "id": "wa17294",
+   "name": "Annette Cleveland",
+   "last": "Cleveland",
+   "chamber": "wa-senate",
+   "state": "WA",
+   "district": 49,
+   "party": "Democrat",
+   "voting": true,
+   "phone": "(360) 786-7696",
+   "email": "Annette.Cleveland@leg.wa.gov",
+   "committees": [
+    "wa-28241",
+    "wa-209",
+    "wa-456"
+   ]
+  }
+ ],
+ "committees": [
+  {
+   "id": "wa-31649",
+   "name": "Agriculture & Natural Resources",
+   "chamber": "wa-house",
+   "members": [
+    "wa27182",
+    "wa29103",
+    "wa20761",
+    "wa35409",
+    "wa34240",
+    "wa34032",
+    "wa34760",
+    "wa7635",
+    "wa20893",
+    "wa13209",
+    "wa10039"
+   ]
+  },
+  {
+   "id": "wa-31634",
+   "name": "Appropriations",
+   "chamber": "wa-house",
+   "members": [
+    "wa9207",
+    "wa18264",
+    "wa26178",
+    "wa34029",
+    "wa34027",
+    "wa35416",
+    "wa13209",
+    "wa31534",
+    "wa17227",
+    "wa35408",
+    "wa29092",
+    "wa29097",
+    "wa34028",
+    "wa26175",
+    "wa21490",
+    "wa13198",
+    "wa35411",
+    "wa29102",
+    "wa29106",
+    "wa35412",
+    "wa35413",
+    "wa20755",
+    "wa16596",
+    "wa15736",
+    "wa10039",
+    "wa17279",
+    "wa34036",
+    "wa29107",
+    "wa15816",
+    "wa20760"
+   ]
+  },
+  {
+   "id": "wa-31635",
+   "name": "Capital Budget",
+   "chamber": "wa-house",
+   "members": [
+    "wa15816",
+    "wa29092",
+    "wa35415",
+    "wa10546",
+    "wa31526",
+    "wa34032",
+    "wa34025",
+    "wa29104",
+    "wa21490",
+    "wa27988",
+    "wa31542",
+    "wa35429",
+    "wa29102",
+    "wa29103",
+    "wa31533",
+    "wa35655",
+    "wa34023",
+    "wa27181",
+    "wa34038"
+   ]
+  },
+  {
+   "id": "wa-31636",
+   "name": "Civil Rights & Judiciary",
+   "chamber": "wa-house",
+   "members": [
+    "wa31530",
+    "wa34030",
+    "wa27181",
+    "wa35407",
+    "wa35408",
+    "wa11403",
+    "wa11999",
+    "wa29093",
+    "wa31528",
+    "wa20755",
+    "wa35655",
+    "wa29107",
+    "wa29109"
+   ]
+  },
+  {
+   "id": "wa-31647",
+   "name": "Community Safety",
+   "chamber": "wa-house",
+   "members": [
+    "wa11999",
+    "wa31527",
+    "wa29093",
+    "wa20752",
+    "wa35408",
+    "wa29104",
+    "wa34030",
+    "wa31542",
+    "wa35464"
+   ]
+  },
+  {
+   "id": "wa-31640",
+   "name": "Consumer Protection & Business",
+   "chamber": "wa-house",
+   "members": [
+    "wa29109",
+    "wa31523",
+    "wa34032",
+    "wa29098",
+    "wa31526",
+    "wa31531",
+    "wa29097",
+    "wa33818",
+    "wa26168",
+    "wa29103",
+    "wa27182",
+    "wa15736",
+    "wa3483",
+    "wa10546",
+    "wa26170"
+   ]
+  },
+  {
+   "id": "wa-31631",
+   "name": "Early Learning & Human Services",
+   "chamber": "wa-house",
+   "members": [
+    "wa17227",
+    "wa34028",
+    "wa27988",
+    "wa35408",
+    "wa34240",
+    "wa20761",
+    "wa11999",
+    "wa35429",
+    "wa18546",
+    "wa35416",
+    "wa31530"
+   ]
+  },
+  {
+   "id": "wa-31641",
+   "name": "Education",
+   "chamber": "wa-house",
+   "members": [
+    "wa3483",
+    "wa34050",
+    "wa35411",
+    "wa17227",
+    "wa29092",
+    "wa31521",
+    "wa34029",
+    "wa33818",
+    "wa27988",
+    "wa35413",
+    "wa31525",
+    "wa18546",
+    "wa16596",
+    "wa27182",
+    "wa31533",
+    "wa35430",
+    "wa10546",
+    "wa17279"
+   ]
+  },
+  {
+   "id": "wa-31642",
+   "name": "Environment & Energy",
+   "chamber": "wa-house",
+   "members": [
+    "wa26175",
+    "wa27391",
+    "wa21490",
+    "wa31524",
+    "wa31526",
+    "wa35407",
+    "wa34025",
+    "wa31531",
+    "wa29877",
+    "wa17241",
+    "wa31523",
+    "wa26168",
+    "wa35422",
+    "wa27494",
+    "wa35414",
+    "wa30127",
+    "wa34023",
+    "wa34036",
+    "wa35431",
+    "wa16462",
+    "wa29318"
+   ]
+  },
+  {
+   "id": "wa-31643",
+   "name": "Finance",
+   "chamber": "wa-house",
+   "members": [
+    "wa31534",
+    "wa34036",
+    "wa7635",
+    "wa31528",
+    "wa35407",
+    "wa31521",
+    "wa27494",
+    "wa35416",
+    "wa30127",
+    "wa3483",
+    "wa35430",
+    "wa10039",
+    "wa29109",
+    "wa16462",
+    "wa35736"
+   ]
+  },
+  {
+   "id": "wa-31644",
+   "name": "Health Care & Wellness",
+   "chamber": "wa-house",
+   "members": [
+    "wa31529",
+    "wa29106",
+    "wa31533",
+    "wa13209",
+    "wa35413",
+    "wa20760",
+    "wa29104",
+    "wa35409",
+    "wa34031",
+    "wa26178",
+    "wa35412",
+    "wa35464",
+    "wa35415",
+    "wa34050",
+    "wa31527",
+    "wa17279",
+    "wa35431",
+    "wa29107",
+    "wa15816"
+   ]
+  },
+  {
+   "id": "wa-31633",
+   "name": "Housing",
+   "chamber": "wa-house",
+   "members": [
+    "wa20755",
+    "wa35429",
+    "wa20893",
+    "wa34031",
+    "wa31528",
+    "wa35412",
+    "wa24075",
+    "wa34027",
+    "wa29098",
+    "wa35409",
+    "wa11403",
+    "wa18264",
+    "wa29106",
+    "wa34033",
+    "wa15410",
+    "wa34037",
+    "wa35736"
+   ]
+  },
+  {
+   "id": "wa-31645",
+   "name": "Labor & Workplace Standards",
+   "chamber": "wa-house",
+   "members": [
+    "wa31531",
+    "wa31542",
+    "wa35430",
+    "wa34035",
+    "wa29318",
+    "wa31529",
+    "wa31525",
+    "wa35464",
+    "wa18546"
+   ]
+  },
+  {
+   "id": "wa-31646",
+   "name": "Local Government",
+   "chamber": "wa-house",
+   "members": [
+    "wa29877",
+    "wa35736",
+    "wa31524",
+    "wa35431",
+    "wa20752",
+    "wa27391",
+    "wa35415"
+   ]
+  },
+  {
+   "id": "wa-31638",
+   "name": "Postsecondary Education & Workforce",
+   "chamber": "wa-house",
+   "members": [
+    "wa29095",
+    "wa34760",
+    "wa29318",
+    "wa31525",
+    "wa11403",
+    "wa29093",
+    "wa35411",
+    "wa29102",
+    "wa35422",
+    "wa35414",
+    "wa16596",
+    "wa34033",
+    "wa35655",
+    "wa34035",
+    "wa15410",
+    "wa34037"
+   ]
+  },
+  {
+   "id": "wa-31652",
+   "name": "Rules",
+   "chamber": "wa-house",
+   "members": [
+    "wa15817",
+    "wa31526",
+    "wa35407",
+    "wa34025",
+    "wa34027",
+    "wa29097",
+    "wa29104",
+    "wa29098",
+    "wa34030",
+    "wa13198",
+    "wa31524",
+    "wa29102",
+    "wa29106",
+    "wa29103",
+    "wa18546",
+    "wa30127",
+    "wa31527",
+    "wa10039",
+    "wa34023",
+    "wa20756",
+    "wa17279",
+    "wa29107",
+    "wa34037",
+    "wa34038"
+   ]
+  },
+  {
+   "id": "wa-31650",
+   "name": "State Government & Tribal Relations",
+   "chamber": "wa-house",
+   "members": [
+    "wa27494",
+    "wa34023",
+    "wa34038",
+    "wa27181",
+    "wa31521",
+    "wa26175",
+    "wa34030"
+   ]
+  },
+  {
+   "id": "wa-31632",
+   "name": "Technology, Economic Development, & Veterans",
+   "chamber": "wa-house",
+   "members": [
+    "wa15736",
+    "wa26168",
+    "wa34025",
+    "wa34028",
+    "wa33818",
+    "wa35411",
+    "wa29095",
+    "wa35416",
+    "wa34050",
+    "wa31527",
+    "wa15410",
+    "wa26170",
+    "wa34038"
+   ]
+  },
+  {
+   "id": "wa-31651",
+   "name": "Transportation",
+   "chamber": "wa-house",
+   "members": [
+    "wa17241",
+    "wa34240",
+    "wa33818",
+    "wa34033",
+    "wa24075",
+    "wa34031",
+    "wa35414",
+    "wa34035",
+    "wa31529",
+    "wa20761",
+    "wa29877",
+    "wa35409",
+    "wa11403",
+    "wa20752",
+    "wa31523",
+    "wa27391",
+    "wa31524",
+    "wa35422",
+    "wa34760",
+    "wa7635",
+    "wa29095",
+    "wa30127",
+    "wa20893",
+    "wa35431",
+    "wa31530",
+    "wa34037",
+    "wa26170",
+    "wa16462",
+    "wa35736"
+   ]
+  },
+  {
+   "id": "wa-28239",
+   "name": "Agriculture & Natural Resources",
+   "chamber": "wa-senate",
+   "members": [
+    "wa26176",
+    "wa35470",
+    "wa11952",
+    "wa13546",
+    "wa29908",
+    "wa27290",
+    "wa652",
+    "wa29108",
+    "wa28317"
+   ]
+  },
+  {
+   "id": "wa-29195",
+   "name": "Business, Trade & Economic Development",
+   "chamber": "wa-senate",
+   "members": [
+    "wa12073",
+    "wa35473",
+    "wa31535",
+    "wa3474",
+    "wa10030",
+    "wa3476",
+    "wa2584",
+    "wa15809",
+    "wa31537"
+   ]
+  },
+  {
+   "id": "wa-12228",
+   "name": "Early Learning & K-12 Education",
+   "chamber": "wa-senate",
+   "members": [
+    "wa27211",
+    "wa31536",
+    "wa29090",
+    "wa15813",
+    "wa35473",
+    "wa31535",
+    "wa16499",
+    "wa35470",
+    "wa2584"
+   ]
+  },
+  {
+   "id": "wa-28240",
+   "name": "Environment, Energy & Technology",
+   "chamber": "wa-senate",
+   "members": [
+    "wa29108",
+    "wa35410",
+    "wa27504",
+    "wa29094",
+    "wa28022",
+    "wa15813",
+    "wa13546",
+    "wa29548",
+    "wa17221",
+    "wa11952",
+    "wa27211"
+   ]
+  },
+  {
+   "id": "wa-28241",
+   "name": "Health & Long-Term Care",
+   "chamber": "wa-senate",
+   "members": [
+    "wa14205",
+    "wa27504",
+    "wa29908",
+    "wa17294",
+    "wa17117",
+    "wa26176",
+    "wa18458",
+    "wa15813",
+    "wa17223",
+    "wa15706",
+    "wa18265"
+   ]
+  },
+  {
+   "id": "wa-28242",
+   "name": "Higher Education & Workforce Development",
+   "chamber": "wa-senate",
+   "members": [
+    "wa31536",
+    "wa16499",
+    "wa12084",
+    "wa29094",
+    "wa27504"
+   ]
+  },
+  {
+   "id": "wa-34078",
+   "name": "Housing",
+   "chamber": "wa-senate",
+   "members": [
+    "wa17117",
+    "wa34024",
+    "wa29096",
+    "wa29101",
+    "wa14205",
+    "wa29089",
+    "wa20732"
+   ]
+  },
+  {
+   "id": "wa-28243",
+   "name": "Human Services",
+   "chamber": "wa-senate",
+   "members": [
+    "wa29090",
+    "wa23902",
+    "wa18458",
+    "wa14205",
+    "wa12084"
+   ]
+  },
+  {
+   "id": "wa-28244",
+   "name": "Labor & Commerce",
+   "chamber": "wa-senate",
+   "members": [
+    "wa27290",
+    "wa34024",
+    "wa972",
+    "wa13199",
+    "wa17289",
+    "wa35410",
+    "wa17221",
+    "wa652",
+    "wa15809"
+   ]
+  },
+  {
+   "id": "wa-17548",
+   "name": "Law & Justice",
+   "chamber": "wa-senate",
+   "members": [
+    "wa28022",
+    "wa20732",
+    "wa17223",
+    "wa3474",
+    "wa3476",
+    "wa29089",
+    "wa34047",
+    "wa27975",
+    "wa28317"
+   ]
+  },
+  {
+   "id": "wa-34080",
+   "name": "Local Government",
+   "chamber": "wa-senate",
+   "members": [
+    "wa29089",
+    "wa29548",
+    "wa34047",
+    "wa17117",
+    "wa29096"
+   ]
+  },
+  {
+   "id": "wa-209",
+   "name": "Rules",
+   "chamber": "wa-senate",
+   "members": [
+    "wa31656",
+    "wa972",
+    "wa17289",
+    "wa29094",
+    "wa17294",
+    "wa10030",
+    "wa13199",
+    "wa3476",
+    "wa17221",
+    "wa29908",
+    "wa14205",
+    "wa12002",
+    "wa15706",
+    "wa27290",
+    "wa29089",
+    "wa11952",
+    "wa29090"
+   ]
+  },
+  {
+   "id": "wa-28245",
+   "name": "State Government, Tribal Affairs & Elections",
+   "chamber": "wa-senate",
+   "members": [
+    "wa27975",
+    "wa12073",
+    "wa31537",
+    "wa3474",
+    "wa10030",
+    "wa2584",
+    "wa15706"
+   ]
+  },
+  {
+   "id": "wa-438",
+   "name": "Transportation",
+   "chamber": "wa-senate",
+   "members": [
+    "wa13546",
+    "wa35470",
+    "wa3476",
+    "wa13199",
+    "wa29096",
+    "wa34024",
+    "wa26176",
+    "wa18458",
+    "wa35473",
+    "wa3474",
+    "wa15813",
+    "wa17223",
+    "wa35410",
+    "wa29548",
+    "wa17221",
+    "wa31536",
+    "wa29108",
+    "wa27975",
+    "wa31537"
+   ]
+  },
+  {
+   "id": "wa-456",
+   "name": "Ways & Means",
+   "chamber": "wa-senate",
+   "members": [
+    "wa18265",
+    "wa15809",
+    "wa20732",
+    "wa23902",
+    "wa29101",
+    "wa34047",
+    "wa652",
+    "wa31535",
+    "wa29094",
+    "wa17289",
+    "wa17294",
+    "wa972",
+    "wa28022",
+    "wa16499",
+    "wa10030",
+    "wa12073",
+    "wa29908",
+    "wa12002",
+    "wa15706",
+    "wa27290",
+    "wa28317",
+    "wa12084",
+    "wa27211",
+    "wa29090"
+   ]
+  }
+ ]
+}

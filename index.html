@@ -1,0 +1,1362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Political Dashboard</title>
+<script>
+// Pick the theme before the page draws, so it never flashes the wrong colors
+(function () {
+  var t; try { t = localStorage.getItem("theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.classList.toggle("dark", t === "dark");
+})();
+</script>
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --text: #1b1f24; --muted: #5f6b7a; --line: #e3e6ea;
+  --dem: #2f6fdb; --rep: #d6453d; --ind: #9b1fd6; --vac: #c9ced6; --accent: #1b1f24;
+  --hover: #f0f2f5;
+}
+html { color-scheme: light; }
+html.dark {
+  color-scheme: dark;
+  --bg: #111418; --panel: #191d23; --text: #e8ebef; --muted: #98a2b0; --line: #2a3038;
+  --dem: #5b8ff0; --rep: #ef6a62; --ind: #c04dff; --vac: #3a414b; --accent: #e8ebef;
+  --hover: #222831;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+header { padding: 20px 24px 0; max-width: 1200px; margin: 0 auto; }
+h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
+.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.themebtn { flex: none; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13px; font-weight: 600;
+  color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.themebtn:hover { color: var(--text); background: var(--hover); }
+.themebtn svg { width: 16px; height: 16px; }
+.sub { color: var(--muted); font-size: 13px; }
+nav { display: flex; gap: 24px; justify-content: space-between; margin-top: 16px; border-bottom: 1px solid var(--line);
+  overflow-x: auto; white-space: nowrap; }
+.navgroup { display: flex; flex-direction: column; }
+.navgroup.state { padding-left: 20px; border-left: 1px solid var(--line); }
+.navlabel { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700;
+  padding: 0 14px 2px; display: flex; align-items: center; gap: 7px; }
+.flag { height: 13px; width: auto; border-radius: 2px; box-shadow: 0 0 0 1px rgba(127,127,127,.35); }
+.navtabs { display: flex; gap: 4px; }
+.unconf { display: inline-block; font-size: 11px; font-weight: 600; padding: 0 6px; border-radius: 8px; margin-left: 6px;
+  color: var(--muted); border: 1px dashed var(--muted); cursor: help; }
+.mydist { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+.mydist > div { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; cursor: pointer; }
+.mydist > div:hover { background: var(--hover); }
+.mydist .t { font-size: 12px; color: var(--muted); }
+.wacomms { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); align-items: start; }
+.wacomms .card { padding: 12px 14px; }
+.wacomms h3 { margin: 0 0 2px; font-size: 14.5px; }
+.wacomms .names { font-size: 13px; line-height: 1.8; margin-top: 6px; }
+.dot.split { background: linear-gradient(90deg, var(--dem) 50%, var(--rep) 50%); }
+#wamap { border-radius: 8px; overflow: hidden; background: var(--hover); }
+.dist { stroke: var(--panel); cursor: pointer; transition: opacity .1s; }
+.dist:hover { opacity: .75; }
+/* Your district: drawn on top of every other district so neighbors can't cover the outline */
+.mine-halo, .mine-line { fill: none; pointer-events: none; stroke-linejoin: round; }
+.mine-halo { stroke: #111; }
+.mine-line { stroke: #ffc21a; }
+.dlabel.town { font-weight: 600; opacity: .92; }
+/* bills */
+.stagebar { display: flex; flex-wrap: wrap; gap: 8px; }
+.stagebar button { font: inherit; text-align: left; background: var(--panel); color: var(--text); border: 1px solid var(--line);
+  border-radius: 9px; padding: 8px 12px; cursor: pointer; flex: 1 1 130px; }
+.stagebar button:hover { background: var(--hover); }
+.stagebar button.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.stagebar b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+.stagebar span { font-size: 12px; color: var(--muted); }
+.bill { padding: 12px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.bill:first-child { border-top: 0; }
+.bill:hover .btitle { text-decoration: underline; }
+.bmeta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.bmeta .blabel { font-weight: 700; color: var(--text); }
+.btag { border: 1px solid var(--line); border-radius: 8px; padding: 0 6px; font-size: 11.5px; }
+.btag.law { background: #1f8f4e; border-color: #1f8f4e; color: #fff; font-weight: 700; }
+.btag.bip { border-color: var(--ind); color: var(--ind); font-weight: 600; }
+.btitle { font-weight: 600; font-size: 15px; margin: 3px 0 5px; }
+.bact { font-size: 13px; color: var(--muted); margin: 4px 0; }
+.bsum { font-size: 14px; margin: 0 0 6px; line-height: 1.4; }
+.bwho { font-size: 13px; }
+.track { display: inline-flex; gap: 4px; align-items: center; }
+.track i { width: 18px; height: 6px; border-radius: 3px; background: var(--vac); }
+.track i.done { background: #1f8f4e; }
+.track i.veto { background: var(--rep); }
+.tracklist { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 12px 0; font-size: 11px; color: var(--muted); text-align: center; }
+.tracklist i { display: block; height: 7px; border-radius: 4px; background: var(--vac); margin-bottom: 4px; }
+.tracklist .done i { background: #1f8f4e; } .tracklist .done { color: var(--text); font-weight: 600; }
+.tracklist .veto i { background: var(--rep); }
+.timeline { list-style: none; margin: 8px 0 0; padding: 0; font-size: 13px; }
+.timeline li { padding: 6px 0; border-top: 1px solid var(--line); }
+.timeline time { color: var(--muted); display: block; font-size: 12px; }
+.morebtn { font: inherit; font-weight: 600; width: 100%; margin-top: 12px; padding: 9px; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--panel); color: var(--text); cursor: pointer; }
+.newscard h2 { margin-bottom: 8px; }
+.newsitem { padding: 12px 0; border-top: 1px solid var(--line); }
+.newsitem.lead .btitle { font-size: 17px; }
+.newshead { cursor: pointer; }
+.newshead:hover .btitle { text-decoration: underline; }
+.newsbar { height: 4px; border-radius: 2px; background: var(--hover); margin-bottom: 8px; overflow: hidden; }
+.newsbar span { display: block; height: 100%; background: var(--accent); opacity: .6; }
+.newscount { font-weight: 700; color: var(--text); }
+.headlines { margin: 4px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.5; }
+.headlines a { color: var(--text); }
+.btag.news { border-color: #c47f00; color: #c47f00; font-weight: 600; }
+.vote { display: inline-flex; align-items: center; gap: 4px; font-size: 12.5px; margin-right: 10px; white-space: nowrap; }
+.vote i { font-style: normal; font-weight: 800; width: 16px; height: 16px; border-radius: 50%; display: inline-grid; place-items: center;
+  font-size: 10px; color: #fff; background: var(--vac); }
+.vote i.Y { background: #1f8f4e; } .vote i.N { background: var(--rep); }
+.myvotes { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+.rc { border-top: 1px solid var(--line); padding: 8px 0; font-size: 13px; }
+.rc summary { cursor: pointer; }
+.banner { padding: 10px 14px; border-radius: 8px; background: var(--hover); border: 1px solid var(--line); font-size: 13.5px; margin-top: 16px; }
+.howbtn { font: inherit; font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+.howbtn:hover { background: var(--hover); }
+.howbtn::before { content: "?"; display: inline-grid; place-items: center; width: 16px; height: 16px; margin-right: 6px;
+  border-radius: 50%; background: var(--accent); color: var(--panel); font-size: 11px; font-weight: 800; }
+.modal { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.55); display: grid; place-items: center; padding: 16px; }
+.modal[hidden] { display: none; }
+.modalbox { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 12px;
+  width: min(680px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 22px 24px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.modalbox h2 { margin: 0 0 4px; font-size: 20px; }
+.modalbox .close { float: right; background: none; border: 0; font-size: 24px; color: var(--muted); cursor: pointer; line-height: 1; }
+.steps { list-style: none; margin: 16px 0 0; padding: 0; counter-reset: step; }
+.steps li { position: relative; padding: 0 0 16px 40px; counter-increment: step; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; background: #1f8f4e; color: #fff; font-weight: 700; font-size: 13px; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 12px; top: 28px; bottom: 2px; width: 2px; background: var(--line); }
+.steps h3 { margin: 2px 0 4px; font-size: 15px; }
+.steps p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.steps b { color: var(--text); }
+.modalnote { font-size: 13px; padding: 10px 12px; border-radius: 8px; background: var(--hover); margin-top: 4px; line-height: 1.5; }
+@media (max-width: 600px) { .modal { padding: 0; } .modalbox { border-radius: 0; max-height: 100vh; height: 100%; } }
+.countdown { padding: 10px 14px; border-radius: 8px; background: #fdecc8; color: #6b4100; border: 1px solid #f3cf87; font-size: 13.5px; margin-top: 16px; }
+html.dark .countdown { background: #3d2c0b; color: #f5c46a; border-color: #6b4c12; }
+.dlabel { fill: #fff; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none;
+  paint-order: stroke; stroke: rgba(0,0,0,.35); stroke-width: .6px; }
+nav a { padding: 10px 14px; color: var(--muted); text-decoration: none; font-weight: 600;
+  border-bottom: 2px solid transparent; margin-bottom: -1px; }
+nav a.on { color: var(--text); border-color: var(--accent); }
+main { max-width: 1200px; margin: 0 auto; padding: 20px 24px 48px; }
+.grid { display: grid; gap: 16px; }
+.kpis { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.two { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 12px; }
+.kpi .v { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kpi .l { color: var(--muted); font-size: 12.5px; }
+.bar { display: flex; height: 14px; border-radius: 4px; overflow: hidden; margin: 8px 0 6px; }
+.bar span { display: block; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
+.D { background: var(--dem); } .R { background: var(--rep); } .I { background: var(--ind); } .V { background: var(--vac); }
+.seats { display: grid; gap: 3px; justify-content: start; }
+.seats i { aspect-ratio: 1; border-radius: 50%; cursor: pointer; }
+.seats i:hover { outline: 2px solid var(--accent); outline-offset: 1px; }
+.seats i.nv { opacity: .45; }
+.majority { font-size: 13px; margin-top: 10px; }
+.controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+input, select { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 7px; padding: 7px 10px; }
+input[type=search] { flex: 1 1 220px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-size: 12px; color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; position: sticky; top: 0; background: var(--panel); }
+th.sorted::after { content: " ↓"; } th.sorted.asc::after { content: " ↑"; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr { cursor: pointer; } tbody tr:hover { background: var(--hover); }
+.tablewrap { max-height: 640px; overflow: auto; }
+.pill { display: inline-block; min-width: 22px; text-align: center; padding: 1px 6px; border-radius: 10px;
+  color: #fff; font-size: 11.5px; font-weight: 700; }
+.pill.D { background: var(--dem); } .pill.R { background: var(--rep); } .pill.I { background: var(--ind); }
+.due { display: inline-block; padding: 1px 8px; border-radius: 10px; font-weight: 700; font-size: 12.5px;
+  font-variant-numeric: tabular-nums; background: hsl(var(--h) 75% 88%); color: hsl(var(--h) 75% 26%); }
+html.dark .due { background: hsl(var(--h) 45% 20%); color: hsl(var(--h) 70% 72%); }
+.count { color: var(--muted); font-size: 12.5px; margin-left: auto; align-self: center; }
+.statelist { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 14px; font-size: 12.5px; }
+.statelist div { display: flex; align-items: center; gap: 8px; }
+.statelist b { width: 24px; }
+.mini { display: flex; flex: 1; height: 8px; border-radius: 3px; overflow: hidden; background: var(--vac); }
+/* detail drawer */
+#drawer { position: fixed; top: 0; right: 0; height: 100%; width: min(380px, 100%); background: var(--panel);
+  border-left: 1px solid var(--line); box-shadow: -8px 0 24px rgba(0,0,0,.12); transform: translateX(105%);
+  transition: transform .2s ease; padding: 20px; overflow: auto; z-index: 10; }
+#drawer.open { transform: none; }
+#drawer .close { float: right; background: none; border: 0; font-size: 22px; color: var(--muted); cursor: pointer; }
+#drawer img { width: 96px; height: 118px; object-fit: cover; border-radius: 8px; background: var(--hover); }
+#drawer dl { display: grid; grid-template-columns: 110px 1fr; gap: 6px 10px; margin: 16px 0; }
+#drawer dt { color: var(--muted); } #drawer dd { margin: 0; }
+#drawer a { color: var(--dem); }
+#drawer h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 20px 0 8px; }
+.dc { padding: 8px 0; border-top: 1px solid var(--line); }
+.dc a { font-weight: 600; text-decoration: none; }
+.dc ul { margin: 4px 0 0; padding-left: 16px; color: var(--muted); font-size: 13px; }
+.role { display: inline-block; font-size: 11px; font-weight: 700; padding: 0 6px; border-radius: 8px; margin-left: 6px;
+  background: var(--hover); color: var(--text); border: 1px solid var(--line); vertical-align: 1px; }
+.role.lead { background: var(--accent); color: var(--panel); border-color: var(--accent); }
+.lame { display: inline-block; font-size: 11px; font-weight: 700; padding: 0 7px; border-radius: 8px; margin-left: 6px;
+  vertical-align: 1px; background: #fdecc8; color: #8a5300; border: 1px solid #f3cf87; cursor: help; white-space: nowrap; }
+.lamebox { margin: 12px 0 0; padding: 10px 12px; border-radius: 8px; background: #fdecc8; color: #6b4100; border: 1px solid #f3cf87; font-size: 13px; }
+html.dark .lame, html.dark .lamebox { background: #3d2c0b; color: #f5c46a; border-color: #6b4c12; }
+/* committees tab */
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { font: inherit; font-weight: 600; background: var(--panel); color: var(--muted); border: 0; padding: 7px 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button.on { background: var(--accent); color: var(--panel); }
+.chamberhead { font-size: 15px; margin: 22px 0 10px; }
+.cgrid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); align-items: start; }
+.cc { scroll-margin-top: 16px; }
+.cc.flash { outline: 2px solid var(--accent); }
+.cc h3 { margin: 4px 0 6px; font-size: 16px; }
+.tags { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
+.cc p { margin: 0 0 10px; color: var(--muted); }
+.leaders { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-size: 13px; margin-bottom: 6px; }
+.leaders dt { color: var(--muted); }
+.leaders dd { margin: 0; }
+.cc details { border-top: 1px solid var(--line); padding: 8px 0 0; margin-top: 8px; }
+.cc summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+.roster { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; font-size: 13px; }
+.roster h4 { margin: 0 0 4px; font-size: 12px; color: var(--muted); font-weight: 600; }
+.roster ol { margin: 0; padding-left: 20px; }
+.roster li, .sublist li { padding: 1px 0; }
+.who { cursor: pointer; }
+.who:hover { text-decoration: underline; }
+.sublist { list-style: none; padding: 0; margin: 8px 0 0; font-size: 13px; }
+.sublist details { border: 0; margin: 0; padding: 4px 0; }
+.sublist summary { font-weight: 500; }
+.sublist .names { color: var(--muted); padding: 4px 0 4px 14px; line-height: 1.7; }
+.ext { font-size: 12.5px; color: var(--dem); text-decoration: none; display: inline-block; margin-top: 10px; }
+@media (max-width: 600px) { .cgrid { grid-template-columns: 1fr; } .roster { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  /* stack National over State; tabs wrap as pills instead of scrolling sideways */
+  nav { flex-direction: column; gap: 12px; overflow: visible; white-space: normal; border-bottom: 0; }
+  .navgroup.state { padding-left: 0; border-left: 0; }
+  .navlabel { padding: 0 0 6px; }
+  .navtabs { flex-wrap: wrap; gap: 6px; }
+  nav a { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; margin: 0; background: var(--panel); font-size: 13.5px; }
+  nav a.on { background: var(--accent); color: var(--panel); border-color: var(--accent); }
+  .themebtn .lbl { display: none; }
+  .themebtn { padding: 7px; }
+}
+@media (max-width: 600px) {
+  header, main { padding-left: 16px; padding-right: 16px; }
+  .two { grid-template-columns: 1fr; }
+  .hide-sm { display: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div>
+      <h1>Political Dashboard</h1>
+      <div class="sub" id="updated">Loading…</div>
+    </div>
+    <button class="themebtn" id="themebtn" type="button"></button>
+  </div>
+  <nav>
+    <div class="navgroup">
+      <div class="navlabel"><img src="assets/us-flag.svg" alt="" class="flag">National</div>
+      <div class="navtabs">
+        <a href="#overview" data-tab="overview">Overview</a>
+        <a href="#senate" data-tab="senate">Senate</a>
+        <a href="#house" data-tab="house">House</a>
+        <a href="#committees" data-tab="committees">Committees</a>
+        <a href="#bills" data-tab="bills">Bills</a>
+      </div>
+    </div>
+    <div class="navgroup state">
+      <div class="navlabel"><img src="assets/wa-flag.png" alt="" class="flag">State</div>
+      <div class="navtabs">
+        <a href="#wa-house" data-tab="wa-house">WA House</a>
+        <a href="#wa-senate" data-tab="wa-senate">WA Senate</a>
+        <a href="#wa-bills" data-tab="wa-bills">WA Bills</a>
+      </div>
+    </div>
+  </nav>
+</header>
+<main id="main"></main>
+<aside id="drawer" aria-hidden="true"></aside>
+<div id="modal" class="modal" hidden><div class="modalbox" role="dialog" aria-modal="true" aria-labelledby="modaltitle"></div></div>
+
+<script>
+const PARTY = { Democrat: "D", Republican: "R", Independent: "I" };
+const pk = m => PARTY[m.party] || "I";
+const SEATS = { senate: 100, house: 435, "wa-house": 98, "wa-senate": 49 };
+let DATA = [];
+const sortState = { senate: { key: "state", asc: true }, house: { key: "state", asc: true } };
+const filters = { senate: {}, house: {} };
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const seatLabel = m => m.chamber.startsWith("wa") ? `District ${m.district}` : m.chamber === "senate"
+  ? m.state
+  : `${m.state}-${m.district === 0 ? "AL" : m.district}`;
+
+function counts(list) {
+  const c = { D: 0, R: 0, I: 0 };
+  list.forEach(m => c[pk(m)]++);
+  return c;
+}
+
+function compositionBar(c, total) {
+  const vac = Math.max(0, total - c.D - c.R - c.I);
+  const seg = (k, n) => n ? `<span class="${k}" style="width:${(n / total) * 100}%"></span>` : "";
+  return `<div class="bar">${seg("D", c.D)}${seg("I", c.I)}${seg("V", vac)}${seg("R", c.R)}</div>
+    <div class="legend">
+      <span><i class="dot D"></i>Democrats ${c.D}</span>
+      <span><i class="dot R"></i>Republicans ${c.R}</span>
+      ${c.I ? `<span><i class="dot I"></i>Independents ${c.I}</span>` : ""}
+      ${vac ? `<span><i class="dot V"></i>Vacant ${vac}</span>` : ""}
+    </div>`;
+}
+
+function seatGrid(list, total, cols) {
+  const order = { D: 0, I: 1, R: 2 };
+  const sorted = [...list].sort((a, b) => order[pk(a)] - order[pk(b)] || a.state.localeCompare(b.state));
+  const vac = Math.max(0, total - sorted.length);
+  // Put vacancies between the I/D block and the R block
+  const firstR = sorted.findIndex(m => pk(m) === "R");
+  const cells = sorted.map(m => `<i class="${pk(m)}${m.voting ? "" : " nv"}" data-id="${m.id}" title="${esc(m.name)} · ${esc(seatLabel(m))}"></i>`);
+  cells.splice(firstR < 0 ? cells.length : firstR, 0, ...Array(vac).fill(`<i class="V" title="Vacant seat"></i>`));
+  return `<div class="seats" style="grid-template-columns:repeat(${cols},8px)">${cells.join("")}</div>`;
+}
+
+function majorityLine(chamber, list) {
+  const voting = list.filter(m => m.voting);
+  const c = counts(voting);
+  const caucusD = c.D + c.I; // current independents caucus with Democrats
+  const need = Math.floor(SEATS[chamber] / 2) + 1;
+  const lead = c.R > caucusD ? ["Republicans", c.R, caucusD] : ["Democrats (incl. independents)", caucusD, c.R];
+  return `<div class="majority"><b>${lead[0]}</b> hold ${lead[1]} of ${voting.length} filled voting seats, a margin of ${lead[1] - lead[2]}. Majority threshold: ${need}.</div>`;
+}
+
+function stateBreakdown(list) {
+  const by = {};
+  list.forEach(m => { (by[m.state] ||= []).push(m); });
+  return `<div class="statelist">${Object.keys(by).sort().map(s => {
+    const c = counts(by[s]); const n = by[s].length;
+    return `<div><b>${s}</b><span class="mini">
+      <span class="D" style="width:${c.D / n * 100}%"></span><span class="I" style="width:${c.I / n * 100}%"></span><span class="R" style="width:${c.R / n * 100}%"></span>
+    </span><span style="color:var(--muted);width:20px;text-align:right">${n}</span></div>`;
+  }).join("")}</div>`;
+}
+
+function kpi(v, l) { return `<div class="card kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`; }
+
+function renderOverview() {
+  const sen = DATA.filter(m => m.chamber === "senate");
+  const house = DATA.filter(m => m.chamber === "house");
+  const women = DATA.filter(m => m.gender === "F").length;
+  const ages = DATA.filter(m => m.age).map(m => m.age);
+  const freshmen = DATA.filter(m => m.since >= "2025-01-01").length;
+  return `
+  <div class="grid kpis">
+    ${kpi(DATA.length, `Members, including ${DATA.filter(m => !m.voting).length} non-voting House delegates`)}
+    ${kpi(avg(ages).toFixed(1), "Average age")}
+    ${kpi(Math.round(women / DATA.length * 100) + "%", `Women (${women} members)`)}
+    ${kpi(avg(DATA.map(m => m.yearsInCongress)).toFixed(1), "Average years in Congress")}
+    ${kpi(freshmen, "New to their chamber since Jan 2025")}
+    ${kpi(DATA.filter(m => DEPARTING[m.id]).length, "Lame ducks: leaving when this Congress ends")}
+  </div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card"><h2>Senate</h2>${compositionBar(counts(sen), SEATS.senate)}${majorityLine("senate", sen)}
+      <div style="margin-top:14px">${seatGrid(sen, SEATS.senate, 20)}</div></div>
+    <div class="card"><h2>House</h2>${compositionBar(counts(house.filter(m => m.voting)), SEATS.house)}${majorityLine("house", house)}
+      <div style="margin-top:14px">${seatGrid(house.filter(m => m.voting), SEATS.house, 29)}</div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h2>Members by state (both chambers)</h2>${stateBreakdown(DATA)}</div>`;
+}
+
+const COLS = {
+  senate: [
+    ["name", "Name"], ["party", "Party"], ["state", "State"], ["rank", "Seat", "hide-sm"], ["class", "Up for election", "hide-sm"],
+    ["since", "Senator since"], ["yearsInCongress", "Yrs in Congress", "num"], ["age", "Age", "num"],
+  ],
+  house: [
+    ["name", "Name"], ["party", "Party"], ["state", "District"], ["since", "Member since"],
+    ["yearsInCongress", "Yrs in Congress", "num"], ["age", "Age", "num"], ["phone", "Phone", "hide-sm"],
+  ],
+};
+// Election year: the November before the term ends. Most terms end Jan 3 (election the prior year);
+// appointees' terms end shortly after a November special election (same year).
+const termYear = m => +m.termEnd.slice(0, 4) - (+m.termEnd.slice(5, 7) >= 11 ? 0 : 1);
+
+function cell(m, key) {
+  switch (key) {
+    case "name": return `<b>${esc(m.name)}</b>${m.voting ? "" : ` <span style="color:var(--muted)">(delegate)</span>`}${lameTag(m.id)}`;
+    case "party": return `<span class="pill ${pk(m)}">${pk(m)}</span>`;
+    case "state": return esc(seatLabel(m));
+    case "rank": return esc(m.rank || "—");
+    case "class": {
+      // Red for the soonest election, green for the latest, scaled across the Senate's election years
+      const years = DATA.filter(x => x.chamber === "senate").map(termYear);
+      const lo = Math.min(...years), hi = Math.max(...years);
+      const hue = hi > lo ? Math.round((termYear(m) - lo) / (hi - lo) * 120) : 0;
+      return `<span class="due" style="--h:${hue}">${termYear(m)}</span>`;
+    }
+    case "since": return m.since.slice(0, 4);
+    default: return esc(m[key] ?? "—");
+  }
+}
+
+function renderChamber(ch) {
+  const list = DATA.filter(m => m.chamber === ch);
+  const states = [...new Set(list.map(m => m.state))].sort();
+  const f = filters[ch];
+  const voting = list.filter(m => m.voting);
+  const c = counts(voting);
+  return `
+  <div class="grid kpis">
+    ${kpi(voting.length + " / " + SEATS[ch], "Voting seats filled")}
+    ${kpi(`<span style="color:var(--dem)">${c.D}</span> · <span style="color:var(--rep)">${c.R}</span>${c.I ? ` · <span style="color:var(--ind)">${c.I}</span>` : ""}`, "D · R" + (c.I ? " · I" : ""))}
+    ${kpi(avg(list.filter(m => m.age).map(m => m.age)).toFixed(1), "Average age")}
+    ${kpi(Math.round(list.filter(m => m.gender === "F").length / list.length * 100) + "%", "Women")}
+    ${ch === "senate"
+      ? kpi(list.filter(m => termYear(m) === 2026).length, "Seats on the 2026 ballot")
+      : kpi(list.filter(m => m.since >= "2025-01-01").length, "First-term members")}
+  </div>
+  <div class="card" style="margin-top:16px"><h2>Composition</h2>${compositionBar(c, SEATS[ch])}${majorityLine(ch, list)}
+    <div style="margin-top:14px">${seatGrid(voting, SEATS[ch], ch === "senate" ? 20 : 29)}</div></div>
+  <div class="card" style="margin-top:16px">
+    <h2>Members</h2>
+    <div class="controls">
+      <input type="search" id="q" placeholder="Search by name or district…" value="${esc(f.q || "")}">
+      <select id="fstate"><option value="">All states</option>${states.map(s => `<option ${f.state === s ? "selected" : ""}>${s}</option>`).join("")}</select>
+      <select id="fparty"><option value="">All parties</option>${["Democrat", "Republican", "Independent"].map(p => `<option ${f.party === p ? "selected" : ""}>${p}</option>`).join("")}</select>
+      <select id="fstatus">${[["", "Everyone"], ["lame", "Lame ducks only"], ["staying", "Returning members"]].map(([v, l]) => `<option value="${v}" ${f.status === v ? "selected" : ""}>${l}</option>`).join("")}</select>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr>${COLS[ch].map(([k, l, cls]) => `<th data-k="${k}" class="${cls || ""}">${l}</th>`).join("")}</tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </div>`;
+}
+
+function fillRows(ch) {
+  const f = filters[ch], s = sortState[ch];
+  const q = (f.q || "").toLowerCase();
+  let list = DATA.filter(m => m.chamber === ch
+    && (!f.state || m.state === f.state)
+    && (!f.party || m.party === f.party)
+    && (!f.status || (f.status === "lame") === !!DEPARTING[m.id])
+    && (!q || (m.name + " " + seatLabel(m)).toLowerCase().includes(q)));
+  const val = m => s.key === "name" ? m.last : s.key === "state" ? m.state + String(m.district ?? 0).padStart(2, "0") + (m.rank || "") : s.key === "class" ? termYear(m) : m[s.key];
+  list.sort((a, b) => { const x = val(a), y = val(b); return (x > y ? 1 : x < y ? -1 : 0) * (s.asc ? 1 : -1); });
+  document.getElementById("rows").innerHTML = list.map(m =>
+    `<tr data-id="${m.id}">${COLS[ch].map(([k, , cls]) => `<td class="${cls || ""}">${cell(m, k)}</td>`).join("")}</tr>`).join("");
+  document.getElementById("count").textContent = `${list.length} shown`;
+  document.querySelectorAll("th").forEach(th => {
+    th.classList.toggle("sorted", th.dataset.k === s.key);
+    th.classList.toggle("asc", th.dataset.k === s.key && s.asc);
+  });
+}
+
+// Members leaving at the end of this Congress (retired, lost, ran for another office, resigning)
+let DEPARTING = {};
+const lameTag = id => {
+  const d = DEPARTING[id];
+  return d ? `<span class="lame" title="${esc(d.reason + (d.detail ? " — " + d.detail : ""))}">Lame duck</span>` : "";
+};
+
+// ---------- "How it works" explainers ----------
+const EXPLAINERS = {
+  "how-federal": {
+    title: "How a bill becomes law in Congress",
+    intro: "Each stage on this page is the furthest point a bill has reached. Most bills stop at the first or second step.",
+    steps: [
+      ["Introduced", "A senator or representative files the bill and it gets a number: <b>H.R.</b> in the House, <b>S.</b> in the Senate. It's immediately sent to the committee (or committees) that cover its subject."],
+      ["In committee", "The committee, often a subcommittee first, can hold <b>hearings</b>, then a <b>markup</b> where members amend it, then vote to <b>report</b> it to the full chamber. This is where most bills die: committee chairs decide what gets a hearing, and roughly 9 in 10 bills never get one."],
+      ["Passed one chamber", "The full House or Senate debates and votes. In the <b>House</b>, the Rules Committee sets how long debate lasts and which amendments are allowed, and a simple majority passes it. Uncontroversial bills often go through \u201csuspension of the rules,\u201d which skips amendments but needs two-thirds. In the <b>Senate</b>, many bills pass by unanimous consent; contested ones can be filibustered, which takes <b>60 votes</b> to end before a simple-majority vote."],
+      ["Passed both chambers", "The other chamber has to pass the <b>exact same text</b>, starting with its own committees or going straight to the floor. If the versions differ, the chambers trade amendments back and forth or form a <b>conference committee</b> to merge them, and both then vote on the final version."],
+      ["Sent to President", "The final text is printed on parchment (the \u201cenrolled bill\u201d), signed by the Speaker and the Senate's presiding officer, and presented to the President, who has <b>10 days</b> (not counting Sundays) to act."],
+      ["Became law", "The President <b>signs</b> it, or does nothing for 10 days while Congress is in session, and it becomes law and gets a <b>Public Law</b> number. If the President <b>vetoes</b> it, Congress can override with a two-thirds vote in both chambers. If Congress adjourns during those 10 days and the President doesn't sign, it's a <b>pocket veto</b> and the bill dies."],
+    ],
+    note: "<b>Deadline:</b> a Congress lasts two years. Anything not enacted by January 3 of the odd year dies, and has to be reintroduced and start over in the new Congress.",
+  },
+};
+EXPLAINERS["how-wa"] = {
+  title: "How a bill becomes law in Washington",
+  intro: "Washington's Legislature has a 98-member House and a 49-member Senate. Each stage on this page is the furthest point a bill reached.",
+  steps: [
+    ["Introduced", "A legislator files the bill, as early as December before the session (<b>pre-filing</b>). It gets a number (<b>HB</b> in the House, <b>SB</b> in the Senate) and at its first reading is sent to a policy committee."],
+    ["Passed committee", "The committee holds a <b>public hearing</b>, where anyone can testify, then an <b>executive session</b> where members vote. A majority \u201cdo pass\u201d report moves it on, often as a rewritten <b>substitute</b> (that's the S in SHB or SSB). Bills that cost money also go through a fiscal committee: <b>Appropriations</b> in the House or <b>Ways & Means</b> in the Senate. Strict <b>cutoff dates</b> kill any bill that misses a deadline, and this is where most die."],
+    ["Passed one chamber", "The <b>Rules Committee</b> decides which bills reach the floor. There the bill can be amended (second reading), then gets a final vote (third reading). It needs a majority of the whole chamber: <b>50 votes</b> in the House or <b>25</b> in the Senate."],
+    ["Passed Legislature", "The other chamber repeats the whole process: committee, Rules, floor. If it changes the bill, the first chamber has to <b>concur</b>, or a <b>conference committee</b> works out a compromise both pass. Then the presiding officers sign it and it goes to the Governor."],
+    ["Signed into law", "The Governor has <b>5 days</b> (not counting Sundays) during session, or <b>20 days</b> after it ends, to act. They can sign it, <b>veto</b> it, or veto individual sections (a <b>partial veto</b>), which the U.S. President can't do. A bill not acted on becomes law anyway, and a two-thirds vote in both chambers overrides a veto. New laws get a chapter number in the Session Laws and usually take effect <b>90 days after the session ends</b>, unless they set another date or are declared emergencies."],
+  ],
+  note: "<b>Timing:</b> sessions start on the second Monday in January and last 105 days in odd years and 60 days in even years. Bills carry over from the first year to the second, then everything that hasn't passed dies when the two-year cycle ends.",
+};
+function openModal(key) {
+  const x = EXPLAINERS[key]; if (!x) return;
+  const m = document.getElementById("modal");
+  m.querySelector(".modalbox").innerHTML = `<button class="close" aria-label="Close" data-closemodal>×</button>
+    <h2 id="modaltitle">${x.title}</h2><div style="color:var(--muted);font-size:13.5px">${x.intro}</div>
+    <ol class="steps">${x.steps.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join("")}</ol>
+    ${x.note ? `<div class="modalnote">${x.note}</div>` : ""}`;
+  m.hidden = false;
+  m.querySelector(".close").focus();
+}
+function closeModal() { document.getElementById("modal").hidden = true; }
+
+// ---------- Bills ----------
+let BILLS = null, billShown = 60, NEWS = null;
+const newsOf = id => NEWS?.items.find(n => n.id === id);
+const newsRank = id => NEWS ? NEWS.items.findIndex(n => n.id === id) : -1;
+const inTheNews = id => { const r = newsRank(id); return r >= 0 && r < 10 && NEWS.items[r].count >= 5; };
+const headlineList = (n, max) => n.headlines.slice(0, max).map(h =>
+  `<li><a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.title)}</a> <span style="color:var(--muted)">· ${esc(h.source || h.domain || "")}${h.date ? `, ${fmtDate(h.date)}` : ""}</span></li>`).join("");
+const storyCount = (n, days) => `${n.capped ? "100+" : n.count.toLocaleString()} stor${n.count === 1 ? "y" : "ies"}${days ? ` in the last ${days} days` : ""}${n.capped && n.recent ? ` · ${n.recent}${n.recent >= 100 ? "+" : ""} in 2 days` : ""}${n.day != null ? ` · ${n.day}${n.day >= 100 ? "+" : ""} today` : ""}`;
+
+// "In the news": the moving bills with the most news articles in the last two weeks
+function newsCard() {
+  if (!NEWS || !NEWS.items.length) return "";
+  // Identical House and Senate versions (same title) show once
+  const seenTitles = new Set();
+  const top = NEWS.items.map(n => ({ n, b: BILLS.bills.find(b => b.id === n.id) }))
+    .filter(x => x.b && !seenTitles.has(x.b.title.toLowerCase()) && seenTitles.add(x.b.title.toLowerCase())).slice(0, 5);
+  const max = Math.max(...top.map(x => x.n.count));
+  return `<div class="card newscard" style="margin-top:16px">
+    <h2>In the news</h2>
+    <div class="sub" style="margin:-6px 0 10px">Moving bills with the most news coverage in the last ${NEWS.windowDays} days</div>
+    ${top.map(({ n, b }, i) => `<div class="newsitem${i === 0 ? " lead" : ""}">
+      <div class="newsbar"><span style="width:${Math.max(4, n.count / max * 100)}%"></span></div>
+      <div data-bill="${b.id}" class="newshead">
+        <div class="bmeta"><span class="blabel">${esc(b.label)}</span>${tracker(b)}<span class="btag${b.stage === 5 ? " law" : ""}">${b.vetoed && b.stage < 5 ? "Vetoed" : STAGES[b.stage]}</span>
+          <span class="newscount">${storyCount(n)}</span></div>
+        <div class="btitle">${esc(b.title)}</div>
+        ${b.oneLine ? `<div class="bsum">${esc(b.oneLine)}</div>` : ""}
+      </div>
+      ${n.headlines.length ? `<ul class="headlines">${headlineList(n, i === 0 ? 3 : 2)}</ul>` : ""}
+    </div>`).join("")}
+    <div class="sub">Counts are Google News stories that name the bill, from the last ${NEWS.windowDays} days (Google shows at most 100, so big stories are ranked by the last two days). Updated ${fmtDate(NEWS.updated)}.</div>
+  </div>`;
+}
+const STAGES = ["Introduced", "In committee", "Passed one chamber", "Passed both chambers", "Sent to President", "Became law"];
+const billFilter = { q: "", stage: "", origin: "", area: "", party: "", sort: "latest" };
+const fmtDate = d => d ? new Date(d + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "";
+const billSponsor = b => DATA.find(m => m.id === b.sponsor.id);
+const bipartisan = b => {
+  const c = b.cosponsors, p = b.sponsor.party;
+  return (c.D + (p === "D")) > 0 && (c.R + (p === "R")) > 0;
+};
+
+// The six steps a bill takes, in the order this bill takes them
+function billSteps(b) {
+  const chambers = [["House", b.passedHouse], ["Senate", b.passedSenate]];
+  if (b.origin === "Senate") chambers.reverse();
+  return [["Introduced", true], ["Committee", b.stage >= 1], ...chambers, ["President", b.stage >= 4], ["Law", b.stage >= 5]]
+    .map(([name, done]) => ({ name, done, veto: b.vetoed && name === "Law" && !done }));
+}
+const tracker = b => `<span class="track" title="${esc(billSteps(b).filter(s => s.done).map(s => s.name).join(" → "))}">${
+  billSteps(b).map(s => `<i class="${s.done ? "done" : s.veto ? "veto" : ""}"></i>`).join("")}</span>`;
+
+function sponsorHtml(b) {
+  const m = billSponsor(b), p = b.sponsor.party || "I";
+  return `<span class="pill ${p}">${p}</span> ${m ? `<span class="who" data-id="${m.id}">${esc(m.name)}</span>${lameTag(m.id)}` : esc(b.sponsor.name)}`;
+}
+function cosponsorText(b) {
+  const c = b.cosponsors;
+  if (!c.count) return "No cosponsors";
+  const parts = ["D", "R", "I"].filter(k => c[k]).map(k => `${c[k]} ${k}`).join(", ");
+  return `${c.count} cosponsor${c.count === 1 ? "" : "s"} (${parts})`;
+}
+
+function billRow(b) {
+  return `<div class="bill" data-bill="${b.id}">
+    <div class="bmeta"><span class="blabel">${esc(b.label)}</span>${tracker(b)}
+      <span class="btag${b.stage === 5 ? " law" : ""}">${b.vetoed && b.stage < 5 ? "Vetoed" : STAGES[b.stage]}</span>
+      ${b.policyArea ? `<span class="btag">${esc(b.policyArea)}</span>` : ""}${bipartisan(b) ? `<span class="btag bip">Bipartisan</span>` : ""}${inTheNews(b.id) ? `<span class="btag news">In the news</span>` : ""}</div>
+    <div class="btitle">${esc(b.title)}</div>
+    ${b.oneLine ? `<div class="bsum">${esc(b.oneLine)}</div>` : ""}
+    <div class="bact"><b>${fmtDate(b.latest.actionDate)}</b> · ${esc(b.latest.text)}</div>
+    <div class="bwho">${sponsorHtml(b)} <span style="color:var(--muted)">· ${cosponsorText(b)}</span></div>
+  </div>`;
+}
+
+function renderBills() {
+  if (!BILLS) return `<div class="card"><h2>Bills</h2>
+    <p>No bill data yet. It needs a free Congress.gov API key:</p>
+    <ol><li>Sign up at <a href="https://api.data.gov/signup/" target="_blank" rel="noopener">api.data.gov/signup</a>.</li>
+    <li>Save the key outside this folder, in <code>~/.config/congress-dashboard/api-key</code>.</li>
+    <li>Run <code>python3 scripts/fetch_bills.py</code>, then reload this page.</li></ol></div>`;
+  const all = BILLS.bills, introduced = Object.values(BILLS.introduced).reduce((a, b) => a + b, 0);
+  const days = Math.ceil((new Date(BILLS.congressEnds + "T12:00") - new Date()) / 864e5);
+  const areas = [...new Set(all.map(b => b.policyArea).filter(Boolean))].sort();
+  const f = billFilter, opt = (v, l, cur) => `<option value="${esc(v)}" ${cur === v ? "selected" : ""}>${esc(l)}</option>`;
+  const cutoff = new Date(Date.now() - BILLS.recentDays * 864e5).toISOString().slice(0, 10);
+  return `
+  <div class="grid kpis">
+    ${kpi(introduced.toLocaleString(), `Bills and joint resolutions introduced this Congress`)}
+    ${kpi(all.filter(b => b.latest.actionDate >= cutoff).length, `Moved in the last ${BILLS.recentDays} days`)}
+    ${kpi(all.filter(b => b.passedHouse).length, "Passed the House")}
+    ${kpi(all.filter(b => b.passedSenate).length, "Passed the Senate")}
+    ${kpi(all.filter(b => b.stage === 5).length, "Became law")}
+  </div>
+  ${days > 0 && days <= 120 ? `<div class="countdown"><b>${days} days left.</b> The ${BILLS.congress}th Congress ends ${fmtDate(BILLS.congressEnds)}. Any bill that isn't law by then dies and has to be reintroduced from scratch.</div>` : ""}
+  ${newsCard()}
+  <div class="card" style="margin-top:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px">
+      <h2 style="margin:0">Where they are</h2>
+      <button class="howbtn" data-modal="how-federal">How it works</button>
+    </div>
+    <div class="stagebar" id="bstages">${STAGES.map((l, i) => {
+      const n = all.filter(b => b.stage === i).length;
+      return n || i ? `<button data-stage="${i}" class="${f.stage === String(i) ? "on" : ""}"><b>${n}</b><span>${l}</span></button>` : "";
+    }).join("")}</div>
+    <div class="sub" style="margin-top:8px">Tap a stage to filter. Only bills with real action in the last ${BILLS.recentDays} days, or that have passed at least one chamber, are tracked; most introduced bills never move.</div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="controls">
+      <input type="search" id="bq" placeholder="Search title, number, sponsor or topic…" value="${esc(f.q)}">
+      <select id="borigin">${opt("", "House & Senate", f.origin)}${opt("House", "Started in House", f.origin)}${opt("Senate", "Started in Senate", f.origin)}</select>
+      <select id="barea">${opt("", "All topics", f.area)}${areas.map(a => opt(a, a, f.area)).join("")}</select>
+      <select id="bparty">${opt("", "Any sponsor", f.party)}${opt("D", "Democratic sponsor", f.party)}${opt("R", "Republican sponsor", f.party)}${opt("I", "Independent sponsor", f.party)}${opt("bip", "Bipartisan", f.party)}${opt("lame", "Lame-duck sponsor", f.party)}</select>
+      <select id="bsort">${opt("latest", "Newest action first", f.sort)}${opt("stage", "Furthest along first", f.sort)}${opt("cos", "Most cosponsors first", f.sort)}${NEWS ? opt("news", "Most news coverage first", f.sort) : ""}</select>
+      <span class="count" id="bcount"></span>
+    </div>
+    <div id="blist"></div>
+  </div>
+  <div class="sub" style="margin-top:12px">Source: Congress.gov API, Library of Congress. Updated ${fmtDate(BILLS.updated)}.</div>`;
+}
+
+function fillBills() {
+  const f = billFilter, q = f.q.trim().toLowerCase(), squash = s => s.toLowerCase().replace(/[\s.]/g, "");
+  const list = BILLS.bills.filter(b => (f.stage === "" || b.stage === +f.stage)
+    && (!f.origin || b.origin === f.origin) && (!f.area || b.policyArea === f.area)
+    && (!f.party || (f.party === "bip" ? bipartisan(b) : f.party === "lame" ? !!DEPARTING[b.sponsor.id] : b.sponsor.party === f.party))
+    && (!q || (b.title + " " + b.sponsor.name + " " + (billSponsor(b)?.name || "") + " " + (b.policyArea || "")).toLowerCase().includes(q)
+      || squash(b.label).startsWith(squash(q))));
+  const date = b => b.latest.actionDate || "";
+  const by = { latest: (a, b) => date(b).localeCompare(date(a)), stage: (a, b) => b.stage - a.stage || date(b).localeCompare(date(a)),
+    cos: (a, b) => b.cosponsors.count - a.cosponsors.count,
+    news: (a, b) => (newsOf(b.id)?.count || 0) - (newsOf(a.id)?.count || 0) || date(b).localeCompare(date(a)) };
+  list.sort(by[f.sort]);
+  document.getElementById("blist").innerHTML = list.slice(0, billShown).map(billRow).join("") +
+    (list.length > billShown ? `<button class="morebtn" id="bmore">Show more (${list.length - billShown} left)</button>` : "") ||
+    `<div style="color:var(--muted)">No tracked bills match.</div>`;
+  document.getElementById("bcount").textContent = `${list.length} bill${list.length === 1 ? "" : "s"}`;
+  const more = document.getElementById("bmore");
+  if (more) more.onclick = e => { e.stopPropagation(); billShown += 100; fillBills(); };
+}
+
+function bindBills(main) {
+  if (!BILLS) return;
+  const f = billFilter;
+  billShown = 60;
+  fillBills();
+  const on = (id, key, ev) => main.querySelector(id)[ev] = e => { f[key] = e.target.value; billShown = 60; fillBills(); };
+  on("#bq", "q", "oninput"); on("#borigin", "origin", "onchange"); on("#barea", "area", "onchange");
+  on("#bparty", "party", "onchange"); on("#bsort", "sort", "onchange");
+  main.querySelectorAll("#bstages button").forEach(btn => btn.onclick = () => {
+    f.stage = f.stage === btn.dataset.stage ? "" : btn.dataset.stage;
+    main.querySelectorAll("#bstages button").forEach(x => x.classList.toggle("on", x.dataset.stage === f.stage));
+    billShown = 60; fillBills();
+  });
+}
+
+function billDrawer(id) {
+  const b = BILLS?.bills.find(x => x.id === id); if (!b) return;
+  const d = document.getElementById("drawer"), c = b.cosponsors;
+  d.innerHTML = `<button class="close" aria-label="Close">×</button>
+    <div class="bmeta"><span class="blabel">${esc(b.label)}</span>${b.policyArea ? `<span class="btag">${esc(b.policyArea)}</span>` : ""}${bipartisan(b) ? `<span class="btag bip">Bipartisan</span>` : ""}</div>
+    <h2 style="margin:6px 0 4px;font-size:18px">${esc(b.title)}</h2>
+    <a href="${esc(b.url)}" target="_blank" rel="noopener">Full text and details on Congress.gov ↗</a>
+    <div class="tracklist">${billSteps(b).map(s => `<div class="${s.done ? "done" : s.veto ? "veto" : ""}"><i></i>${s.veto ? "Vetoed" : s.name}</div>`).join("")}</div>
+    ${b.law ? `<div><b>${esc(b.law)}</b></div>` : ""}
+    <div class="bact"><b>Latest, ${fmtDate(b.latest.actionDate)}:</b> ${esc(b.latest.text)}</div>
+    ${newsOf(b.id)?.headlines.length ? `<h3>In the news</h3><div style="font-size:13px;color:var(--muted)">${storyCount(newsOf(b.id), NEWS.windowDays)}</div><ul class="headlines">${headlineList(newsOf(b.id), 4)}</ul>` : ""}
+    <h3>Summary</h3>
+    <div style="font-size:13.5px">${b.summary ? esc(b.summary) : `<span style="color:var(--muted)">The Congressional Research Service hasn't published a summary yet.</span>`}</div>
+    <h3>Sponsor</h3><div>${sponsorHtml(b)}</div>
+    <div style="color:var(--muted);font-size:13px;margin-top:4px">Introduced ${fmtDate(b.introduced)} · ${cosponsorText(b)}</div>
+    ${c.count ? `<div class="bar" style="height:8px">${["D", "I", "R"].map(k => c[k] ? `<span class="${k}" style="width:${c[k] / c.count * 100}%"></span>` : "").join("")}</div>` : ""}
+    ${b.committees.length ? `<h3>Committees</h3>${b.committees.map(x => {
+      const parent = COMMITTEES.find(k => k.id === x.id.slice(0, 4)), sub = parent?.subcommittees.find(s => s.id === x.id);
+      return `<div class="dc">${parent ? `<a href="#committees/${parent.id}">${esc(sub ? `${parent.short}: ${sub.name}` : parent.short)}</a> <span style="color:var(--muted);font-size:12px">${CHAMBER_NAME[parent.chamber]}</span>` : esc(x.name)}</div>`;
+    }).join("")}` : ""}
+    <h3>History</h3><ul class="timeline">${b.actions.map(a => `<li><time>${fmtDate(a.date)}</time>${esc(a.text)}</li>`).join("")}</ul>`;
+  d.scrollTop = 0;
+  d.classList.add("open"); d.setAttribute("aria-hidden", "false");
+}
+
+const billLine = b => `<div class="dc" data-bill="${b.id}" style="cursor:pointer"><div class="bmeta"><span class="blabel">${esc(b.label)}</span>${tracker(b)}<span>${STAGES[b.stage]}</span></div>${esc(b.title)}</div>`;
+// Member side panel: this member's sponsored bills that are moving
+function drawerBills(id) {
+  const list = BILLS ? BILLS.bills.filter(b => b.sponsor.id === id).sort((a, b) => b.stage - a.stage) : [];
+  return list.length ? `<h3>Sponsored bills on the move (${list.length})</h3>${list.slice(0, 12).map(billLine).join("")}${list.length > 12 ? `<div class="sub">and ${list.length - 12} more on the Bills tab</div>` : ""}` : "";
+}
+// Committee card: tracked bills that have gone through this committee
+function committeeBills(id) {
+  const list = BILLS ? BILLS.bills.filter(b => b.committees.some(c => c.id.slice(0, 4) === id)) : [];
+  return list.length ? `<details><summary>Bills on the move (${list.length})</summary><div style="margin-top:6px;font-size:13px">${list.slice(0, 25).map(billLine).join("")}${list.length > 25 ? `<div class="sub">Showing the 25 with the newest action.</div>` : ""}</div></details>` : "";
+}
+
+// ---------- Washington bills ----------
+let WABILLS = null, waSession = null, waBillShown = 60;
+const WA_STAGES = ["Introduced", "Passed committee", "Passed one chamber", "Passed Legislature", "Signed into law"];
+const waBillFilter = { q: "", stage: "", origin: "", party: "", mine: "", sort: "latest" };
+const waMember = id => WA.members.find(m => m.id === id);
+const myLegislators = () => { const d = +store.get("wa-district"); return d ? WA.members.filter(m => m.district === d).sort((a, b) => a.chamber < b.chamber ? 1 : -1) : []; };
+function waCurrentSession() {
+  if (!WABILLS) return null;
+  const ss = WABILLS.sessions;
+  const pick = ss.find(s => s.biennium + s.status === waSession) ||
+    ss.find(s => s.status === "prefiled" && new Date() >= new Date(s.starts + "T00:00")) || ss.find(s => s.status !== "prefiled") || ss[0];
+  waSession = pick.biennium + pick.status;
+  return pick;
+}
+const waAllBills = () => WABILLS ? WABILLS.sessions.flatMap(s => s.bills) : [];
+const waBillById = id => waAllBills().find(b => b.id === id);
+function waStageName(b) {
+  if (b.prefiled) return "Pre-filed";
+  if (b.governor === "vetoed") return "Vetoed";
+  if (b.governor === "partial") return "Law (partial veto)";
+  return WA_STAGES[b.stage];
+}
+function waSteps(b) {
+  const ch = [["House", b.passedHouse], ["Senate", b.passedSenate]];
+  if (b.origin === "Senate") ch.reverse();
+  return [["Introduced", true], ["Committee", b.stage >= 1], ...ch, ["Governor", b.stage >= 4]]
+    .map(([name, done]) => ({ name, done, veto: name === "Governor" && b.governor === "vetoed" }));
+}
+const waTracker = b => `<span class="track" title="${esc(waSteps(b).filter(s => s.done).map(s => s.name).join(" → "))}">${
+  waSteps(b).map(s => `<i class="${s.done ? "done" : s.veto ? "veto" : ""}"></i>`).join("")}</span>`;
+// A legislator's vote on a bill: their chamber's last final-passage roll call that includes them
+function voteOf(b, id) {
+  for (const v of [...b.votes].reverse()) for (const k of ["Y", "N", "A", "E"]) if (v[k].includes(id)) return { code: k, v };
+  return null;
+}
+const VOTE_WORD = { Y: "Yes", N: "No", A: "Absent", E: "Excused" };
+const voteChip = (m, r) => `<span class="vote"><i class="${r ? r.code : ""}">${r ? { Y: "✓", N: "✗", A: "–", E: "–" }[r.code] : "?"}</i>${esc(m.name.split(" ").slice(-1)[0])}${r && r.code !== "Y" && r.code !== "N" ? ` (${VOTE_WORD[r.code].toLowerCase()})` : ""}</span>`;
+function waSponsorHtml(b) {
+  const sp = b.sponsor || {}, m = waMember(sp.id), p = m ? pk(m) : "";
+  return `${p ? `<span class="pill ${p}">${p}</span> ` : ""}${m ? `<span class="who" data-id="${m.id}">${esc(m.name)}</span>` : esc(sp.name || "Unknown")}`;
+}
+const waCosText = b => { const c = b.cosponsors; return c.count ? `${c.count} cosponsor${c.count === 1 ? "" : "s"}${c.D || c.R ? ` (${[c.D && c.D + " D", c.R && c.R + " R"].filter(Boolean).join(", ")})` : ""}` : "No cosponsors"; };
+
+function waBillRow(b) {
+  const mine = myLegislators(), votes = b.votes.length ? mine.map(m => [m, voteOf(b, m.id)]).filter(([, r]) => r) : [];
+  return `<div class="bill" data-wabill="${b.id}">
+    <div class="bmeta"><span class="blabel">${esc(b.label)}</span>${waTracker(b)}
+      <span class="btag${b.stage === 4 ? " law" : ""}">${waStageName(b)}</span>
+      ${b.short ? `<span class="btag">${esc(b.short)}</span>` : ""}${b.bipartisan ? `<span class="btag bip">Bipartisan</span>` : ""}</div>
+    <div class="btitle">${esc(b.oneLine || b.short)}</div>
+    <div class="bact"><b>${fmtDate(b.latest.date)}</b> · ${esc(b.latest.text || "")}</div>
+    <div class="bwho">${waSponsorHtml(b)} <span style="color:var(--muted)">· ${waCosText(b)}</span></div>
+    ${votes.length ? `<div class="myvotes">Your legislators: ${votes.map(([m, r]) => voteChip(m, r)).join("")}</div>` : ""}
+  </div>`;
+}
+
+function renderWaBills() {
+  const s = waCurrentSession();
+  if (!s) return `<div class="card"><h2>Washington bills</h2><p>No data yet. Run <code>python3 scripts/fetch_wa_bills.py</code>, then reload.</p></div>`;
+  const f = waBillFilter, bills = s.bills, opt = (v, l, cur) => `<option value="${esc(v)}" ${cur === v ? "selected" : ""}>${esc(l)}</option>`;
+  const pre = s.status === "prefiled", sc = s.stageCounts;
+  const days = pre ? Math.ceil((new Date(s.starts + "T09:00") - new Date()) / 864e5) : 0;
+  const mine = myLegislators();
+  return `
+  <div class="controls" style="margin-bottom:0">
+    <div class="seg" id="wasess">${WABILLS.sessions.map(x => `<button data-s="${x.biennium + x.status}" class="${x === s ? "on" : ""}">${esc(x.label)}${x.status === "prefiled" ? " (pre-filed)" : ""}</button>`).join("")}</div>
+  </div>
+  ${pre ? `<div class="countdown"><b>${days > 0 ? `${days} days until the ${esc(s.label)}.` : `The ${esc(s.label)} has started.`}</b> It convenes ${fmtDate(s.starts)}. These ${bills.length} bills were filed early so they're ready on day one; none has had a hearing yet.</div>`
+    : s.status === "ended" ? `<div class="banner">This two-year session is over. Bills that didn't pass have died; the next session starts fresh.${WABILLS.sessions.some(x => x.status === "prefiled") ? ` <a href="#" data-gosess="prefiled">See bills pre-filed for it →</a>` : ""}</div>` : ""}
+  <div class="grid kpis" style="margin-top:16px">
+    ${kpi(s.introduced.toLocaleString(), pre ? "Bills pre-filed" : "Bills introduced")}
+    ${pre ? kpi(bills.filter(b => b.origin === "House").length, "Filed in the House") + kpi(bills.filter(b => b.origin === "Senate").length, "Filed in the Senate") + kpi(bills.filter(b => b.bipartisan).length, "With sponsors from both parties")
+      : kpi(bills.filter(b => b.passedHouse).length, "Passed the House") + kpi(bills.filter(b => b.passedSenate).length, "Passed the Senate") +
+        kpi(bills.filter(b => b.stage >= 3).length, "Passed the Legislature") +
+        kpi(bills.filter(b => b.stage === 4).length, `Became law${bills.some(b => b.governor === "partial" || b.governor === "vetoed") ? ` · ${bills.filter(b => b.governor === "partial").length} partly vetoed, ${bills.filter(b => b.governor === "vetoed").length} vetoed` : ""}`)}
+  </div>
+  ${pre ? "" : `<div class="card" style="margin-top:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px">
+      <h2 style="margin:0">Where they ended up</h2><button class="howbtn" data-modal="how-wa">How it works</button>
+    </div>
+    <div class="stagebar" id="wastages">${WA_STAGES.map((l, i) => i === 0
+      ? `<button disabled style="cursor:default;opacity:.7"><b>${sc[0].toLocaleString()}</b><span>Never left committee</span></button>`
+      : `<button data-stage="${i}" class="${f.stage === String(i) ? "on" : ""}"><b>${sc[i].toLocaleString()}</b><span>${l}</span></button>`).join("")}</div>
+    <div class="sub" style="margin-top:8px">Tap a stage to filter. Bills that never left committee aren't listed.</div>
+  </div>`}
+  ${pre ? `<div style="margin-top:12px;text-align:right"><button class="howbtn" data-modal="how-wa">How a bill becomes law in Washington</button></div>` : ""}
+  <div class="card" style="margin-top:16px">
+    <div class="controls">
+      <input type="search" id="wbq" placeholder="Search number, topic or sponsor…" value="${esc(f.q)}">
+      <select id="wborigin">${opt("", "House & Senate", f.origin)}${opt("House", "Started in House", f.origin)}${opt("Senate", "Started in Senate", f.origin)}</select>
+      <select id="wbparty">${opt("", "Any sponsor", f.party)}${opt("D", "Democratic sponsor", f.party)}${opt("R", "Republican sponsor", f.party)}${opt("bip", "Bipartisan", f.party)}</select>
+      ${mine.length ? `<select id="wbmine">${opt("", "All bills", f.mine)}${opt("sponsor", "Sponsored by my legislators", f.mine)}${pre ? "" : opt("no", "My legislators voted no", f.mine)}</select>` : ""}
+      <select id="wbsort">${opt("latest", pre ? "Bill number" : "Newest action first", f.sort)}${pre ? "" : opt("stage", "Furthest along first", f.sort)}${opt("cos", "Most cosponsors first", f.sort)}</select>
+      <span class="count" id="wbcount"></span>
+    </div>
+    ${mine.length ? "" : `<div class="sub" style="margin:-4px 0 8px">Tip: choose your district on the WA House tab to see how your legislators voted on each bill.</div>`}
+    <div id="wblist"></div>
+  </div>
+  <div class="sub" style="margin-top:12px">Source: Washington State Legislature web services. Updated ${fmtDate(WABILLS.updated)}.</div>`;
+}
+
+function fillWaBills() {
+  const s = waCurrentSession(), f = waBillFilter, q = f.q.trim().toLowerCase(), mine = myLegislators().map(m => m.id);
+  const num = q.replace(/^[a-z0-9]*\s*(hb|sb)\s*/, "").trim();
+  const list = s.bills.filter(b => (f.stage === "" || b.stage === +f.stage) && (!f.origin || b.origin === f.origin)
+    && (!f.party || (f.party === "bip" ? b.bipartisan : waMember(b.sponsor?.id)?.party?.[0] === f.party))
+    && (!f.mine || (f.mine === "sponsor" ? [b.sponsor?.id, ...b.cosponsors.ids].some(i => mine.includes(i)) : mine.some(i => voteOf(b, i)?.code === "N")))
+    && (!q || (/^\d+$/.test(num) && b.number === num) || (b.label + " " + b.short + " " + b.oneLine + " " + (b.sponsor?.name || "") + " " + (waMember(b.sponsor?.id)?.name || "")).toLowerCase().includes(q)));
+  const date = b => b.latest.date || "";
+  const by = { latest: s.status === "prefiled" ? (a, b) => a.number - b.number : (a, b) => date(b).localeCompare(date(a)),
+    stage: (a, b) => b.stage - a.stage || date(b).localeCompare(date(a)), cos: (a, b) => b.cosponsors.count - a.cosponsors.count };
+  list.sort(by[f.sort] || by.latest);
+  document.getElementById("wblist").innerHTML = list.slice(0, waBillShown).map(waBillRow).join("") +
+    (list.length > waBillShown ? `<button class="morebtn" id="wbmore">Show more (${list.length - waBillShown} left)</button>` : "") ||
+    `<div style="color:var(--muted)">No bills match.</div>`;
+  document.getElementById("wbcount").textContent = `${list.length} bill${list.length === 1 ? "" : "s"}`;
+  const more = document.getElementById("wbmore");
+  if (more) more.onclick = e => { e.stopPropagation(); waBillShown += 100; fillWaBills(); };
+}
+
+function bindWaBills(main) {
+  if (!WABILLS) return;
+  const f = waBillFilter;
+  waBillShown = 60;
+  fillWaBills();
+  const on = (id, key, ev) => { const el = main.querySelector(id); if (el) el[ev] = e => { f[key] = e.target.value; waBillShown = 60; fillWaBills(); }; };
+  on("#wbq", "q", "oninput"); on("#wborigin", "origin", "onchange"); on("#wbparty", "party", "onchange");
+  on("#wbmine", "mine", "onchange"); on("#wbsort", "sort", "onchange");
+  main.querySelectorAll("#wastages button[data-stage]").forEach(btn => btn.onclick = () => {
+    f.stage = f.stage === btn.dataset.stage ? "" : btn.dataset.stage;
+    main.querySelectorAll("#wastages button[data-stage]").forEach(x => x.classList.toggle("on", x.dataset.stage === f.stage));
+    waBillShown = 60; fillWaBills();
+  });
+  const switchTo = key => { waSession = key; Object.assign(f, { stage: "", mine: f.mine === "no" ? "" : f.mine, sort: "latest" }); route(); };
+  main.querySelectorAll("#wasess button").forEach(btn => btn.onclick = () => switchTo(btn.dataset.s));
+  const go = main.querySelector("[data-gosess]");
+  if (go) go.onclick = e => { e.preventDefault(); const p = WABILLS.sessions.find(x => x.status === "prefiled"); switchTo(p.biennium + p.status); };
+}
+
+function waBillDrawer(id) {
+  const b = waBillById(id); if (!b) return;
+  const d = document.getElementById("drawer"), mine = myLegislators();
+  const partyOf = i => waMember(i)?.party?.[0];
+  const split = ids => { const c = { D: 0, R: 0 }; ids.forEach(i => { const p = partyOf(i); if (p in c) c[p]++; }); return c; };
+  d.innerHTML = `<button class="close" aria-label="Close">×</button>
+    <div class="bmeta"><span class="blabel">${esc(b.label)}</span>${b.short ? `<span class="btag">${esc(b.short)}</span>` : ""}${b.bipartisan ? `<span class="btag bip">Bipartisan</span>` : ""}</div>
+    <h2 style="margin:6px 0 4px;font-size:18px">${esc(b.oneLine || b.short)}</h2>
+    <a href="${esc(b.url)}" target="_blank" rel="noopener">Bill page, text and reports on leg.wa.gov ↗</a>
+    <div class="tracklist" style="grid-template-columns:repeat(5,1fr)">${waSteps(b).map(s => `<div class="${s.done ? "done" : s.veto ? "veto" : ""}"><i></i>${s.veto ? "Vetoed" : s.name}</div>`).join("")}</div>
+    ${b.law ? `<div><b>${esc(b.law)}</b></div>` : b.governor === "vetoed" ? `<div><b>Vetoed by the Governor</b></div>` : ""}
+    <div class="bact"><b>Latest, ${fmtDate(b.latest.date)}:</b> ${esc(b.latest.text || "")}</div>
+    ${b.votes.length ? `<h3>How your legislators voted</h3>${mine.length
+      ? mine.map(m => { const r = voteOf(b, m.id); return `<div class="dc"><span class="pill ${pk(m)}">${pk(m)}</span> <span class="who" data-id="${m.id}">${esc(m.name)}</span> <span style="color:var(--muted);font-size:12px">${m.chamber === "wa-senate" ? "Senator" : "Representative"}</span><div style="font-size:13px">${r ? `<b>${VOTE_WORD[r.code]}</b> on ${esc(r.v.motion.toLowerCase())}, ${fmtDate(r.v.date)}` : `<span style="color:var(--muted)">No final vote in their chamber</span>`}</div></div>`; }).join("")
+      : `<div class="sub">Choose your district on the WA House tab to see this.</div>`}
+    <h3>Floor votes</h3>${b.votes.map(v => { const y = split(v.Y), n = split(v.N); return `<details class="rc"><summary><b>${esc(v.chamber)}</b> · ${fmtDate(v.date)} · ${esc(v.motion)} · <b>${v.Y.length}–${v.N.length}</b></summary>
+      <div style="color:var(--muted);margin-top:4px">Yes: ${y.D} D, ${y.R} R · No: ${n.D} D, ${n.R} R${v.A.length + v.E.length ? ` · Absent or excused: ${v.A.length + v.E.length}` : ""}</div>
+      ${v.N.length ? `<div style="margin-top:4px">Voted no: ${v.N.map(i => { const m = waMember(i); return m ? `<span class="who" data-id="${i}">${esc(m.name)}</span> (${pk(m)})` : "former member"; }).join(", ")}</div>` : ""}</details>`; }).join("")}` : ""}
+    <h3>Sponsors</h3><div>${waSponsorHtml(b)} <span style="color:var(--muted);font-size:12px">prime sponsor</span></div>
+    ${b.cosponsors.ids.length ? `<div style="font-size:13px;margin-top:6px;line-height:1.7">${b.cosponsors.ids.map(i => { const m = waMember(i); return m ? `<span class="pill ${pk(m)}">${pk(m)}</span> <span class="who" data-id="${i}">${esc(m.name)}</span>` : ""; }).filter(Boolean).join(" · ")}</div>` : ""}
+    ${b.committees.length ? `<h3>Committees</h3>${b.committees.map(c => `<div class="dc">${esc(c.name)} <span style="color:var(--muted);font-size:12px">${esc(c.chamber)}</span></div>`).join("")}` : ""}
+    <h3>History</h3><ul class="timeline">${b.history.map(a => `<li><time>${fmtDate(a.date)}</time>${esc(a.text)}</li>`).join("")}</ul>`;
+  d.scrollTop = 0;
+  d.classList.add("open"); d.setAttribute("aria-hidden", "false");
+}
+
+// Legislator panel: bills they're prime sponsor of, and their final-passage voting record
+function waMemberBills(m) {
+  if (!WABILLS) return "";
+  const line = b => `<div class="dc" data-wabill="${b.id}" style="cursor:pointer"><div class="bmeta"><span class="blabel">${esc(b.label)}</span>${waTracker(b)}<span>${waStageName(b)}</span></div>${esc(b.oneLine || b.short)}</div>`;
+  const all = waAllBills(), sponsored = all.filter(b => b.sponsor?.id === m.id).sort((a, b) => b.stage - a.stage);
+  const voted = all.map(b => [b, voteOf(b, m.id)]).filter(([, r]) => r);
+  const tally = { Y: 0, N: 0, A: 0, E: 0 }; voted.forEach(([, r]) => tally[r.code]++);
+  const noes = voted.filter(([, r]) => r.code === "N").map(([b]) => b);
+  return `${voted.length ? `<h3>Final-passage votes</h3>
+      <div style="font-size:13px">${tally.Y} yes · ${tally.N} no · ${tally.A + tally.E} absent or excused</div>
+      ${noes.length ? `<div class="sub" style="margin-top:6px">Voted no on:</div>${noes.slice(0, 8).map(line).join("")}${noes.length > 8 ? `<div class="sub">and ${noes.length - 8} more</div>` : ""}` : ""}` : ""}
+    ${sponsored.length ? `<h3>Bills they sponsored (${sponsored.length})</h3>${sponsored.slice(0, 10).map(line).join("")}${sponsored.length > 10 ? `<div class="sub">and ${sponsored.length - 10} more on the WA Bills tab</div>` : ""}` : ""}`;
+}
+
+// ---------- Washington State Legislature ----------
+let WA = { members: [], committees: [], presiding: [] };
+const waFilters = { "wa-house": {}, "wa-senate": {} };
+const waSort = { "wa-house": { key: "district", asc: true }, "wa-senate": { key: "district", asc: true } };
+const WA_NAME = { "wa-house": "House of Representatives", "wa-senate": "Senate" };
+const WA_COLS = [["name", "Name"], ["party", "Party"], ["district", "District"], ["committees", "Committees", "num"], ["phone", "Phone", "hide-sm"], ["email", "Email", "hide-sm"]];
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} },
+};
+const waCommittee = id => WA.committees.find(c => c.id === id);
+const unconfTag = m => m.unconfirmed ? `<span class="unconf" title="Listed for this two-year session but not on any active committee, so may have left office. Check leg.wa.gov.">Unconfirmed</span>` : "";
+
+function myDistrictCard() {
+  const d = +store.get("wa-district") || "";
+  const people = d ? WA.members.filter(m => m.district === d).sort((a, b) => a.chamber < b.chamber ? 1 : -1) : [];
+  return `<div class="card" style="margin-top:16px"><h2>Your district</h2>
+    <div class="controls" style="margin:0">
+      <select id="mydist"><option value="">Choose your legislative district…</option>${Array.from({ length: 49 }, (_, i) => i + 1).map(i =>
+        `<option value="${i}" ${d === i ? "selected" : ""}>District ${i}</option>`).join("")}</select>
+      <a class="ext" style="margin:0;align-self:center" href="https://app.leg.wa.gov/districtfinder/" target="_blank" rel="noopener">Don't know it? Look it up by address ↗</a>
+    </div>
+    ${people.length ? `<div class="mydist">${people.map(m => `<div data-id="${m.id}">
+      <div class="t">${m.chamber === "wa-senate" ? "State Senator" : "State Representative"} · District ${m.district}${districtTown(m.district) ? ", " + esc(districtTown(m.district)) : ""}</div>
+      <div><span class="pill ${pk(m)}">${pk(m)}</span> <b>${esc(m.name)}</b>${unconfTag(m)}</div>
+      <div class="t">${esc(m.phone || "")}</div></div>`).join("")}</div>` : ""}
+  </div>`;
+}
+
+function renderWa(ch) {
+  const list = WA.members.filter(m => m.chamber === ch);
+  const c = counts(list), f = waFilters[ch];
+  const comms = WA.committees.filter(x => x.chamber === ch);
+  return `
+  ${WAMAP ? `<div class="card"><h2>District map</h2>
+    <div class="controls" style="margin-bottom:8px">
+      <div class="seg" id="mapview">${[["state", "Whole state"], ["puget", "Puget Sound"]].map(([k, l]) =>
+        `<button data-view="${k}" class="${waMapView === k ? "on" : ""}">${l}</button>`).join("")}</div>
+      <div class="legend" style="align-self:center">${ch === "wa-house"
+        ? `<span><i class="dot D"></i>Both Democrats</span><span><i class="dot R"></i>Both Republicans</span><span><i class="dot split"></i>One of each</span>`
+        : `<span><i class="dot D"></i>Democrat</span><span><i class="dot R"></i>Republican</span>`}</div>
+    </div>
+    <div id="wamap">${waMapSvg(ch)}</div>
+    <div class="sub" style="margin-top:6px">Tap a district to see who represents it. Boundaries: U.S. Census Bureau, 2026 legislative districts.</div>
+  </div>` : ""}
+  <div class="grid kpis" style="margin-top:16px">
+    ${kpi(list.length + " / " + SEATS[ch], "Seats filled")}
+    ${kpi(`<span style="color:var(--dem)">${c.D}</span> · <span style="color:var(--rep)">${c.R}</span>`, "D · R")}
+    ${kpi(Math.abs(c.D - c.R), (c.D > c.R ? "Democratic" : "Republican") + " margin")}
+    ${kpi(comms.length, "Committees")}
+    ${kpi(ch === "wa-house" ? "2 per district" : "1 per district", ch === "wa-house" ? "Two-year terms · 49 districts" : "Four-year terms · 49 districts")}
+  </div>
+  ${myDistrictCard()}
+  <div class="card" style="margin-top:16px"><h2>Composition</h2>${compositionBar(c, SEATS[ch])}${majorityLine(ch, list)}
+    ${ch === "wa-senate" && WA.presiding.length ? `<div class="majority" style="color:var(--muted)">Presiding officer: ${WA.presiding.map(p => `${esc(p.name)}, ${esc(p.title)}`).join("; ")} (votes only to break ties).</div>` : ""}
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h2>Members</h2>
+    <div class="controls">
+      <input type="search" id="wq" placeholder="Search by name or city…" value="${esc(f.q || "")}">
+      <select id="wdist"><option value="">All districts</option>${Array.from({ length: 49 }, (_, i) => i + 1).map(i => `<option value="${i}" ${+f.district === i ? "selected" : ""}>District ${i}</option>`).join("")}</select>
+      <select id="wparty"><option value="">All parties</option>${["Democrat", "Republican"].map(p => `<option ${f.party === p ? "selected" : ""}>${p}</option>`).join("")}</select>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="tablewrap"><table>
+      <thead><tr>${WA_COLS.map(([k, l, cls]) => `<th data-k="${k}" class="${cls || ""}">${l}</th>`).join("")}</tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </div>
+  <h2 class="chamberhead">${ch === "wa-house" ? "House" : "Senate"} committees</h2>
+  <div class="wacomms">${comms.map(cm => {
+    const ms = cm.members.map(id => WA.members.find(m => m.id === id)).filter(Boolean);
+    return `<div class="card"><h3>${esc(cm.name)}</h3>
+      ${partySplit(ms.map(m => ({ id: m.id })))}
+      <details><summary style="cursor:pointer;font-size:13px;font-weight:600;margin-top:6px">Members (${ms.length})</summary>
+        <div class="names">${ms.map(m => `<span class="pill ${pk(m)}">${pk(m)}</span> <span class="who" data-id="${m.id}">${esc(m.name)}</span>`).join("<br>")}</div>
+      </details></div>`;
+  }).join("")}</div>
+  <div class="sub" style="margin-top:16px">Source: Washington State Legislature web services (wslwebservices.leg.wa.gov). Chairs aren't included in this data.</div>`;
+}
+
+function fillWaRows(ch) {
+  const f = waFilters[ch], s = waSort[ch], q = (f.q || "").toLowerCase();
+  const list = WA.members.filter(m => m.chamber === ch
+    && (!f.district || m.district === +f.district)
+    && (!f.party || m.party === f.party)
+    && (!q || (m.name + " " + districtTown(m.district)).toLowerCase().includes(q)));
+  const val = m => s.key === "name" ? m.last : s.key === "committees" ? m.committees.length : s.key === "district" ? m.district * 100 + m.last.charCodeAt(0) : m[s.key];
+  list.sort((a, b) => { const x = val(a), y = val(b); return (x > y ? 1 : x < y ? -1 : 0) * (s.asc ? 1 : -1); });
+  document.getElementById("rows").innerHTML = list.map(m => `<tr data-id="${m.id}">${WA_COLS.map(([k, , cls]) => {
+    const v = k === "name" ? `<b>${esc(m.name)}</b>${unconfTag(m)}` : k === "party" ? `<span class="pill ${pk(m)}">${pk(m)}</span>`
+      : k === "district" ? `${m.district}${districtTown(m.district) ? ` <span style="color:var(--muted)">· ${esc(districtTown(m.district))}</span>` : ""}` : k === "committees" ? m.committees.length : esc(m[k] || "—");
+    return `<td class="${cls || ""}">${v}</td>`;
+  }).join("")}</tr>`).join("");
+  document.getElementById("count").textContent = `${list.length} shown`;
+  document.querySelectorAll("th").forEach(th => {
+    th.classList.toggle("sorted", th.dataset.k === s.key);
+    th.classList.toggle("asc", th.dataset.k === s.key && s.asc);
+  });
+}
+
+// District map: colored by the party holding each district's seat(s) in this chamber
+let WAMAP = null, waMapView = "state";
+// Biggest city in a legislative district (from the map data), or "" if the map data isn't loaded
+const districtTown = n => WAMAP?.districts?.[n]?.town || "";
+function districtParty(ch, n) {
+  const ms = WA.members.filter(m => m.chamber === ch && m.district === n);
+  const ps = new Set(ms.map(pk));
+  return ps.size === 1 ? [...ps][0] : ps.size ? "split" : "V";
+}
+function districtSummary(n) {
+  const ms = WA.members.filter(m => m.district === n).sort((a, b) => a.chamber < b.chamber ? 1 : -1);
+  return ms.map(m => `${m.chamber === "wa-senate" ? "Sen." : "Rep."} ${m.name} (${pk(m)})`).join(", ");
+}
+function waMapSvg(ch) {
+  const vb = waMapView === "puget" ? WAMAP.puget : WAMAP.viewBox;
+  const zoom = WAMAP.viewBox[2] / vb[2];
+  const mine = +store.get("wa-district");
+  const font = 13 / zoom;
+  const ds = Object.entries(WAMAP.districts);
+  return `<svg viewBox="${vb.join(" ")}" style="width:100%;height:auto;display:block;max-height:560px" role="img" aria-label="Map of Washington's 49 legislative districts">
+    <defs><pattern id="splitfill" patternUnits="userSpaceOnUse" width="${6 / zoom}" height="${6 / zoom}" patternTransform="rotate(45)">
+      <rect width="${3 / zoom}" height="${6 / zoom}" style="fill:var(--dem)"></rect><rect x="${3 / zoom}" width="${3 / zoom}" height="${6 / zoom}" style="fill:var(--rep)"></rect>
+    </pattern></defs>
+    ${ds.map(([n, d]) => {
+      const p = districtParty(ch, +n);
+      const fill = p === "split" ? "url(#splitfill)" : `var(--${{ D: "dem", R: "rep", I: "ind" }[p] || "vac"})`;
+      return `<path d="${d.d}" data-district="${n}" class="dist" style="fill:${fill};stroke-width:${0.8 / zoom}px"><title>District ${n}${d.town ? ` (${esc(d.town)})` : ""}: ${esc(districtSummary(+n))}</title></path>`;
+    }).join("")}
+    ${mine && WAMAP.districts[mine] ? `
+      <path d="${WAMAP.districts[mine].d}" class="mine-halo" style="stroke-width:${8 / zoom}px"></path>
+      <path d="${WAMAP.districts[mine].d}" class="mine-line" style="stroke-width:${3.5 / zoom}px"></path>` : ""}
+    ${ds.filter(([, d]) => d.area * zoom * zoom > 900).map(([n, d]) => {
+      // Town name under the number, only where the district is big enough on screen to fit it
+      const town = d.town && d.area * zoom * zoom > 2600;
+      // Keep labels from running off the map edge (e.g. "Spokane Valley" at the eastern border)
+      const half = town ? d.town.length * font * 0.72 * 0.3 : font * 0.6;
+      const x = Math.min(Math.max(d.x, vb[0] + half + 2 / zoom), vb[0] + vb[2] - half - 2 / zoom);
+      return `<text x="${x}" y="${town ? d.y - font * 0.45 : d.y}" class="dlabel" style="font-size:${font}px">${n}</text>`
+        + (town ? `<text x="${x}" y="${d.y + font * 0.55}" class="dlabel town" style="font-size:${font * 0.72}px">${esc(d.town)}</text>` : "");
+    }).join("")}
+  </svg>`;
+}
+function districtDrawer(n) {
+  const d = document.getElementById("drawer");
+  const ms = WA.members.filter(m => m.district === n).sort((a, b) => a.chamber < b.chamber ? 1 : -1);
+  const mine = +store.get("wa-district") === n;
+  d.innerHTML = `<button class="close" aria-label="Close">×</button>
+    <h2 style="margin:4px 0 2px">Legislative District ${n}</h2>
+    ${WAMAP?.districts[n]?.town ? `<div style="color:var(--muted);margin-bottom:12px">Biggest city: ${esc(WAMAP.districts[n].town)}</div>` : `<div style="margin-bottom:12px"></div>`}
+    ${ms.map(m => `<div class="dc"><div class="t" style="font-size:12px;color:var(--muted)">${m.chamber === "wa-senate" ? "State Senator" : "State Representative"}</div>
+      <span class="pill ${pk(m)}">${pk(m)}</span> <span class="who" data-id="${m.id}"><b>${esc(m.name)}</b></span>${unconfTag(m)}
+      <div style="font-size:13px;color:var(--muted)">${esc(m.phone || "")}${m.email ? ` · <a href="mailto:${esc(m.email)}">${esc(m.email)}</a>` : ""}</div></div>`).join("")}
+    <button class="setdist" data-setdist="${mine ? "" : n}" style="margin-top:14px;font:inherit;padding:7px 12px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer">
+      ${mine ? "Unset as my district" : "Set as my district"}</button>`;
+  d.classList.add("open"); d.setAttribute("aria-hidden", "false");
+}
+
+function bindWa(ch, main) {
+  const f = waFilters[ch];
+  fillWaRows(ch);
+  main.querySelectorAll("#mapview button").forEach(b => b.onclick = () => {
+    waMapView = b.dataset.view;
+    main.querySelectorAll("#mapview button").forEach(x => x.classList.toggle("on", x === b));
+    main.querySelector("#wamap").innerHTML = waMapSvg(ch);
+  });
+  main.querySelector("#wq").oninput = e => { f.q = e.target.value; fillWaRows(ch); };
+  main.querySelector("#wdist").onchange = e => { f.district = e.target.value; fillWaRows(ch); };
+  main.querySelector("#wparty").onchange = e => { f.party = e.target.value; fillWaRows(ch); };
+  main.querySelector("#mydist").onchange = e => { store.set("wa-district", e.target.value); route(); };
+  main.querySelectorAll("th").forEach(th => th.onclick = () => {
+    const s = waSort[ch];
+    s.asc = s.key === th.dataset.k ? !s.asc : true; s.key = th.dataset.k; fillWaRows(ch);
+  });
+}
+
+function waDrawer(m) {
+  const d = document.getElementById("drawer");
+  const district = WA.members.filter(x => x.district === m.district && x.id !== m.id);
+  d.innerHTML = `<button class="close" aria-label="Close">×</button>
+    <h2 style="margin:4px 0 2px">${esc(m.name)}</h2>
+    <div><span class="pill ${pk(m)}">${pk(m)}</span> ${esc(m.party)} · ${m.chamber === "wa-senate" ? "State Senator" : "State Representative"}, Legislative District ${m.district}${districtTown(m.district) ? ` (${esc(districtTown(m.district))})` : ""}${unconfTag(m)}</div>
+    <dl>
+      <dt>Phone</dt><dd>${esc(m.phone || "—")}</dd>
+      <dt>Email</dt><dd>${m.email ? `<a href="mailto:${esc(m.email)}">${esc(m.email)}</a>` : "—"}</dd>
+      <dt>District</dt><dd>${district.map(x => `<span class="who" data-id="${x.id}">${esc(x.name)}</span> (${pk(x)}, ${x.chamber === "wa-senate" ? "Senate" : "House"})`).join("<br>") || "—"}</dd>
+      <dt>More</dt><dd><a href="https://app.leg.wa.gov/districtfinder/" target="_blank" rel="noopener">District map</a></dd>
+    </dl>
+    ${waMemberBills(m)}
+    <h3>Committees (${m.committees.length})</h3>
+    ${m.committees.map(waCommittee).filter(Boolean).map(c => `<div class="dc">${esc(c.name)}</div>`).join("") || `<div style="color:var(--muted)">No active committee assignments.</div>`}`;
+  d.classList.add("open"); d.setAttribute("aria-hidden", "false");
+}
+
+function openDrawer(id) {
+  if (id.startsWith("wa")) { const w = WA.members.find(x => x.id === id); return w && waDrawer(w); }
+  const m = DATA.find(x => x.id === id); if (!m) return;
+  const d = document.getElementById("drawer");
+  const link = (href, text) => href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${text}</a>` : "—";
+  d.innerHTML = `<button class="close" aria-label="Close">×</button>
+    <img src="https://unitedstates.github.io/images/congress/225x275/${m.id}.jpg" alt="" onerror="this.style.visibility='hidden'">
+    <h2 style="margin:12px 0 2px">${esc(m.name)}</h2>
+    <div><span class="pill ${pk(m)}">${pk(m)}</span> ${esc(m.party)} · ${m.chamber === "senate" ? "Senator" : m.voting ? "Representative" : "Delegate"}, ${esc(seatLabel(m))}${lameTag(m.id)}</div>
+    ${DEPARTING[m.id] ? `<div class="lamebox"><b>Lame duck: ${esc(DEPARTING[m.id].reason)}.</b>
+      ${DEPARTING[m.id].detail ? esc(DEPARTING[m.id].detail.replace(/\.?$/, ".")) : ""}
+      ${DEPARTING[m.id].reason === "Resigning early" ? "Leaving before the end of the term; a successor will be appointed." : `Leaves office ${new Date(m.termEnd + "T12:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}.`}</div>` : ""}
+    <dl>
+      <dt>In chamber since</dt><dd>${esc(m.since)}</dd>
+      <dt>Term ends</dt><dd>${esc(m.termEnd)}</dd>
+      <dt>Years in Congress</dt><dd>${m.yearsInCongress}</dd>
+      <dt>Age</dt><dd>${m.age ?? "—"}</dd>
+      <dt>Phone</dt><dd>${esc(m.phone || "—")}</dd>
+      <dt>Office</dt><dd>${esc(m.office || "—")}</dd>
+      <dt>Website</dt><dd>${link(m.url, "Official site")}</dd>
+      <dt>Contact</dt><dd>${link(m.contact, "Contact form")}</dd>
+      <dt>More</dt><dd>${link(`https://bioguide.congress.gov/search/bio/${m.id}`, "Bioguide")} · ${link(m.wikipedia && "https://en.wikipedia.org/wiki/" + encodeURIComponent(m.wikipedia.replace(/ /g, "_")), "Wikipedia")} · ${link(`https://www.congress.gov/member/${encodeURIComponent(m.name)}/${m.id}`, "Congress.gov")}</dd>
+    </dl>
+    ${drawerBills(m.id)}
+    ${drawerCommittees(m.id)}`;
+  d.classList.add("open"); d.setAttribute("aria-hidden", "false");
+}
+// ---------- Committees ----------
+let COMMITTEES = [];
+const SEATS_BY_MEMBER = {}; // bioguide -> [{c, role, subs: [{s, role}]}]
+const CHAMBER_NAME = { house: "House", senate: "Senate", joint: "Joint" };
+const commFilter = { chamber: "all", q: "" };
+const LEAD = ["Chair", "Co-Chair", "Ranking Member"];
+
+function indexCommittees() {
+  COMMITTEES.forEach(c => {
+    const entry = id => {
+      const list = (SEATS_BY_MEMBER[id] ||= []);
+      let e = list.find(x => x.c === c);
+      if (!e) list.push(e = { c, role: undefined, subs: [] });
+      return e;
+    };
+    c.members.forEach(m => { if (m.id) entry(m.id).role = m.role || "Member"; });
+    c.subcommittees.forEach(s => s.members.forEach(m => { if (m.id) entry(m.id).subs.push({ s, role: m.role }); }));
+  });
+}
+
+const roleTag = r => r && r !== "Member" ? `<span class="role${LEAD.includes(r) ? " lead" : ""}">${esc(r)}</span>` : "";
+const memberParty = m => { const d = DATA.find(x => x.id === m.id) || WA.members.find(x => x.id === m.id); return d ? pk(d) : null; };
+const who = m => `<span class="who" data-id="${esc(m.id)}">${esc(m.name)}</span>`;
+const partyPill = m => { const p = memberParty(m); return p ? `<span class="pill ${p}">${p}</span> ` : ""; };
+
+function drawerCommittees(id) {
+  const seats = SEATS_BY_MEMBER[id] || [];
+  if (!seats.length) return `<h3>Committees</h3><div style="color:var(--muted)">No committee assignments listed.</div>`;
+  return `<h3>Committees (${seats.filter(s => s.role).length})</h3>` + seats.map(({ c, role, subs }) => `
+    <div class="dc">
+      <a href="#committees/${c.id}">${esc(c.short)}</a>${c.chamber === "joint" ? ` <span style="color:var(--muted);font-size:12px">(joint)</span>` : ""}${roleTag(role)}
+      ${subs.length ? `<ul>${subs.map(({ s, role }) => `<li>${esc(s.name)}${roleTag(role)}</li>`).join("")}</ul>` : ""}
+    </div>`).join("");
+}
+
+function leaders(list) {
+  const maj = list.filter(m => m.side === "majority"), min = list.filter(m => m.side !== "majority");
+  const chair = maj.find(m => m.role === "Chair" || m.role === "Co-Chair") || maj[0];
+  const top = min.find(m => m.role === "Ranking Member") || min.find(m => m.role === "Vice Chair") || min[0];
+  return { chair, top };
+}
+
+function partySplit(list) {
+  const c = { D: 0, R: 0, I: 0 };
+  list.forEach(m => { const p = memberParty(m); if (p) c[p]++; });
+  const n = c.D + c.R + c.I || 1;
+  return `<div class="bar" style="height:8px;margin:8px 0 4px">${["R", "I", "D"].map(k => c[k] ? `<span class="${k}" style="width:${c[k] / n * 100}%"></span>` : "").join("")}</div>
+    <div class="legend"><span><i class="dot R"></i>${c.R} R</span><span><i class="dot D"></i>${c.D} D</span>${c.I ? `<span><i class="dot I"></i>${c.I} I</span>` : ""}</div>`;
+}
+
+function committeeCard(c, q) {
+  const { chair, top } = leaders(c.members);
+  const maj = c.members.filter(m => m.side === "majority"), min = c.members.filter(m => m.side !== "majority");
+  const memberHit = q && c.members.some(m => m.name.toLowerCase().includes(q));
+  const subHit = q && c.subcommittees.some(s => s.name.toLowerCase().includes(q) || s.members.some(m => m.name.toLowerCase().includes(q)));
+  const li = m => `<li>${partyPill(m)}${who(m)}${roleTag(m.role)}${lameTag(m.id)}</li>`;
+  return `<div class="card cc" id="c-${c.id}">
+    <div class="tags">${CHAMBER_NAME[c.chamber]} · ${esc(c.kind)}</div>
+    <h3>${esc(c.short)}</h3>
+    <p>${esc(c.description)}</p>
+    <dl class="leaders">
+      ${chair ? `<dt>${esc(chair.role || "Chair")}</dt><dd>${partyPill(chair)}${who(chair)}</dd>` : ""}
+      ${top && top !== chair ? `<dt>${esc(top.role || "Top minority")}</dt><dd>${partyPill(top)}${who(top)}</dd>` : ""}
+    </dl>
+    ${partySplit(c.members)}
+    <details ${memberHit ? "open" : ""}><summary>Members (${c.members.length})</summary>
+      <div class="roster">
+        <div><h4>Majority (${maj.length})</h4><ol>${maj.map(li).join("")}</ol></div>
+        <div><h4>Minority (${min.length})</h4><ol>${min.map(li).join("")}</ol></div>
+      </div>
+    </details>
+    ${c.subcommittees.length ? `<details ${subHit ? "open" : ""}><summary>Subcommittees (${c.subcommittees.length})</summary>
+      <ul class="sublist">${c.subcommittees.map(s => {
+        const l = leaders(s.members);
+        return `<li><details><summary>${esc(s.name)} <span style="color:var(--muted)">· ${s.members.length}</span></summary>
+          <div class="names">${l.chair ? `Chair: ${who(l.chair)}` : ""}${l.top ? ` · ${esc(l.top.role || "Top minority")}: ${who(l.top)}` : ""}<br>
+          ${s.members.map(m => `${partyPill(m)}${who(m)}`).join(", ")}</div></details></li>`;
+      }).join("")}</ul></details>` : ""}
+    ${committeeBills(c.id)}
+    ${c.url ? `<a class="ext" href="${esc(c.url)}" target="_blank" rel="noopener">Committee website ↗</a>` : ""}
+  </div>`;
+}
+
+function renderCommittees() {
+  const n = ch => COMMITTEES.filter(c => c.chamber === ch).length;
+  const subs = COMMITTEES.reduce((a, c) => a + c.subcommittees.length, 0);
+  return `
+  <div class="grid kpis">
+    ${kpi(COMMITTEES.length, "Committees, commissions and select panels")}
+    ${kpi(n("house"), "House")}
+    ${kpi(n("senate"), "Senate")}
+    ${kpi(n("joint"), "Joint (both chambers)")}
+    ${kpi(subs, "Subcommittees")}
+  </div>
+  <div class="controls" style="margin-top:16px">
+    <div class="seg" id="cseg">${["all", "house", "senate", "joint"].map(k =>
+      `<button data-ch="${k}" class="${commFilter.chamber === k ? "on" : ""}">${k === "all" ? "All" : CHAMBER_NAME[k]}</button>`).join("")}</div>
+    <input type="search" id="cq" placeholder="Search committees, topics or members…" value="${esc(commFilter.q)}">
+    <span class="count" id="ccount"></span>
+  </div>
+  <div id="clist"></div>`;
+}
+
+function fillCommittees() {
+  const q = commFilter.q.trim().toLowerCase();
+  const list = COMMITTEES.filter(c => (commFilter.chamber === "all" || c.chamber === commFilter.chamber)
+    && (!q || (c.name + " " + c.short + " " + c.description).toLowerCase().includes(q)
+      || c.members.some(m => m.name.toLowerCase().includes(q))
+      || c.subcommittees.some(s => s.name.toLowerCase().includes(q) || s.members.some(m => m.name.toLowerCase().includes(q)))));
+  document.getElementById("clist").innerHTML = ["house", "senate", "joint"].map(ch => {
+    const group = list.filter(c => c.chamber === ch);
+    return group.length ? `<h2 class="chamberhead">${CHAMBER_NAME[ch]}${ch === "joint" ? " committees and commissions" : ""}</h2>
+      <div class="cgrid">${group.map(c => committeeCard(c, q)).join("")}</div>` : "";
+  }).join("") || `<div class="card">No committees match.</div>`;
+  document.getElementById("ccount").textContent = `${list.length} shown`;
+}
+
+function closeDrawer() { const d = document.getElementById("drawer"); d.classList.remove("open"); d.setAttribute("aria-hidden", "true"); }
+
+function route() {
+  const [hashTab, target] = location.hash.slice(1).split("/");
+  const tab = ["overview", "senate", "house", "committees", "bills", "wa-house", "wa-senate", "wa-bills"].includes(hashTab) ? hashTab : "overview";
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.dataset.tab === tab));
+  const main = document.getElementById("main");
+  closeDrawer();
+  if (tab === "overview") { main.innerHTML = renderOverview(); return; }
+  if (tab === "bills") { main.innerHTML = renderBills(); bindBills(main); return; }
+  if (tab === "wa-bills") { main.innerHTML = renderWaBills(); bindWaBills(main); return; }
+  if (tab.startsWith("wa-")) { main.innerHTML = renderWa(tab); bindWa(tab, main); return; }
+  if (tab === "committees") {
+    if (target) { commFilter.chamber = "all"; commFilter.q = ""; }
+    main.innerHTML = renderCommittees();
+    fillCommittees();
+    main.querySelector("#cq").oninput = e => { commFilter.q = e.target.value; fillCommittees(); };
+    main.querySelectorAll("#cseg button").forEach(b => b.onclick = () => {
+      commFilter.chamber = b.dataset.ch;
+      main.querySelectorAll("#cseg button").forEach(x => x.classList.toggle("on", x === b));
+      fillCommittees();
+    });
+    const card = target && document.getElementById("c-" + target);
+    if (card) {
+      card.querySelector("details")?.setAttribute("open", "");
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+      card.classList.add("flash"); setTimeout(() => card.classList.remove("flash"), 1600);
+    }
+    return;
+  }
+  main.innerHTML = renderChamber(tab);
+  fillRows(tab);
+  const f = filters[tab];
+  main.querySelector("#q").oninput = e => { f.q = e.target.value; fillRows(tab); };
+  main.querySelector("#fstate").onchange = e => { f.state = e.target.value; fillRows(tab); };
+  main.querySelector("#fparty").onchange = e => { f.party = e.target.value; fillRows(tab); };
+  main.querySelector("#fstatus").onchange = e => { f.status = e.target.value; fillRows(tab); };
+  main.querySelectorAll("th").forEach(th => th.onclick = () => {
+    const s = sortState[tab];
+    s.asc = s.key === th.dataset.k ? !s.asc : true; s.key = th.dataset.k; fillRows(tab);
+  });
+}
+
+document.addEventListener("click", e => {
+  const mb = e.target.closest("[data-modal]");
+  if (mb) return openModal(mb.dataset.modal);
+  if (!document.getElementById("modal").hidden) {
+    if (e.target.closest("[data-closemodal]") || !e.target.closest(".modalbox")) closeModal();
+    return;
+  }
+  // Re-clicking a committee link for the committee already in the URL: no hashchange fires, so route manually
+  const a = e.target.closest('a[href^="#committees/"]');
+  if (a && a.getAttribute("href") === location.hash) { e.preventDefault(); return route(); }
+  const setd = e.target.closest("[data-setdist]");
+  if (setd) { store.set("wa-district", setd.dataset.setdist); return route(); }
+  const dist = e.target.closest("[data-district]");
+  if (dist) return districtDrawer(+dist.dataset.district);
+  // Whichever is innermost wins, so a sponsor's name inside a bill row opens the sponsor, not the bill
+  const near = e.target.closest("[data-id], [data-bill], [data-wabill]");
+  if (near && near.dataset.bill) return billDrawer(near.dataset.bill);
+  if (near && near.dataset.wabill) return waBillDrawer(near.dataset.wabill);
+  const hit = e.target.closest("[data-id]");
+  // Names inside the side panel (district-mates, district list) open that person's panel too
+  if (hit && (!e.target.closest("#drawer") || hit.classList.contains("who"))) return openDrawer(hit.dataset.id);
+  if (e.target.closest(".close") || (!e.target.closest("#drawer") && document.getElementById("drawer").classList.contains("open"))) closeDrawer();
+});
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (!document.getElementById("modal").hidden) closeModal(); else closeDrawer();
+});
+window.addEventListener("hashchange", route);
+
+// ----- header: last data pull + theme toggle -----
+const PULLED = [];
+function showUpdated() {
+  const el = document.getElementById("updated");
+  const latest = PULLED.filter(Boolean).sort().pop();
+  if (!el || !latest) return;
+  const hasTime = latest.includes("T");
+  const d = new Date(hasTime ? latest : latest + "T12:00:00");
+  el.textContent = "Data updated " + d.toLocaleString(undefined, hasTime
+    ? { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" }
+    : { month: "short", day: "numeric", year: "numeric" });
+  el.title = "Most recent time any of the data sources was refreshed";
+}
+const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function paintThemeBtn() {
+  const dark = document.documentElement.classList.contains("dark");
+  const b = document.getElementById("themebtn");
+  b.innerHTML = (dark ? SUN : MOON) + `<span class="lbl">${dark ? "Light" : "Dark"}</span>`;
+  b.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+  b.title = b.getAttribute("aria-label");
+}
+document.getElementById("themebtn").addEventListener("click", () => {
+  const dark = !document.documentElement.classList.contains("dark");
+  document.documentElement.classList.toggle("dark", dark);
+  try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+  paintThemeBtn();
+  if (location.hash.startsWith("#wa-")) route();  // map labels pick colors when drawn
+});
+// Follow the phone/computer setting until someone picks a theme here
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => {
+  let saved = null; try { saved = localStorage.getItem("theme"); } catch (err) {}
+  if (saved) return;
+  document.documentElement.classList.toggle("dark", e.matches);
+  paintThemeBtn();
+});
+paintThemeBtn();
+
+fetch("data/wa-bills.json").then(r => r.ok ? r.json() : null).catch(() => null).then(b => {
+  WABILLS = b;
+  if (b) { PULLED.push(b.pulledAt || b.updated); showUpdated(); }
+  if (DATA.length && location.hash.startsWith("#wa-")) route();
+});
+fetch("data/news.json").then(r => r.ok ? r.json() : null).catch(() => null).then(n => {
+  NEWS = n;
+  if (n) { PULLED.push(n.pulledAt || n.updated); showUpdated(); }
+  if (n && BILLS && DATA.length && location.hash.startsWith("#bills")) route();
+});
+fetch("data/bills.json").then(r => r.ok ? r.json() : null).catch(() => null).then(b => {
+  BILLS = b;
+  if (b) { PULLED.push(b.pulledAt || b.updated); showUpdated(); }
+  if (DATA.length && ["#bills", "#committees"].some(h => location.hash.startsWith(h))) route();
+});
+fetch("data/wa-districts.json").then(r => r.ok ? r.json() : null).catch(() => null).then(m => {
+  WAMAP = m;
+  if (m && location.hash.startsWith("#wa-") && WA.members.length) route();
+});
+Promise.all(["data/members.json", "data/committees.json", "data/departing.json", "data/wa.json"].map(u => fetch(u).then(r => r.json()))).then(([j, c, dep, wa]) => {
+  DATA = j.members;
+  COMMITTEES = c;
+  DEPARTING = dep;
+  WA = wa;
+  indexCommittees();
+  PULLED.push(j.pulledAt || j.updated, wa.pulledAt || wa.updated);
+  showUpdated();
+  route();
+}).catch(err => {
+  document.getElementById("main").innerHTML = `<div class="card">Couldn't load data/members.json. Run <code>python3 scripts/fetch.py</code>, then serve this folder (e.g. <code>python3 -m http.server</code>). <br>${esc(err)}</div>`;
+});
+</script>
+</body>
+</html>

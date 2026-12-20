@@ -1,0 +1,16 @@
+{
+  // Static site served by Cloudflare Workers at patdayton.com/politics/
+  // Login is handled by a Cloudflare Access application on patdayton.com/politics
+  "name": "political-dashboard",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "patdayton.com/politics", "zone_name": "patdayton.com" },
+    { "pattern": "patdayton.com/politics/*", "zone_name": "patdayton.com" }
+  ]
+}

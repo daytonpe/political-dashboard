@@ -1,0 +1,60 @@
+name: Refresh data and deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 12 * * *"   # daily, 4–5am Pacific
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Yesterday's data and download caches, so each run only fetches what changed
+      - name: Restore data cache
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: data-${{ github.run_id }}
+          restore-keys: data-
+
+      - name: Refresh data (skipped on code-only pushes)
+        if: github.event_name != 'push'
+        env:
+          CONGRESS_API_KEY: ${{ secrets.CONGRESS_API_KEY }}
+        run: |
+          # Each source is optional: if one fails, the site deploys with that source's last good data
+          python scripts/fetch.py          || echo "::warning::members/committees refresh failed"
+          python scripts/fetch_bills.py    || echo "::warning::Congress bills refresh failed"
+          python scripts/fetch_news.py     || echo "::warning::news refresh failed"
+          python scripts/fetch_wa_bills.py || echo "::warning::WA bills refresh failed"
+
+      - name: Save data cache
+        if: github.event_name != 'push'
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: data-${{ github.run_id }}
+
+      - name: Build
+        run: sh scripts/build.sh
+
+      - name: Deploy to Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
+          command: deploy
