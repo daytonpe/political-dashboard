@@ -265,20 +265,20 @@ html.dark { --ev-war: #e76624; --ev-dip: #338ced; --ev-mkt: #00a888; --band: rgb
 .mk.war { background: var(--ev-war); border-radius: 50%; }
 .mk.dip { background: var(--ev-dip); transform: rotate(45deg); width: 9px; height: 9px; }
 .mk.mkt { background: var(--ev-mkt); border-radius: 2px; }
-#iranviz { position: relative; margin-top: 12px; touch-action: pan-y; }
-#iranviz svg { display: block; width: 100%; overflow: visible; }
-#iranviz text { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
-#iranviz .ptitle { font-size: 12px; font-weight: 700; fill: var(--text); }
-#iranviz .plast { font-size: 12px; font-weight: 700; fill: var(--text); }
-#iranviz .grid line { stroke: var(--line); }
-#iranviz .base { stroke: var(--muted); stroke-dasharray: 3 3; opacity: .7; }
-#iranviz .line { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-#iranviz .evline { stroke: var(--muted); stroke-dasharray: 2 4; opacity: .55; }
-#iranviz .cross { stroke: var(--text); stroke-width: 1; opacity: .6; pointer-events: none; }
-#iranviz .ev { cursor: pointer; stroke: var(--panel); stroke-width: 2; }
-#iranviz .ev.war { fill: var(--ev-war); } #iranviz .ev.dip { fill: var(--ev-dip); } #iranviz .ev.mkt { fill: var(--ev-mkt); }
-#iranviz .ev.sel { stroke: var(--text); }
-#iranviz .bandlbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; }
+:is(#iranviz, #reviz) { position: relative; margin-top: 12px; touch-action: pan-y; }
+:is(#iranviz, #reviz) svg { display: block; width: 100%; overflow: visible; }
+:is(#iranviz, #reviz) text { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+:is(#iranviz, #reviz) .ptitle { font-size: 12px; font-weight: 700; fill: var(--text); }
+:is(#iranviz, #reviz) .plast { font-size: 12px; font-weight: 700; fill: var(--text); }
+:is(#iranviz, #reviz) .grid line { stroke: var(--line); }
+:is(#iranviz, #reviz) .base { stroke: var(--muted); stroke-dasharray: 3 3; opacity: .7; }
+:is(#iranviz, #reviz) .line { fill: none; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+:is(#iranviz, #reviz) .evline { stroke: var(--muted); stroke-dasharray: 2 4; opacity: .55; }
+:is(#iranviz, #reviz) .cross { stroke: var(--text); stroke-width: 1; opacity: .6; pointer-events: none; }
+:is(#iranviz, #reviz) .ev { cursor: pointer; stroke: var(--panel); stroke-width: 2; }
+:is(#iranviz, #reviz) .ev.war { fill: var(--ev-war); } :is(#iranviz, #reviz) .ev.dip { fill: var(--ev-dip); } :is(#iranviz, #reviz) .ev.mkt { fill: var(--ev-mkt); }
+:is(#iranviz, #reviz) .ev.sel { stroke: var(--text); }
+:is(#iranviz, #reviz) .bandlbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; }
 .iran-tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
   box-shadow: 0 6px 20px rgba(0,0,0,.14); padding: 8px 10px; font-size: 12.5px; min-width: 170px; max-width: 260px; z-index: 3; display: none; }
 .iran-tip b { display: block; margin-bottom: 3px; }
@@ -305,6 +305,19 @@ html.dark { --ev-war: #e76624; --ev-dip: #338ced; --ev-mkt: #00a888; --band: rgb
 .iran-head > div { min-width: 0; max-width: 100%; }
 .tl li.ev > div { min-width: 0; }
 @media (max-width: 600px) { .tl li.ev { grid-template-columns: 58px 12px 1fr; gap: 0 8px; padding: 8px 2px; } }
+/* ---------- Real Estate tab ---------- */
+:is(#iranviz, #reviz) .line.l2 { stroke: var(--muted); stroke-width: 1.75; }
+:is(#iranviz, #reviz) .line.l3 { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+#reviz .rec { fill: var(--band-lull); }
+#reviz .lg line { stroke-width: 2; }
+#reviz .lbl2 { font-size: 11.5px; font-weight: 600; fill: var(--muted); }
+.evchip.tog[aria-pressed="false"] { opacity: 1; color: var(--muted); }
+.evchip.tog .box { width: 12px; height: 12px; border: 1.5px solid currentColor; border-radius: 3px; display: inline-block; position: relative; }
+.evchip.tog[aria-pressed="true"] .box { background: var(--text); border-color: var(--text); }
+.evchip.tog[aria-pressed="true"] .box::after { content: ""; position: absolute; left: 3px; top: 0; width: 3px; height: 7px; border: solid var(--panel); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.re-opts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tl .decade { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 6px; }
+.tl .decade:first-child { margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -326,6 +339,7 @@ html.dark { --ev-war: #e76624; --ev-dip: #338ced; --ev-mkt: #00a888; --band: rgb
         <a href="#committees" data-tab="committees">Committees</a>
         <a href="#bills" data-tab="bills">Bills</a>
         <a href="#iran" data-tab="iran">Iran War</a>
+        <a href="#housing" data-tab="housing">Real Estate</a>
       </div>
     </div>
     <div class="navgroup state">
@@ -1360,8 +1374,8 @@ function fillIranList() {
   el.innerHTML = html || `<li class="sub">Turn on an event type above to see events.</li>`;
 }
 
-function niceTicks(lo, hi) {  // 3-4 round tick values inside [lo, hi]
-  const raw = (hi - lo) / 4, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(st => st >= raw);
+function niceTicks(lo, hi, n = 4) {  // about n round tick values inside [lo, hi]
+  const raw = (hi - lo) / n, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(st => st >= raw);
   const out = []; for (let t = Math.ceil(lo / step) * step; t <= hi + 1e-9; t += step) out.push(+t.toFixed(6));
   return out;
 }
@@ -1483,19 +1497,243 @@ function bindIran(main) {
   });
 }
 let iranResizeT;
-window.addEventListener("resize", () => { clearTimeout(iranResizeT); iranResizeT = setTimeout(() => { if (location.hash.startsWith("#iran")) drawIran(); }, 150); });
+
+// ---------- Real Estate tab ----------
+let HOUSING = null, RE = null, reReal = false;
+const reCats = { fed: true, policy: true, shock: true };
+const RE_SLOT = { shock: "war", policy: "dip", fed: "mkt" };  // hue + marker shape slots shared with the Iran tab
+const RE_NAME = { fed: "Fed & rates", policy: "Law & policy", shock: "Crises & shocks" };
+const seriesMedian = pts => { const v = pts.map(p => p[1]).sort((a, b) => a - b), m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+const kfmt = v => "$" + (v >= 1e6 ? (v / 1e6).toFixed(2) + "M" : Math.round(v / 1000) + "k");
+const pctf = (v, dp = 1) => v.toFixed(dp) + "%";
+const monthYear = d => new Date(dms(d)).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+const RE_PANELS = [
+  { title: () => reReal ? `Median new-home sale price, in ${monthYear(HOUSING.dollarsOf + "-01")} dollars` : "Median new-home sale price",
+    lines: () => [{ key: reReal ? "price_med_real" : "price_med", name: "Median price", cls: "" }],
+    fmt: kfmt, axis: kfmt, zero: true },
+  { title: n => (n ? "Median weekly pay, full-time" : "Median weekly earnings, full-time workers (from 1979)") + (reReal ? `, in ${monthYear(HOUSING.dollarsOf + "-01")} dollars` : ""),
+    lines: () => [{ key: reReal ? "wage_real" : "wage", name: "Median weekly pay", cls: "" }], fmt: v => "$" + Math.round(v).toLocaleString(), axis: v => "$" + v.toLocaleString(), zero: true },
+  { title: n => n ? "Years of income to buy the median home" : "Years of income to buy the median new home",
+    lines: () => [{ key: "ratio_hh", name: "Household income", cls: "" }, { key: "ratio_pay", name: "One worker's pay", cls: "l2" }],
+    fmt: v => v.toFixed(1) + "×", axis: v => v + "×", zero: true, bench: 3 },
+  { title: () => "Interest rates and inflation",
+    lines: () => [{ key: "mortgage30", name: "30-yr mortgage", cls: "" }, { key: "fedfunds", name: "Fed funds", cls: "l2" }, { key: "inflation", name: "Inflation", cls: "l3", fmt: v => pctf(v, 1) }],
+    fmt: v => pctf(v, 2), axis: v => v + "%", zero: true },
+  { title: n => n ? "Payment as % of median income" : "Mortgage payment as a share of median household income",
+    lines: () => [{ key: "payshare", name: "Payment share", cls: "" }], fmt: v => pctf(v), axis: v => v + "%", median: true, zero: true },
+  { title: () => "Housing starts (annual rate)",
+    lines: () => [{ key: "starts", name: "Starts", cls: "" }], fmt: v => v >= 1000 ? (v / 1000).toFixed(2) + "M" : Math.round(v) + "k", axis: v => v >= 1000 ? (v / 1000) + "M" : v + "k", zero: true },
+  { title: () => "Homeownership rate",
+    lines: () => [{ key: "ownership", name: "Homeownership", cls: "" }], fmt: v => pctf(v), axis: v => v + "%" },
+];
+
+function renderHousing() {
+  const need = RE_PANELS.flatMap(p => { const r0 = reReal; reReal = false; const a = p.lines(); reReal = true; const b = p.lines(); reReal = r0; return [...a, ...b].map(l => l.key); });
+  if (HOUSING && need.some(k => !HOUSING.series[k])) return `<div class="card"><h2>Real Estate</h2><p>The housing data doesn't match this version of the page. Reload the page; if that doesn't fix it, run <code>python3 scripts/fetch_housing.py</code>.</p></div>`;
+  if (!HOUSING || !RE) return `<div class="card"><h2>Real Estate</h2><p>Loading… If this doesn't go away, run <code>python3 scripts/fetch_housing.py</code> and reload.</p></div>`;
+  const S = HOUSING.series, last = k => S[k].points.at(-1), first = k => S[k].points[0];
+  const med = last("price_med"), med0 = first("price_med"), med0r = first("price_med_real");
+  const mr = HOUSING.mortgageRecords, own = last("ownership"), share = last("payshare"), pay = atOrBefore(S.payment.points, share[0]);
+  const shareMed = seriesMedian(S.payshare.points);
+  const ownPeak = S.ownership.points.reduce((a, b) => b[1] > a[1] ? b : a);
+  const wage = last("wage"), wage0 = first("wage"), wage0r = first("wage_real"), wageNowR = last("wage_real");
+  const rh = last("ratio_hh"), rp = last("ratio_pay"), rh70 = first("ratio_hh"), rp79 = first("ratio_pay"), rpMed = seriesMedian(S.ratio_pay.points);
+  const medR79 = atOrBefore(S.price_med_real.points, wage0[0]), medRNow = last("price_med_real");
+  const chg = (a, b) => `${b >= a ? "+" : "−"}${Math.abs((b / a - 1) * 100).toFixed(0)}%`;
+  const q = d => `Q${Math.floor((+d.slice(5, 7) - 1) / 3) + 1} ${d.slice(0, 4)}`;
+  return `
+  <div class="card">
+    <h2>Real Estate</h2>
+    <div class="sub">US housing since 1970</div>
+    <p class="iran-sum">${esc(RE.summary)}</p>
+  </div>
+  <div class="grid kpis" style="margin-top:16px">
+    ${kpi(kfmt(med[1]), `Median new-home price (${monthYear(med[0])}). In 1970 it was ${kfmt(med0[1])}, or ${kfmt(med0r[1])} in today's dollars`)}
+    ${kpi("$" + Math.round(wage[1]).toLocaleString(), `Median weekly earnings, full-time workers (${q(wage[0])}). In 1979 they were $${Math.round(wage0[1])}, or $${Math.round(wage0r[1]).toLocaleString()} in today's dollars. After inflation, pay is ${chg(wage0r[1], wageNowR[1])} since 1979 and the median new home ${chg(medR79[1], medRNow[1])}`)}
+    ${kpi(rp[1].toFixed(1) + " yrs", `of a full-time worker's median pay to buy the median new home (${q(rp[0])}); ${rp79[1].toFixed(1)} in 1979, long-run median ${rpMed.toFixed(1)}. For a median household it's ${rh[1].toFixed(1)} years of income (${rh70[1].toFixed(1)} in 1970; 3 or less is considered affordable)`)}
+    ${kpi(pctf(mr.latest[1], 2), `30-year fixed mortgage (week of ${fmtDate(mr.latest[0])}). Record low ${pctf(mr.low[1], 2)} (${monthYear(mr.low[0])}), record high ${pctf(mr.high[1], 2)} (${monthYear(mr.high[0])})`)}
+    ${kpi(pctf(share[1], 0), `of median household income goes to the monthly payment on a median new home with 20% down ($${Math.round(pay[1]).toLocaleString()}/mo). The 1971–now median is ${pctf(shareMed, 0)}`)}
+    ${kpi(pctf(own[1]), `Homeownership rate (${q(own[0])}). Peak ${pctf(ownPeak[1])} in ${ownPeak[0].slice(0, 4)}`)}
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <h2 style="margin:0">Timeline</h2>
+      <div class="re-opts">
+        <button class="evchip tog" id="rereal" aria-pressed="${reReal}"><span class="box"></span>Prices and wages in today's dollars</button>
+        <span class="evchips" id="rechips">${Object.keys(RE_NAME).map(c => `<button class="evchip" data-cat="${c}" aria-pressed="${reCats[c]}"><span class="mk ${RE_SLOT[c]}"></span>${RE_NAME[c]}</button>`).join("")}</span>
+      </div>
+    </div>
+    <div id="reviz"></div>
+    <div class="sub" style="margin-top:8px">Hover or tap the charts to read values. Click a marker to jump to the event below. Shaded bands are recessions (NBER). Dashed lines mark the biggest turning points.</div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h2>Events</h2>
+    <ul class="tl" id="retl"></ul>
+  </div>
+  <div class="sub" style="margin-top:12px">
+    Prices: Census Survey of Construction, sale prices of <b>new</b> single-family homes, including land (3-month rolling median; existing homes typically sell for somewhat less).
+    Inflation adjustment and inflation: BLS CPI-U. Wages: BLS median usual weekly earnings of full-time wage and salary workers, quarterly; the series starts in 1979. Mortgage rates are Freddie Mac's survey average and inflation is the CPI, the standard measures; no median version covers this period. Mortgage rates: Freddie Mac PMMS. Fed funds: Federal Reserve H.15. Income: Census CPS Table H-5 (latest ${HOUSING.income.at(-1)[0]}, held flat since).
+    Years of income: median new-home price divided by median household income, or by median weekly earnings × 52; inflation cancels out because both are in the same year's dollars. Payment share: principal and interest on 80% of the median new-home price at that month's 30-year rate, divided by monthly median household income; it leaves out taxes and insurance.
+    Starts: Census new residential construction. Homeownership: Census Housing Vacancy Survey. Events: linked sources. Data updated ${fmtDate(HOUSING.updated.slice(0, 10))}.</div>`;
+}
+
+function fillHousingList() {
+  const el = document.getElementById("retl"); if (!el) return;
+  let dec = "", html = "";
+  RE.events.forEach((e, i) => {
+    if (!reCats[e.cat]) return;
+    const d = e.date.slice(0, 3) + "0s";
+    if (d !== dec) { html += `<li class="decade">${d}</li>`; dec = d; }
+    html += `<li class="ev ${e.weight === "major" ? "major" : ""}" id="rev-${i}">
+      <span class="d">${shortDate(e.date)}, ${e.date.slice(0, 4)}</span><span class="mk ${RE_SLOT[e.cat]}" title="${RE_NAME[e.cat]}"></span>
+      <div><h3>${esc(e.title)}</h3><p>${esc(e.detail)}</p><div class="srcs">${e.sources.map(srcLink).join("")}</div></div></li>`;
+  });
+  el.innerHTML = html || `<li class="sub">Turn on an event type above to see events.</li>`;
+}
+
+function drawHousing() {
+  const host = document.getElementById("reviz"); if (!host || !HOUSING) return;
+  const S = HOUSING.series;
+  const W = host.clientWidth, narrow = W < 560;
+  const L = narrow ? 40 : 54, R = narrow ? 64 : 96, plotW = W - L - R;
+  const x0 = dms("1970-01-01"), x1 = Math.max(...Object.values(S).map(s => dms(s.points.at(-1)[0])));
+  const X = d => L + (dms(d) - x0) / (x1 - x0) * plotW;
+  const LANE = 16, laneTop = 6, laneH = LANE * 3;
+  const PH = narrow ? 84 : 110, GAP = narrow ? 52 : 40, NP = RE_PANELS.length;
+  const panelTop = i => laneTop + laneH + 10 + GAP + i * (PH + GAP);
+  const H = panelTop(NP) - GAP + 26, bottom = H - 22;
+  const events = RE.events.map((e, i) => ({ ...e, i, g: RE_SLOT[e.cat] })).filter(e => reCats[e.cat]);
+  const rowOf = { fed: 0, policy: 1, shock: 2 }, rowName = narrow ? { fed: "Fed", policy: "Law", shock: "Crises" } : { fed: "Fed", policy: "Law", shock: "Crises" };
+  let svg = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="US median new-home prices, median weekly earnings, mortgage rates, the Fed funds rate, inflation, affordability, housing starts and homeownership since 1970, with major events">`;
+  RE.recessions.forEach(([a, b]) => { const xa = Math.max(L, X(a)), xb = X(b); if (xb > L) svg += `<rect class="rec" x="${xa}" y="0" width="${xb - xa}" height="${bottom}"/>`; });
+  events.filter(e => e.weight === "major").forEach(e => { const x = X(e.date); svg += `<line class="evline" x1="${x}" x2="${x}" y1="${laneTop}" y2="${bottom}"/>`; });
+  Object.keys(rowOf).forEach(c => {
+    if (!reCats[c]) return;
+    const y = laneTop + rowOf[c] * LANE + LANE / 2;
+    svg += `<text x="${L - 6}" y="${y + 4}" text-anchor="end">${rowName[c]}</text><line x1="${L}" x2="${L + plotW}" y1="${y}" y2="${y}" stroke="var(--line)"/>`;
+  });
+  events.forEach(e => {
+    const x = X(e.date), y = laneTop + rowOf[e.cat] * LANE + LANE / 2, r = e.weight === "major" ? 6 : 4.5;
+    const shape = e.g === "war" ? `<circle class="ev war" cx="${x}" cy="${y}" r="${r}"/>`
+      : e.g === "dip" ? `<rect class="ev dip" x="${x - r * .8}" y="${y - r * .8}" width="${r * 1.6}" height="${r * 1.6}" transform="rotate(45 ${x} ${y})"/>`
+      : `<rect class="ev mkt" x="${x - r * .85}" y="${y - r * .85}" width="${r * 1.7}" height="${r * 1.7}" rx="2"/>`;
+    svg += `<g data-ev="${e.i}">${shape}<circle cx="${x}" cy="${y}" r="9" fill="transparent" style="cursor:pointer"/></g>`;
+  });
+  const panels = RE_PANELS.map((p, i) => {
+    const lines = p.lines(), top = panelTop(i);
+    const vals = lines.flatMap(l => S[l.key].points.map(q => q[1]));
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    if (p.zero && lo > 0) lo = 0;
+    const pad = (hi - lo) * .06, y0 = lo - (p.zero && lo === 0 ? 0 : pad), y1 = hi + pad;
+    const Y = v => top + PH - (v - y0) / (y1 - y0) * PH;
+    svg += `<text class="ptitle" x="${L}" y="${top - (narrow && lines.length > 1 ? 26 : 12)}">${esc(p.title(narrow))}</text>`;
+    if (lines.length > 1) {  // legend: line sample + name; right of the title, or on its own row on phones
+      const items = lines.map(l => ({ ...l, w: 26 + l.name.length * 6.4 }));
+      let lx = narrow ? L : L + plotW - items.reduce((a, l) => a + l.w, 0);
+      const ly = narrow ? top - 10 : top - 12;
+      items.forEach(l => { svg += `<g class="lg"><line class="line ${l.cls}" x1="${lx}" x2="${lx + 16}" y1="${ly - 4}" y2="${ly - 4}"/><text x="${lx + 20}" y="${ly}">${l.name}</text></g>`; lx += l.w; });
+    }
+    svg += `<g class="grid">`;
+    niceTicks(lo, hi, narrow ? 3 : 5).forEach(t => { svg += `<line x1="${L}" x2="${L + plotW}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${L - 6}" y="${Y(t) + 4}" text-anchor="end">${t === 0 ? (p.axis(1).startsWith("$") ? "$0" : "0") : p.axis(t)}</text>`; });
+    svg += `</g>`;
+    if (p.bench) svg += `<line class="base" x1="${L}" x2="${L + plotW}" y1="${Y(p.bench)}" y2="${Y(p.bench)}"/><text x="${L + plotW - 4}" y="${Y(p.bench) + 13}" text-anchor="end">${narrow ? `${p.bench}× = "affordable"` : `${p.bench}× household income: the usual "affordable" benchmark`}</text>`;
+    if (p.median) {
+      const md = seriesMedian(S[lines[0].key].points);
+      svg += `<line class="base" x1="${L}" x2="${L + plotW}" y1="${Y(md)}" y2="${Y(md)}"/><text x="${L + 4}" y="${Y(md) - 4}">long-run median ${pctf(md, 0)}</text>`;
+    }
+    if (lines.some(l => S[l.key].points.some(q => q[1] < 0))) svg += `<line x1="${L}" x2="${L + plotW}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--muted)" opacity=".6"/>`;
+    // draw secondary lines first so the primary sits on top
+    [...lines].reverse().forEach(l => {
+      const pts = S[l.key].points;
+      svg += `<path class="line ${l.cls}" d="${pts.map((q, j) => (j ? "L" : "M") + X(q[0]).toFixed(1) + " " + Y(q[1]).toFixed(1)).join("")}"/>`;
+    });
+    // end labels, nudged apart so they don't collide
+    const labs = lines.map(l => { const q = S[l.key].points.at(-1); return { l, q, y: Y(q[1]) + 4 }; }).sort((a, b) => a.y - b.y);
+    for (let k = 1; k < labs.length; k++) if (labs[k].y - labs[k - 1].y < 13) labs[k].y = labs[k - 1].y + 13;
+    labs.forEach(({ l, q, y }) => {
+      svg += `<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="3" fill="${l.cls ? "var(--muted)" : "var(--text)"}"/><text class="${l.cls ? "lbl2" : "plast"}" x="${X(q[0]) + 7}" y="${y}">${(l.fmt || p.fmt)(q[1])}</text>`;
+    });
+    lines.forEach(l => { svg += `<circle class="hdot" data-k="${l.key}" r="3.5" fill="var(--panel)" stroke="${l.cls ? "var(--muted)" : "var(--text)"}" stroke-width="2" style="display:none"/>`; });
+    return { ...p, lines, Y };
+  });
+  // year axis
+  const step = narrow ? 10 : 5;
+  for (let y = 1970; y <= new Date(x1).getUTCFullYear(); y += step) {
+    const x = X(`${y}-01-01`);
+    svg += `<text x="${x}" y="${H - 8}" text-anchor="middle">${y}</text><line x1="${x}" x2="${x}" y1="${bottom}" y2="${bottom + 4}" stroke="var(--muted)"/>`;
+  }
+  svg += `<line class="cross" id="recross" y1="${laneTop}" y2="${bottom}" style="display:none"/>`;
+  svg += `<rect id="rehit" x="${L}" y="${panelTop(0) - 24}" width="${plotW}" height="${bottom - panelTop(0) + 24}" fill="transparent"/></svg>`;
+  host.innerHTML = svg + `<div class="iran-tip" id="retip"></div>`;
+
+  const tip = host.querySelector("#retip"), cross = host.querySelector("#recross"), svgEl = host.querySelector("svg");
+  const place = (px, py) => {
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    tip.style.left = Math.max(0, Math.min(W - tw, px + 14 > W - tw ? px - tw - 14 : px + 14)) + "px";
+    tip.style.top = Math.max(0, Math.min(H - th, py - th / 2)) + "px";
+  };
+  const toLocal = ev => { const r = svgEl.getBoundingClientRect(); return [(ev.clientX - r.left) * W / r.width, (ev.clientY - r.top) * H / r.height]; };
+  const hideAll = () => { tip.style.display = "none"; cross.style.display = "none"; host.querySelectorAll(".hdot").forEach(c => c.style.display = "none"); };
+  const showAt = ev => {
+    const [px, py] = toLocal(ev); if (px < L || px > L + plotW) return hideAll();
+    const d = new Date(x0 + (px - L) / plotW * (x1 - x0)).toISOString().slice(0, 7) + "-01";
+    let rows = "";
+    panels.forEach(p => p.lines.forEach(l => {
+      const q = atOrBefore(S[l.key].points, d), dot = host.querySelector(`.hdot[data-k="${l.key}"]`);
+      if (!q || dms(d) - dms(q[0]) > 100 * 864e5) { dot.style.display = "none"; return; }
+      dot.setAttribute("cx", X(q[0])); dot.setAttribute("cy", p.Y(q[1])); dot.style.display = "";
+      let v = (l.fmt || p.fmt)(q[1]);
+      if (l.key === "payshare") { const pm = atOrBefore(S.payment.points, d); if (pm) v = `${v} ($${Math.round(pm[1]).toLocaleString()}/mo)`; }
+      rows += `<div class="row"><span>${l.key.startsWith("ratio") ? "Yrs of " + l.name.toLowerCase() : l.name}</span><span>${v}</span></div>`;
+    }));
+    const near = events.filter(e => Math.abs(dms(e.date) - dms(d)) <= 45 * 864e5);
+    tip.innerHTML = `<b>${monthYear(d)}</b>${rows}${near.length ? `<div class="evt">${near.map(e => `<div><span class="mk ${e.g}"></span> ${esc(e.title)}</div>`).join("")}</div>` : ""}`;
+    tip.style.display = "block"; cross.setAttribute("x1", px); cross.setAttribute("x2", px); cross.style.display = "";
+    place(px, py);
+  };
+  const hit = host.querySelector("#rehit");
+  hit.addEventListener("pointermove", showAt);
+  hit.addEventListener("pointerdown", showAt);
+  hit.addEventListener("pointerleave", hideAll);
+  host.querySelectorAll("[data-ev]").forEach(gEl => {
+    const e = RE.events[+gEl.dataset.ev], slot = RE_SLOT[e.cat];
+    gEl.addEventListener("pointerenter", ev => {
+      const [px, py] = toLocal(ev);
+      tip.innerHTML = `<b>${fmtDate(e.date)}</b><div><span class="mk ${slot}"></span> ${esc(e.title)}</div><div class="sub" style="margin-top:4px">${RE_NAME[e.cat]} · click for details</div>`;
+      tip.style.display = "block"; place(px, py);
+    });
+    gEl.addEventListener("pointerleave", hideAll);
+    gEl.addEventListener("click", () => {
+      const li = document.getElementById("rev-" + gEl.dataset.ev); if (!li) return;
+      host.querySelectorAll(".ev.sel").forEach(x => x.classList.remove("sel")); gEl.querySelector(".ev").classList.add("sel");
+      li.scrollIntoView({ behavior: "smooth", block: "center" });
+      li.classList.add("flash"); setTimeout(() => li.classList.remove("flash"), 1800);
+    });
+  });
+}
+
+function bindHousing(main) {
+  fillHousingList(); drawHousing();
+  main.querySelectorAll("#rechips .evchip").forEach(b => b.onclick = () => {
+    const c = b.dataset.cat; reCats[c] = !reCats[c]; b.setAttribute("aria-pressed", reCats[c]);
+    fillHousingList(); drawHousing();
+  });
+  main.querySelector("#rereal").onclick = e => { reReal = !reReal; e.currentTarget.setAttribute("aria-pressed", reReal); drawHousing(); };
+}
+window.addEventListener("resize", () => { clearTimeout(iranResizeT); iranResizeT = setTimeout(() => { if (location.hash.startsWith("#iran")) drawIran(); if (location.hash.startsWith("#housing")) drawHousing(); }, 150); });
 
 function closeDrawer() { const d = document.getElementById("drawer"); d.classList.remove("open"); d.setAttribute("aria-hidden", "true"); }
 
 function route() {
   const [hashTab, target] = location.hash.slice(1).split("/");
-  const tab = ["overview", "senate", "house", "committees", "bills", "iran", "wa-house", "wa-senate", "wa-bills"].includes(hashTab) ? hashTab : "overview";
+  const tab = ["overview", "senate", "house", "committees", "bills", "iran", "housing", "wa-house", "wa-senate", "wa-bills"].includes(hashTab) ? hashTab : "overview";
   document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.dataset.tab === tab));
   const main = document.getElementById("main");
   closeDrawer();
   if (tab === "overview") { main.innerHTML = renderOverview(); return; }
   if (tab === "bills") { main.innerHTML = renderBills(); bindBills(main); return; }
   if (tab === "iran") { main.innerHTML = renderIran(); if (IRAN && MARKETS) bindIran(main); return; }
+  if (tab === "housing") { main.innerHTML = renderHousing(); if (HOUSING && RE && document.getElementById("reviz")) bindHousing(main); return; }
   if (tab === "wa-bills") { main.innerHTML = renderWaBills(); bindWaBills(main); return; }
   if (tab.startsWith("wa-")) { main.innerHTML = renderWa(tab); bindWa(tab, main); return; }
   if (tab === "committees") {
@@ -1596,31 +1834,38 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => {
 });
 paintThemeBtn();
 
-fetch("data/wa-bills.json").then(r => r.ok ? r.json() : null).catch(() => null).then(b => {
+// always revalidate data files so a cached old file never meets a newer page (or vice versa)
+const FRESH = { cache: "no-cache" };
+fetch("data/wa-bills.json", FRESH).then(r => r.ok ? r.json() : null).catch(() => null).then(b => {
   WABILLS = b;
   if (b) { PULLED.push(b.pulledAt || b.updated); showUpdated(); }
   if (DATA.length && location.hash.startsWith("#wa-")) route();
 });
-fetch("data/news.json").then(r => r.ok ? r.json() : null).catch(() => null).then(n => {
+fetch("data/news.json", FRESH).then(r => r.ok ? r.json() : null).catch(() => null).then(n => {
   NEWS = n;
   if (n) { PULLED.push(n.pulledAt || n.updated); showUpdated(); }
   if (n && BILLS && DATA.length && location.hash.startsWith("#bills")) route();
 });
-fetch("data/bills.json").then(r => r.ok ? r.json() : null).catch(() => null).then(b => {
+fetch("data/bills.json", FRESH).then(r => r.ok ? r.json() : null).catch(() => null).then(b => {
   BILLS = b;
   if (b) { PULLED.push(b.pulledAt || b.updated); showUpdated(); }
   if (DATA.length && ["#bills", "#committees"].some(h => location.hash.startsWith(h))) route();
 });
-Promise.all(["data/iran-war.json", "data/markets.json"].map(u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null))).then(([t, m]) => {
+Promise.all(["data/iran-war.json", "data/markets.json"].map(u => fetch(u, FRESH).then(r => r.ok ? r.json() : null).catch(() => null))).then(([t, m]) => {
   IRAN = t; MARKETS = m;
   if (t && m && m.updated) { PULLED.push(m.updated); showUpdated(); }
   if (DATA.length && location.hash.startsWith("#iran")) route();
 });
-fetch("data/wa-districts.json").then(r => r.ok ? r.json() : null).catch(() => null).then(m => {
+Promise.all(["data/real-estate.json", "data/housing.json"].map(u => fetch(u, FRESH).then(r => r.ok ? r.json() : null).catch(() => null))).then(([e, h]) => {
+  RE = e; HOUSING = h;
+  if (h && h.updated) { PULLED.push(h.updated); showUpdated(); }
+  if (DATA.length && location.hash.startsWith("#housing")) route();
+});
+fetch("data/wa-districts.json", FRESH).then(r => r.ok ? r.json() : null).catch(() => null).then(m => {
   WAMAP = m;
   if (m && location.hash.startsWith("#wa-") && WA.members.length) route();
 });
-Promise.all(["data/members.json", "data/committees.json", "data/departing.json", "data/wa.json"].map(u => fetch(u).then(r => r.json()))).then(([j, c, dep, wa]) => {
+Promise.all(["data/members.json", "data/committees.json", "data/departing.json", "data/wa.json"].map(u => fetch(u, FRESH).then(r => r.json()))).then(([j, c, dep, wa]) => {
   DATA = j.members;
   COMMITTEES = c;
   DEPARTING = dep;
@@ -1628,7 +1873,7 @@ Promise.all(["data/members.json", "data/committees.json", "data/departing.json",
   indexCommittees();
   PULLED.push(j.pulledAt || j.updated, wa.pulledAt || wa.updated);
   showUpdated();
-  route();
+  try { route(); } catch (e) { document.getElementById("main").innerHTML = `<div class="card">Something went wrong showing this tab. Try reloading the page.<br><span class="sub">${esc(e)}</span></div>`; console.error(e); }
 }).catch(err => {
   document.getElementById("main").innerHTML = `<div class="card">Couldn't load data/members.json. Run <code>python3 scripts/fetch.py</code>, then serve this folder (e.g. <code>python3 -m http.server</code>). <br>${esc(err)}</div>`;
 });

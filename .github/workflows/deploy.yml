@@ -41,6 +41,7 @@ jobs:
           python scripts/fetch_news.py     || echo "::warning::news refresh failed"
           python scripts/fetch_wa_bills.py || echo "::warning::WA bills refresh failed"
           python scripts/fetch_markets.py  || echo "::warning::market prices refresh failed"
+          python scripts/fetch_housing.py  || echo "::warning::housing data refresh failed"
 
       - name: Save data cache
         if: github.event_name != 'push'

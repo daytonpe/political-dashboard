@@ -15,6 +15,7 @@ A plain-English view of who represents you and what's moving, in the U.S. Congre
 | **Committees:** what each committee does and who sits on it | |
 | **Bills:** what's moving, how far it got, and what's in the news | |
 | **Iran War:** a timeline of the war's major events with gas, Brent crude and the Dow on the same timeline | |
+| **Real Estate:** home prices, wages, mortgage rates, the Fed rate, inflation, affordability, housing starts and homeownership since 1970, with major events | |
 
 Click any member to see their bills and committees:
 
@@ -50,6 +51,7 @@ There's no server or framework, so there's little that can break:
 | `fetch_news.py` | news coverage per bill | Google News search |
 | `fetch_wa_bills.py` | WA bills and roll-call votes | WA Legislature web services |
 | `fetch_markets.py` | gas, Brent crude and Dow prices for the Iran War tab | EIA weekly gasoline survey, Yahoo Finance (BZ=F, ^DJI) |
+| `fetch_housing.py` | housing series since 1970 for the Real Estate tab | Census (new-home prices, housing starts, homeownership, household income), Freddie Mac PMMS, Federal Reserve H.15, BLS (CPI, median weekly earnings) |
 
 ### The Iran War timeline
 
@@ -60,6 +62,19 @@ There's no server or framework, so there's little that can break:
 - `market`, `fed` → shown as **Markets & Fed**
 
 Mark the biggest turning points `"weight": "major"` and they get a guide line through the charts. The prices refresh nightly with the other data.
+
+### The Real Estate tab
+
+`scripts/fetch_housing.py` downloads every series from free government sources, with no API keys. It doesn't use FRED, which blocks some networks. It writes `data/housing.json` and derives two things:
+
+- **Prices and wages in today's dollars:** scaled by CPI-U to the latest month.
+- **Medians, not averages:** prices, pay and income are medians, and the affordability baseline is the long-run median. Wages use BLS median weekly earnings of full-time workers, which start in 1979.
+- **Years of income:** median new-home price ÷ median household income (from 1970), and ÷ median full-time earnings × 52 (from 1979). The chart marks 3× household income, the usual affordability benchmark.
+- **Payment share:** principal and interest on the median new home with 20% down at that month's 30-year rate, divided by monthly median household income. Taxes and insurance are left out, and income is held flat after the latest Census year.
+
+Home prices are the **median** sale price of **new** homes (Census, smoothed with a 3-month rolling median), the only free national sale-price series going back to the 1960s. Existing homes usually sell for somewhat less. The BLS API allows 25 requests a day without a key, and the script uses 6.
+
+The events in `data/real-estate.json` are **curated by hand**, like the Iran War timeline. Types: `fed` (**Fed & rates**), `policy` (**Law & policy**) and `shock` (**Crises & shocks**). `recessions` holds the NBER recession dates that are shaded on the charts.
 
 ### Hosting
 
